@@ -297,11 +297,19 @@
       position: relative;
     }
 
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 38;
+      background: rgba(3, 10, 23, 0.58);
+      backdrop-filter: blur(2px);
+    }
+
     .sidebar {
       width: 285px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-inline-start: 1px solid var(--border);
       padding: 16px;
       display: flex;
@@ -588,16 +596,22 @@
         top: 62px;
         inset-inline-end: 0;
         bottom: 68px;
-        z-index: 40;
+        z-index: 42;
         width: min(82vw, 290px);
         transform: translateX(100%);
-        transition: transform 0.22s ease;
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.22s ease, visibility 0.22s ease;
         overflow-y: auto;
       }
       html[dir="ltr"] .sidebar {
         transform: translateX(-100%);
       }
-      .sidebar.open { transform: translateX(0); }
+      .sidebar.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
     }
 
     @media (max-width: 680px) {
@@ -695,6 +709,8 @@
     </header>
 
     <div class="layout-body">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="closeMobileSidebar()"></div>
+
       <aside id="sidebar" class="sidebar">
         <div>
           <div style="padding: 12px; border-radius: 16px; background: var(--primary-soft); border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;">
@@ -1687,6 +1703,7 @@
       currentUser = userObj;
       Storage.set('aiea_active_user', userObj);
       userProgress = Object.assign(defaultProgress(), Storage.get('aiea_prog_' + userObj.username, {}));
+      closeMobileSidebar();
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
       applyPageDirectionAndChrome();
@@ -1697,6 +1714,7 @@
     function logoutUser() {
       if (timerInterval) clearInterval(timerInterval);
       timerRunning = false;
+      closeMobileSidebar();
       const prev = currentUser ? currentUser.displayName : '';
       currentUser = null;
       Storage.remove('aiea_active_user');
@@ -1793,13 +1811,25 @@
     function switchTab(tab) {
       activeTab = tab;
       if (tab !== 'curriculum') selectedLessonId = null;
+      closeMobileSidebar();
       applyPageDirectionAndChrome();
-      document.getElementById('sidebar').classList.remove('open');
       renderView();
     }
 
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
     function toggleMobileSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
+      const sb = document.getElementById('sidebar');
+      if (sb.classList.contains('open')) closeMobileSidebar();
+      else openMobileSidebar();
     }
 
     function toggleTheme() {
@@ -2416,6 +2446,7 @@
       if (Storage.get('aiea_dark', true)) {
         document.documentElement.classList.add('dark');
       }
+      closeMobileSidebar();
       applyPageDirectionAndChrome();
       if (currentUser && currentUser.username) {
         loginSuccess(currentUser);
