@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أكاديمية التحضير لشارة مهندس ذكاء اصطناعي | AI Engineer Academy — نورة عايض الشهراني</title>
+  <title>AI Engineer Academy | أكاديمية التحضير لشارة مهندس ذكاء اصطناعي — نورة عايض الشهراني</title>
   <style>
     :root {
       --bg: #f0f7ff;
@@ -51,6 +51,7 @@
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
+      padding-bottom: 76px;
     }
 
     button, input, select {
@@ -71,7 +72,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       width: 100%;
       outline: none;
     }
@@ -83,7 +84,6 @@
 
     .hidden { display: none !important; }
 
-    /* Badges & Highlights (Yellow & Red Accents Allowed) */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -126,19 +126,17 @@
       color: var(--muted);
     }
 
-    .lang-pill:hover {
-      color: var(--text);
-    }
-
+    .lang-pill:hover { color: var(--text); }
     .lang-pill.active {
       background: var(--primary);
       color: #040d1d;
       box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
+    html:not(.dark) .lang-pill.active { color: #ffffff; }
 
-    /* Simple Name-Only Login Gate */
+    /* Auth Gate */
     #auth-screen {
-      min-height: 100vh;
+      min-height: calc(100vh - 76px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -146,7 +144,7 @@
     }
 
     .auth-header, .auth-footer {
-      max-width: 1100px;
+      max-width: 1120px;
       width: 100%;
       margin: 0 auto;
     }
@@ -160,9 +158,9 @@
     }
 
     .auth-card {
-      max-width: 460px;
+      max-width: 470px;
       width: 100%;
-      margin: 28px auto;
+      margin: 24px auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -188,12 +186,10 @@
       background: var(--primary);
       color: #040d1d;
       font-weight: 900;
-      padding: 11px 18px;
+      padding: 10px 18px;
       font-size: 0.9rem;
     }
-    html:not(.dark) .btn-primary {
-      color: #ffffff;
-    }
+    html:not(.dark) .btn-primary { color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-secondary {
@@ -216,7 +212,7 @@
     #app-screen {
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      min-height: calc(100vh - 76px);
     }
 
     .topbar {
@@ -270,9 +266,9 @@
     }
 
     .sidebar {
-      width: 280px;
+      width: 285px;
       background: var(--surface);
-      border-left: 1px solid var(--border);
+      border-inline-start: 1px solid var(--border);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -282,7 +278,7 @@
 
     .nav-btn {
       width: 100%;
-      text-align: right;
+      text-align: start;
       padding: 11px 14px;
       background: transparent;
       font-weight: 700;
@@ -330,6 +326,32 @@
       gap: 16px;
     }
 
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cal-day-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cal-day-card:hover { border-color: var(--primary); }
+    .cal-day-card.active {
+      background: var(--primary);
+      color: #040d1d;
+      border-color: var(--primary);
+    }
+    html:not(.dark) .cal-day-card.active { color: #ffffff; }
+
     .hero-banner {
       background: linear-gradient(125deg, #061224 0%, #0c2d57 55%, #0369a1 100%);
       color: #f0f9ff;
@@ -342,15 +364,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-    }
-
-    .countdown-box {
-      background: rgba(4, 13, 29, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 18px;
-      padding: 16px 20px;
-      text-align: center;
-      min-width: 220px;
     }
 
     .progress-track {
@@ -368,10 +381,7 @@
       transition: width 0.3s ease;
     }
 
-    /* Bilingual & Quiz Options */
     .en-box {
-      direction: ltr;
-      text-align: left;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -410,7 +420,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      text-align: right;
+      text-align: start;
     }
 
     .option-btn:hover:not(:disabled) { border-color: var(--primary); }
@@ -431,10 +441,48 @@
       flex-shrink: 0;
     }
 
+    /* Bottom Fixed Study Timer Dock */
+    #bottom-timer-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(6, 18, 36, 0.95);
+      color: #f0f9ff;
+      border-top: 1.5px solid rgba(56, 189, 248, 0.45);
+      backdrop-filter: blur(10px);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 -8px 24px rgba(2, 8, 23, 0.45);
+    }
+
+    .timer-readout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .timer-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #fbbf24;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
     .toast {
       position: fixed;
-      bottom: 18px;
-      left: 18px;
+      bottom: 72px;
+      inset-inline-start: 18px;
       z-index: 60;
       background: #0369a1;
       color: #f0f9ff;
@@ -446,7 +494,6 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.3);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -474,11 +521,14 @@
       .sidebar {
         position: fixed;
         top: 62px;
-        right: 0;
-        bottom: 0;
+        inset-inline-end: 0;
+        bottom: 64px;
         z-index: 40;
         transform: translateX(100%);
         transition: transform 0.2s ease;
+      }
+      html[dir="ltr"] .sidebar {
+        transform: translateX(-100%);
       }
       .sidebar.open { transform: translateX(0); }
     }
@@ -487,52 +537,50 @@
 <body>
 
   <!-- ===================================================================== -->
-  <!-- 1. SIMPLE NAME-ONLY LOGIN GATE (NO PASSWORD / NO SIGN-UP REQUIRED)    -->
+  <!-- 1. SIMPLE NAME-ONLY LOGIN GATE                                        -->
   <!-- ===================================================================== -->
   <div id="auth-screen">
     <div class="auth-header">
       <div class="brand-box">
         <div class="brand-logo">AI</div>
         <div>
-          <div style="font-weight: 900; font-size: 1rem;">أكاديمية التحضير لشارة مهندس ذكاء اصطناعي | AI Engineer Academy</div>
-          <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary);">
-            من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026
-          </div>
+          <div id="auth-brand-title" style="font-weight: 900; font-size: 1rem;"></div>
+          <div id="auth-brand-sub" style="font-size: 0.75rem; font-weight: 800; color: var(--primary);"></div>
         </div>
       </div>
-      <button type="button" class="btn-secondary" onclick="toggleTheme()">تبديل المظهر 🌓</button>
+
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <div class="lang-switcher">
+          <button type="button" id="auth-lang-mix" class="lang-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
+          <button type="button" id="auth-lang-ar" class="lang-pill" onclick="setLanguageMode('ar')">عربي</button>
+          <button type="button" id="auth-lang-en" class="lang-pill" onclick="setLanguageMode('en')">English</button>
+        </div>
+        <button type="button" id="auth-theme-btn" class="btn-secondary" onclick="toggleTheme()"></button>
+      </div>
     </div>
 
     <div class="auth-card">
       <div style="text-align: center;">
-        <span class="badge">✨ دخول مباشر بالاسم فقط</span>
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-top: 12px;">أكاديمية التحضير لشارة مهندس ذكاء اصطناعي</h2>
-        <p style="font-size: 0.84rem; color: var(--muted); margin-top: 6px;">
-          اكتبي اسمكِ فقط وابدئي المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.
-        </p>
+        <span class="badge" id="auth-badge"></span>
+        <h2 id="auth-card-title" style="font-size: 1.35rem; font-weight: 900; margin-top: 12px;"></h2>
+        <p id="auth-card-desc" style="font-size: 0.84rem; color: var(--muted); margin-top: 6px;"></p>
       </div>
 
-      <div class="note-banner">
-        💡 <strong>ملاحظة لحفظ تقدمكِ:</strong> اكتبي اسمكِ بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع دروسكِ المكتملة ودرجاتكِ تلقائياً.
-      </div>
+      <div id="auth-note-box" class="note-banner"></div>
 
       <div id="auth-error" class="hidden" style="background: var(--danger-soft); color: var(--danger); padding: 10px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 800; margin-bottom: 12px;"></div>
 
       <form id="auth-form" onsubmit="handleSimpleLogin(event)" autocomplete="off">
         <div class="form-group">
-          <label>الاسم (اكتبي اسمكِ للبدء وحفظ التقدم)</label>
-          <input type="text" id="auth-name-input" required minlength="2" placeholder="مثال: نورة الشهراني" />
+          <label id="auth-name-label"></label>
+          <input type="text" id="auth-name-input" required minlength="2" />
         </div>
 
-        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">
-          دخول إلى الأكاديمية ←
-        </button>
+        <button type="submit" id="auth-submit-btn" class="btn-primary" style="width: 100%; margin-top: 6px;"></button>
       </form>
     </div>
 
-    <div class="auth-footer" style="text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted);">
-      من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026. يُمنع التعديل أو النسخ أو السرقة أو إعادة النشر دون إذن خطي صريح.
-    </div>
+    <div id="auth-footer-text" class="auth-footer" style="text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted);"></div>
   </div>
 
   <!-- ===================================================================== -->
@@ -541,37 +589,28 @@
   <div id="app-screen" class="hidden">
     <header class="topbar">
       <div class="brand-box">
-        <button type="button" class="btn-secondary mobile-menu-btn" onclick="toggleMobileSidebar()">☰ القائمة</button>
+        <button type="button" id="mobile-menu-btn" class="btn-secondary mobile-menu-btn" onclick="toggleMobileSidebar()"></button>
         <div class="brand-logo">AI</div>
         <div>
-          <div style="font-weight: 900; font-size: 0.95rem;">أكاديمية التحضير لشارة مهندس ذكاء اصطناعي</div>
-          <div style="font-size: 0.72rem; font-weight: 800; color: var(--primary);">
-            من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026
-          </div>
+          <div id="app-brand-title" style="font-weight: 900; font-size: 0.95rem;"></div>
+          <div id="app-brand-sub" style="font-size: 0.72rem; font-weight: 800; color: var(--primary);"></div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <span class="badge" id="user-status-badge">👤 مستخدم • محفوظ ✓</span>
+        <span class="badge" id="user-status-badge"></span>
 
-        <!-- 3-Way Language Switcher: مكس | عربي | English -->
-        <div class="lang-switcher" title="اختيار لغة العرض والاختبارات">
-          <span style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 6px;">🌐 اللغة:</span>
+        <div class="lang-switcher">
+          <span id="lang-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 6px;"></span>
           <button type="button" id="lang-btn-mix" class="lang-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
           <button type="button" id="lang-btn-ar" class="lang-pill" onclick="setLanguageMode('ar')">عربي</button>
           <button type="button" id="lang-btn-en" class="lang-pill" onclick="setLanguageMode('en')">English</button>
         </div>
 
-        <button type="button" id="btn-kw-mode" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="toggleKeywordMode()">
-          🔑 مفاتيح الحل: مفعّل
-        </button>
-        <button type="button" class="btn-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="openShareModal()">
-          📤 مشاركة
-        </button>
-        <button type="button" class="btn-secondary" style="padding: 7px 10px;" onclick="toggleTheme()">🌓</button>
-        <button type="button" class="btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()">
-          تغيير الاسم
-        </button>
+        <button type="button" id="btn-kw-mode" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="toggleKeywordMode()"></button>
+        <button type="button" id="btn-share-top" class="btn-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="openShareModal()"></button>
+        <button type="button" id="app-theme-btn" class="btn-secondary" style="padding: 7px 10px;" onclick="toggleTheme()">🌓</button>
+        <button type="button" id="btn-change-name" class="btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
       </div>
     </header>
 
@@ -580,7 +619,7 @@
         <div>
           <div style="padding: 12px; border-radius: 14px; background: var(--primary-soft); border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;">
             <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: var(--primary);">
-              <span>الجاهزية للاختبار</span>
+              <span id="sidebar-readiness-label"></span>
               <span id="sidebar-readiness-text">0%</span>
             </div>
             <div class="progress-track">
@@ -588,32 +627,35 @@
             </div>
           </div>
 
-          <nav id="sidebar-nav">
-            <button type="button" class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 لوحة التحكم والخطة اليومية</button>
-            <button type="button" class="nav-btn" data-tab="curriculum" onclick="switchTab('curriculum')">📚 المنهج التعليمي (7 مجالات)</button>
-            <button type="button" class="nav-btn" data-tab="scenarios" onclick="switchTab('scenarios')">🎯 تدريب السيناريوهات</button>
-            <button type="button" class="nav-btn" data-tab="keywords" onclick="switchTab('keywords')">🔑 دليل مفاتيح الحل السريع</button>
-            <button type="button" class="nav-btn" data-tab="deployment" onclick="switchTab('deployment')">🚀 ماستر كلاس النشر و MLOps</button>
-            <button type="button" class="nav-btn" data-tab="exams" onclick="switchTab('exams')">🏆 محاكي الاختبارات (140 سؤال)</button>
-            <button type="button" class="nav-btn" data-tab="glossary" onclick="switchTab('glossary')">📖 قاموس المصطلحات التقنية</button>
-            <button type="button" class="nav-btn" data-tab="progress" onclick="switchTab('progress')">📈 متابعة التقدم والنسخ الاحتياطي</button>
-          </nav>
+          <nav id="sidebar-nav"></nav>
         </div>
 
         <div style="border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.75rem;">
-          <div style="font-weight: 800; color: var(--primary); line-height: 1.5;">
-            من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026. يُمنع التعديل أو النسخ أو السرقة.
-          </div>
+          <div id="sidebar-copyright" style="font-weight: 800; color: var(--primary); line-height: 1.5;"></div>
         </div>
       </aside>
 
       <main class="main-content">
         <div id="view-container"></div>
 
-        <footer style="margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted);">
-          من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026. يُمنع التعديل أو النسخ أو السرقة أو إعادة النشر دون إذن خطي صريح.
-        </footer>
+        <footer id="main-footer-text" style="margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted);"></footer>
       </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. BOTTOM STUDY TIMER DOCK (ALWAYS VISIBLE AT BOTTOM)                 -->
+  <!-- ===================================================================== -->
+  <div id="bottom-timer-dock">
+    <div class="timer-readout">
+      <span id="dock-timer-label">⏱️ مؤقت المذاكرة:</span>
+      <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
+      <span id="dock-days-badge" class="badge" style="font-size: 0.72rem;"></span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <button type="button" id="dock-toggle-btn" class="btn-primary" style="padding: 7px 14px; font-size: 0.8rem;" onclick="toggleStudyTimer()"></button>
+      <button type="button" id="dock-reset-btn" class="btn-secondary" style="background: rgba(255,255,255,0.1); color: #f0f9ff; border-color: rgba(147, 197, 253, 0.35); padding: 7px 12px; font-size: 0.8rem;" onclick="resetStudyTimer()"></button>
     </div>
   </div>
 
@@ -621,19 +663,13 @@
   <div id="share-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h3 style="font-weight: 900; font-size: 1.05rem;">مشاركة المنصة مع الأصدقاء</h3>
+        <h3 id="share-modal-title" style="font-weight: 900; font-size: 1.05rem;"></h3>
         <button type="button" class="btn-secondary" onclick="closeShareModal()">✕</button>
       </div>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
-        شاركي رابط <strong>أكاديمية التحضير لشارة مهندس ذكاء اصطناعي</strong> مع زميلاتكِ مع حفظ حقوق الإعداد باسم <strong>نورة عايض الشهراني</strong>.
-      </p>
+      <p id="share-modal-desc" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;"></p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: #0284c7; color: #fff; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;">
-          مشاركة عبر واتساب
-        </a>
-        <button type="button" class="btn-accent" onclick="copyShareInvite()">
-          نسخ رسالة الدعوة
-        </button>
+        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: #0284c7; color: #fff; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
+        <button type="button" id="btn-copy-invite" class="btn-accent" onclick="copyShareInvite()"></button>
       </div>
       <div id="share-preview-text" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.78rem; white-space: pre-line;"></div>
     </div>
@@ -643,7 +679,7 @@
 
   <script>
     // =========================================================================
-    // 1. SAFE PERSISTENCE ENGINE (LocalStorage + Memory Fallback)
+    // 1. SAFE PERSISTENCE ENGINE
     // =========================================================================
     const MEM_STORE = {};
     const Storage = {
@@ -659,7 +695,7 @@
         MEM_STORE[key] = val;
         try {
           window.localStorage.setItem(key, JSON.stringify(val));
-        } catch (e) { /* Ignore sandbox restriction */ }
+        } catch (e) { /* Ignore */ }
       },
       remove(key) {
         delete MEM_STORE[key];
@@ -669,43 +705,225 @@
       }
     };
 
-    const COPYRIGHT_TEXT = 'من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026. يُمنع التعديل أو النسخ أو السرقة أو إعادة النشر دون إذن خطي صريح.';
+    const UI_STRINGS = {
+      ar: {
+        brandTitle: 'أكاديمية التحضير لشارة مهندس ذكاء اصطناعي',
+        brandSub: 'من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026',
+        copyright: 'من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026. يُمنع التعديل أو النسخ أو السرقة أو إعادة النشر دون إذن خطي صريح.',
+        themeBtn: 'المظهر 🌓',
+        authBadge: '✨ دخول مباشر بالاسم فقط',
+        authTitle: 'أكاديمية التحضير لشارة مهندس ذكاء اصطناعي',
+        authDesc: 'اكتبي اسمكِ فقط وابدئي المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
+        authNote: '💡 <strong>ملاحظة لحفظ تقدمكِ:</strong> اكتبي اسمكِ بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع دروسكِ المكتملة ودرجاتكِ تلقائياً.',
+        authNameLabel: 'الاسم (اكتبي اسمكِ للبدء وحفظ التقدم)',
+        authNamePlaceholder: 'مثال: نورة الشهراني',
+        authSubmit: 'دخول إلى الأكاديمية ←',
+        authNameError: 'يرجى كتابة اسمكِ (حرفين على الأقل) للبدء وحفظ التقدم.',
+        langPrefix: 'اللغة:',
+        kwOn: '🔑 مفاتيح الحل: مفعّل',
+        kwOff: '🔑 مفاتيح الحل: إيقاف',
+        shareBtn: '📤 مشاركة',
+        changeNameBtn: 'تغيير الاسم',
+        menuBtn: '☰ القائمة',
+        readinessLabel: 'الجاهزية للاختبار',
+        savedLabel: 'محفوظ',
+        nav: {
+          dashboard: '📊 لوحة التحكم والتقويم الدراسي',
+          curriculum: '📚 المنهج التعليمي (7 مجالات)',
+          scenarios: '🎯 تدريب السيناريوهات',
+          keywords: '🔑 دليل مفاتيح الحل السريع',
+          deployment: '🚀 ماستر كلاس النشر و MLOps',
+          exams: '🏆 محاكي الاختبارات (140 سؤال)',
+          glossary: '📖 قاموس المصطلحات التقنية',
+          progress: '📈 متابعة التقدم والنسخ الاحتياطي'
+        },
+        heroTag: 'تقويم وخطة دراسة مرنة حسب عدد الأيام',
+        heroTitle: 'استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
+        heroDesc: 'حدّدي مدة الدراسة بالأيام ليتعدل جدول التقويم الدراسي والمهام تلقائياً، مع متابعة المؤقت بالأسفل.',
+        startFirstLesson: 'ابدئي الدرس الأول الآن',
+        practiceScenarios: 'تدريب السيناريوهات',
+        kpiOverall: 'نسبة الإنجاز الإجمالية',
+        kpiAcc: 'نسبة الإجابات الصحيحة',
+        kpiExam: 'متوسط درجات الاختبارات',
+        kpiMistakes: 'قائمة مراجعة الأخطاء',
+        calendarTitle: '🗓️ التقويم الدراسي وخطة الدراسة الديناميكية',
+        durationLabel: 'كم مدة الدراسة؟ (عدد الأيام):',
+        customDaysLabel: 'أو أدخلي عدد أيام مخصص (1 - 30):',
+        openDayLessons: 'افتح دروس هذا اليوم ←',
+        correctMsg: '🎉 إجابة صحيحة! أحسنتِ',
+        wrongMsg: '❌ إجابة خاطئة — أضيفت لقائمة المراجعة',
+        confirmBtn: 'تأكيد الإجابة',
+        nextScenario: 'السيناريو التالي ←',
+        shareTitle: 'مشاركة المنصة مع الأصدقاء',
+        shareDesc: 'شاركي رابط المنصة مع زميلاتكِ مع حفظ حقوق الإعداد باسم نورة عايض الشهراني.',
+        waBtn: 'مشاركة عبر واتساب',
+        copyBtn: 'نسخ رسالة الدعوة',
+        dockTimerLabel: '⏱️ مؤقت المذاكرة:',
+        dockStart: '▶ تشغيل المؤقت',
+        dockPause: '⏸ إيقاف المؤقت',
+        dockReset: '↺ تصفير المؤقت'
+      },
+      en: {
+        brandTitle: 'SDAIA AI Engineer Badge Academy',
+        brandSub: 'Prepared by: Norah Ayedh Alshahrani — All Rights Reserved © 2026',
+        copyright: 'Prepared by: Norah Ayedh Alshahrani — All Rights Reserved © 2026. Editing, copying, theft, or redistribution without written permission is prohibited.',
+        themeBtn: 'Theme 🌓',
+        authBadge: '✨ Instant Name-Only Access',
+        authTitle: 'SDAIA AI Engineer Badge Academy',
+        authDesc: 'Enter your name only and start studying and taking practice exams right away with no sign-up or password.',
+        authNote: '💡 <strong>Progress Saving Note:</strong> Enter your name the exact same way on every visit (e.g., <strong>Norah Alshahrani</strong>) so your completed lessons and scores are restored automatically.',
+        authNameLabel: 'Your Name (Enter your name to start & save progress)',
+        authNamePlaceholder: 'e.g., Norah Alshahrani',
+        authSubmit: 'Enter Academy →',
+        authNameError: 'Please enter your name (at least 2 characters) to continue.',
+        langPrefix: 'Lang:',
+        kwOn: '🔑 Key Clues: ON',
+        kwOff: '🔑 Key Clues: OFF',
+        shareBtn: '📤 Share',
+        changeNameBtn: 'Change Name',
+        menuBtn: '☰ Menu',
+        readinessLabel: 'Exam Readiness',
+        savedLabel: 'Saved',
+        nav: {
+          dashboard: '📊 Dashboard & Study Calendar',
+          curriculum: '📚 Curriculum (7 Domains)',
+          scenarios: '🎯 Scenario Drill',
+          keywords: '🔑 Keyword Cheat-Sheet',
+          deployment: '🚀 Deployment & MLOps Masterclass',
+          exams: '🏆 Exam Simulator (140 Qs)',
+          glossary: '📖 Technical Glossary',
+          progress: '📈 Progress & Backup'
+        },
+        heroTag: 'Dynamic Study Calendar & Duration Plan',
+        heroTitle: 'Prepare for the SDAIA AI Engineer Badge Exam',
+        heroDesc: 'Choose how many study days you want to automatically adjust your study calendar and daily tasks, with the timer docked at the bottom.',
+        startFirstLesson: 'Start Lesson 1 Now',
+        practiceScenarios: 'Practice Scenarios',
+        kpiOverall: 'Overall Readiness',
+        kpiAcc: 'Answer Accuracy',
+        kpiExam: 'Average Exam Score',
+        kpiMistakes: 'Mistake Review Queue',
+        calendarTitle: '🗓️ Study Calendar & Dynamic Study Plan',
+        durationLabel: 'How many study days?',
+        customDaysLabel: 'Or custom days (1 - 30):',
+        openDayLessons: 'Open Day Lessons →',
+        correctMsg: '🎉 Correct Answer! Well done',
+        wrongMsg: '❌ Incorrect — Added to Mistake Queue',
+        confirmBtn: 'Submit Answer',
+        nextScenario: 'Next Scenario →',
+        shareTitle: 'Share Academy with Friends',
+        shareDesc: 'Share the academy link with colleagues while preserving authorship credit to Norah Ayedh Alshahrani.',
+        waBtn: 'Share on WhatsApp',
+        copyBtn: 'Copy Invite Message',
+        dockTimerLabel: '⏱️ Study Timer:',
+        dockStart: '▶ Start Timer',
+        dockPause: '⏸ Pause Timer',
+        dockReset: '↺ Reset Timer'
+      },
+      mix: {
+        brandTitle: 'أكاديمية التحضير لشارة مهندس ذكاء اصطناعي | AI Engineer Academy',
+        brandSub: 'من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026',
+        copyright: 'من إعداد: نورة عايض الشهراني — جميع الحقوق محفوظة © 2026. يُمنع التعديل أو النسخ أو السرقة أو إعادة النشر دون إذن خطي صريح.',
+        themeBtn: 'المظهر 🌓',
+        authBadge: '✨ دخول مباشر بالاسم فقط • Name-Only Login',
+        authTitle: 'أكاديمية التحضير لشارة مهندس ذكاء اصطناعي',
+        authDesc: 'اكتبي اسمكِ فقط وابدئي المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
+        authNote: '💡 <strong>ملاحظة لحفظ تقدمكِ:</strong> اكتبي اسمكِ بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع دروسكِ المكتملة ودرجاتكِ تلقائياً.',
+        authNameLabel: 'الاسم / Name (اكتبي اسمكِ للبدء وحفظ التقدم)',
+        authNamePlaceholder: 'مثال: نورة الشهراني',
+        authSubmit: 'دخول إلى الأكاديمية / Enter →',
+        authNameError: 'يرجى كتابة اسمكِ (حرفين على الأقل) للبدء وحفظ التقدم.',
+        langPrefix: 'اللغة:',
+        kwOn: '🔑 مفاتيح الحل: مفعّل',
+        kwOff: '🔑 مفاتيح الحل: إيقاف',
+        shareBtn: '📤 مشاركة',
+        changeNameBtn: 'تغيير الاسم',
+        menuBtn: '☰ القائمة',
+        readinessLabel: 'الجاهزية للاختبار',
+        savedLabel: 'محفوظ',
+        nav: {
+          dashboard: '📊 لوحة التحكم والتقويم الدراسي',
+          curriculum: '📚 المنهج التعليمي (7 مجالات)',
+          scenarios: '🎯 تدريب السيناريوهات (AR + EN)',
+          keywords: '🔑 دليل مفاتيح الحل السريع',
+          deployment: '🚀 ماستر كلاس النشر و MLOps',
+          exams: '🏆 محاكي الاختبارات (140 سؤال)',
+          glossary: '📖 قاموس المصطلحات التقنية',
+          progress: '📈 متابعة التقدم والنسخ الاحتياطي'
+        },
+        heroTag: 'تقويم دراسي مرن حسب عدد الأيام • Flexible Calendar',
+        heroTitle: 'استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
+        heroDesc: 'اختاري مدة الدراسة بالأيام ليتعدل جدول التقويم الدراسي تلقائياً، والمؤقت ظاهر بالأسفل طوال الجلسة.',
+        startFirstLesson: 'ابدئي الدرس الأول الآن',
+        practiceScenarios: 'تدريب السيناريوهات',
+        kpiOverall: 'نسبة الإنجاز الإجمالية',
+        kpiAcc: 'نسبة الإجابات الصحيحة',
+        kpiExam: 'متوسط درجات الاختبارات',
+        kpiMistakes: 'قائمة مراجعة الأخطاء',
+        calendarTitle: '🗓️ التقويم الدراسي وخطة الدراسة الديناميكية',
+        durationLabel: 'كم مدة الدراسة؟ (عدد الأيام):',
+        customDaysLabel: 'أو عدد أيام مخصص (1 - 30):',
+        openDayLessons: 'افتح دروس هذا اليوم ←',
+        correctMsg: '🎉 إجابة صحيحة! أحسنتِ',
+        wrongMsg: '❌ إجابة خاطئة — أضيفت لقائمة المراجعة',
+        confirmBtn: 'تأكيد الإجابة',
+        nextScenario: 'السيناريو التالي ←',
+        shareTitle: 'مشاركة المنصة مع الأصدقاء',
+        shareDesc: 'شاركي رابط المنصة مع زميلاتكِ مع حفظ حقوق الإعداد باسم نورة عايض الشهراني.',
+        waBtn: 'مشاركة عبر واتساب',
+        copyBtn: 'نسخ رسالة الدعوة',
+        dockTimerLabel: '⏱️ مؤقت المذاكرة:',
+        dockStart: '▶ تشغيل المؤقت',
+        dockPause: '⏸ إيقاف المؤقت',
+        dockReset: '↺ تصفير المؤقت'
+      }
+    };
+
+    function T() {
+      return UI_STRINGS[languageMode] || UI_STRINGS.mix;
+    }
 
     // =========================================================================
-    // 2. CURRICULUM DATA (ALL 7 OFFICIAL SDAIA DOMAINS & WEIGHTS)
+    // 2. CURRICULUM & DYNAMIC STUDY PLAN GENERATOR
     // =========================================================================
     const DOMAINS = [
       {
         id: 'd1', code: 'Domain 1', weight: '17.3%',
         titleAr: 'أسس البيانات وتعلم الآلة وتقييم النماذج',
         titleEn: 'Data, ML Foundations & Model Evaluation',
+        focusAr: 'منع تسرب البيانات Data Leakage ومقاييس البيانات غير المتوازنة PR-AUC',
+        focusEn: 'Data Leakage prevention & PR-AUC for imbalanced datasets',
         lessons: [
           {
             id: 'd1-l1',
             titleAr: 'تجهيز البيانات ومنع تسربها (Data Leakage & Imbalanced Data)',
             titleEn: 'Data Splitting, Leakage Prevention & Imbalanced Metrics',
-            duration: '25 دقيقة',
-            analogy: 'تخيلي طالبة رأت أسئلة الاختبار الحقيقي قبل الامتحان؛ ستأخذ 100% في البروفة لكنها تفشل في الأسئلة الجديدة. هذا هو تسرب البيانات (Data Leakage).',
-            problem: 'تطبيق التحجيم (StandardScaler) أو تعويض القيم المفقودة على كامل البيانات قبل تقسيمها يجعل معلومات مجموعة الاختبار تتسرب إلى التدريب، مما يعطي نتائج وهمية.',
-            steps: [
+            durationAr: '25 دقيقة', durationEn: '25 min',
+            analogyAr: 'تخيلي طالبة رأت أسئلة الاختبار الحقيقي قبل الامتحان؛ ستأخذ 100% في البروفة لكنها تفشل في الأسئلة الجديدة. هذا هو تسرب البيانات (Data Leakage).',
+            analogyEn: 'Imagine a student who saw the real exam questions beforehand: she scores 100% in practice but fails on unseen questions. That is Data Leakage.',
+            problemAr: 'تطبيق التحجيم (StandardScaler) أو تعويض القيم المفقودة على كامل البيانات قبل تقسيمها يجعل معلومات مجموعة الاختبار تتسرب إلى التدريب، مما يعطي نتائج وهمية.',
+            problemEn: 'Fitting scalers or imputers on the entire dataset before splitting leaks test-set statistics into training, inflating validation scores.',
+            stepsAr: [
               '1. قسّمي البيانات أولاً (Train / Validation / Test Split) باستخدام Stratified Split للبيانات غير المتوازنة.',
               '2. درّبي أدوات التحويل (fit) على بيانات التدريب (Train) فقط.',
               '3. طبّقي التحويل (transform) على بيانات التحقق والاختبار دون إعادة fit.',
               '4. استخدمي مقياس PR-AUC أو Recall عند ندرة الحالات الإيجابية (مثل 1% احتيال).'
             ],
-            workplace: 'في بنك سعودي لبناء نموذج كشف الاحتيال (0.5% عمليات احتيال)، استخدم الفريق Pipeline في Scikit-Learn لتطبيق SMOTE والتحجيم داخل كل طية من Cross-Validation فقط.',
-            comparison: [
-              { item: 'Accuracy (الدقة العامة)', when: 'تستخدم فقط عندما تكون الفئات متوازنة (50% / 50%).' },
-              { item: 'PR-AUC & F1-Score', when: 'تستخدم عندما تكون الفئة المهمة نادرة جداً (Imbalanced Data).' }
+            stepsEn: [
+              '1. Split data first (Train / Validation / Test) using Stratified Split for imbalanced targets.',
+              '2. Fit transformers (fit) strictly on the Training set.',
+              '3. Apply transform only on Validation and Test sets without re-fitting.',
+              '4. Use PR-AUC or Recall when positive cases are rare (e.g., 1% fraud).'
             ],
-            takeaways: [
+            workplaceAr: 'في بنك لبناء نموذج كشف الاحتيال (0.5% عمليات احتيال)، استخدم الفريق Pipeline في Scikit-Learn لتطبيق المعالجة داخل كل طية فقط.',
+            workplaceEn: 'In a fraud detection system with 0.5% fraud rate, the team used a Scikit-Learn Pipeline so preprocessing stayed isolated inside each CV fold.',
+            takeawaysAr: [
               'التقسيم (Split) يسبق دائماً أي معالجة (fit_transform on Train only).',
               'البيانات غير المتوازنة = ابتعدي عن Accuracy واختاري PR-AUC أو F1-Score.'
             ],
-            mistake: 'تطبيق SMOTE أو StandardScaler قبل train_test_split يسبب تلوث بيانات الاختبار.',
-            terms: [
-              { en: 'Data Leakage', ar: 'تسرب البيانات', phonetic: 'ديتا ليكج', desc: 'تسرب معلومات من بيانات الاختبار إلى مرحلة التدريب.' },
-              { en: 'PR-AUC', ar: 'مساحة منحنى الدقة والاستدعاء', phonetic: 'بي آر إيه يو سي', desc: 'أفضل مقياس لتقييم النماذج على البيانات غير المتوازنة.' }
+            takeawaysEn: [
+              'Always split before fitting any preprocessing transformer.',
+              'Imbalanced data = prefer PR-AUC or F1-Score over Accuracy.'
             ],
             quiz: {
               id: 'q-d1-l1',
@@ -720,7 +938,8 @@
                 { en: 'It should use Mean Squared Error (MSE) as the classification metric.', ar: 'يجب استخدام خطأ المربعات المتوسط MSE كمقياس تصنيف.' }
               ],
               correct: 0,
-              explanation: 'التحجيم قبل التقسيم يسبب Data Leakage، واستخدام Accuracy مع بيانات بنسبة 0.6% مضلل لأن النموذج الذي يتوقع دائماً "سليم" يحقق 99.4%.'
+              explanationAr: 'التحجيم قبل التقسيم يسبب Data Leakage، واستخدام Accuracy مع بيانات بنسبة 0.6% مضلل لأن النموذج الذي يتوقع دائماً "سليم" يحقق 99.4%.',
+              explanationEn: 'Scaling before splitting causes Data Leakage, and Accuracy is misleading on 0.6% fraud because predicting "legitimate" always achieves 99.4%.'
             }
           }
         ]
@@ -729,33 +948,39 @@
         id: 'd2', code: 'Domain 2', weight: '16.7%',
         titleAr: 'أساسيات الذكاء الاصطناعي والتعلم العميق والتوليدي',
         titleEn: 'Core AI, Deep Learning & Generative AI',
+        focusAr: 'معمارية RAG وتقليل الهلوسة وإعادة ترتيب النتائج Reranking',
+        focusEn: 'RAG architecture, hallucination mitigation & reranking',
         lessons: [
           {
             id: 'd2-l1',
             titleAr: 'الأنظمة التوليدية وتقنية RAG وتقليل الهلوسة',
             titleEn: 'Generative AI, RAG Architecture & Hallucination Mitigation',
-            duration: '30 دقيقة',
-            analogy: 'RAG يشبه اختبار الكتاب المفتوح (Open-Book Exam): النموذج يبحث في مستنداتك الرسمية أولاً ثم يكتب الإجابة الموثقة بالمصدر.',
-            problem: 'النماذج اللغوية الكبيرة (LLMs) لا تعرف بيانات شركتك الخاصة وتختلق إجابات غير صحيحة (Hallucinations).',
-            steps: [
+            durationAr: '30 دقيقة', durationEn: '30 min',
+            analogyAr: 'RAG يشبه اختبار الكتاب المفتوح (Open-Book Exam): النموذج يبحث في مستنداتك الرسمية أولاً ثم يكتب الإجابة الموثقة بالمصدر.',
+            analogyEn: 'RAG is like an open-book exam: the model retrieves relevant company documents first and answers grounded in those sources.',
+            problemAr: 'النماذج اللغوية الكبيرة (LLMs) لا تعرف بيانات شركتك الخاصة وتختلق إجابات غير صحيحة (Hallucinations).',
+            problemEn: 'Base LLMs lack private, up-to-date enterprise facts and can hallucinate when forced to answer from memory.',
+            stepsAr: [
               '1. تقسيم المستندات (Chunking) إلى فقرات متماسكة.',
               '2. تحويل الفقرات إلى متجهات رقمية (Embeddings) وحفظها في Vector Database.',
               '3. عند سؤال المستخدم، نبحث عن أقرب الفقرات (Hybrid Search + Reranking).',
               '4. نمرر الفقرات للنموذج مع أمر صارم بالإجابة من السياق فقط (Groundedness).'
             ],
-            workplace: 'بناء مساعد ذكي لأنظمة الموارد البشرية يجاوب الموظفين من لوائح العمل المحدثة مع ذكر رقم المادة.',
-            comparison: [
-              { item: 'RAG', when: 'لتزويد النموذج بمعرفة متجددة وموثقة وتقليل الهلوسة.' },
-              { item: 'Fine-Tuning (LoRA/QLoRA)', when: 'لتعليم النموذج أسلوباً محدداً أو لهجة أو تنسيق مخرجات ثابت.' }
+            stepsEn: [
+              '1. Chunk documents into coherent passages.',
+              '2. Generate embeddings and index them in a Vector Database.',
+              '3. Retrieve top passages via Hybrid Search + Reranking.',
+              '4. Pass retrieved context to the LLM with strict grounded citation instructions.'
             ],
-            takeaways: [
+            workplaceAr: 'بناء مساعد ذكي لأنظمة الموارد البشرية يجاوب الموظفين من لوائح العمل المحدثة مع ذكر رقم المادة.',
+            workplaceEn: 'An HR assistant answers policy questions from weekly-updated handbooks with exact section citations.',
+            takeawaysAr: [
               'معرفة متجددة وحقائق الشركة = RAG.',
               'تعديل الأسلوب والنبرة = Fine-Tuning (LoRA).'
             ],
-            mistake: 'استخدام Fine-Tuning لإضافة مستندات تتغير يومياً؛ لأنه مكلف ولا يمنع الهلوسة.',
-            terms: [
-              { en: 'RAG', ar: 'التوليد المعزز بالاسترجاع', phonetic: 'راغ', desc: 'ربط النموذج اللغوي بقاعدة معرفة خارجية للإجابة بدقة.' },
-              { en: 'Hallucination', ar: 'الهلوسة', phonetic: 'هالوسينيشن', desc: 'توليد معلومات غير صحيحة بثقة عالية.' }
+            takeawaysEn: [
+              'Fresh company knowledge & citations = RAG.',
+              'Style or output format adaptation = Fine-Tuning (LoRA).'
             ],
             quiz: {
               id: 'q-d2-l1',
@@ -770,7 +995,8 @@
                 { en: 'Using K-Means clustering without an LLM.', ar: 'استخدام التجميع K-Means بدون نموذج لغوي.' }
               ],
               correct: 0,
-              explanation: 'RAG هو الحل القياسي للبيانات المتجددة أسبوعياً وتوفير المصادر وتقليل الهلوسة بتكلفة منخفضة.'
+              explanationAr: 'RAG هو الحل القياسي للبيانات المتجددة أسبوعياً وتوفير المصادر وتقليل الهلوسة بتكلفة منخفضة.',
+              explanationEn: 'RAG provides weekly-updated context, source citations, and lower hallucination rates cost-effectively.'
             }
           }
         ]
@@ -779,32 +1005,37 @@
         id: 'd3', code: 'Domain 3', weight: '14.0%',
         titleAr: 'هندسة برمجيات الذكاء الاصطناعي والتكامل',
         titleEn: 'AI Software Engineering & Integration',
+        focusAr: 'المعالجة غير المتزامنة Async و Structured Outputs و Circuit Breaker',
+        focusEn: 'Async APIs, Structured Outputs & Circuit Breakers',
         lessons: [
           {
             id: 'd3-l1',
             titleAr: 'بناء واجهات API غير متزامنة و Structured Outputs',
             titleEn: 'Async FastAPI, Structured JSON Outputs & Circuit Breakers',
-            duration: '20 دقيقة',
-            analogy: 'المعالجة غير المتزامنة (Async) تشبه جهاز نداء المطعم: الخادم لا يتجمد أثناء انتظار رد النموذج بل يخدم طلبات أخرى.',
-            problem: 'استدعاء نماذج الذكاء الاصطناعي يستغرق ثواني؛ الطلبات المتزامنة (Sync) تجمّد الخادم، والنص الحر يكسر التكامل مع الأنظمة.',
-            steps: [
-              '1. استخدام FastAPI مع async/await لعدم حجب الخيوط (Non-blocking I/O).',
+            durationAr: '20 دقيقة', durationEn: '20 min',
+            analogyAr: 'المعالجة غير المتزامنة (Async) تشبه جهاز نداء المطعم: الخادم لا يتجمد أثناء انتظار رد النموذج بل يخدم طلبات أخرى.',
+            analogyEn: 'Async I/O works like a restaurant pager: the server does not block while waiting on model inference and keeps serving other requests.',
+            problemAr: 'استدعاء نماذج الذكاء الاصطناعي يستغرق ثواني؛ الطلبات المتزامنة (Sync) تجمّد الخادم، والنص الحر يكسر التكامل مع الأنظمة.',
+            problemEn: 'LLM calls take seconds; blocking threads hurts concurrency, and unstructured free text breaks downstream JSON parsers.',
+            stepsAr: [
+              '1. استخدام FastAPI مع async/await لعدم حجب الخيوط.',
               '2. استخدام Pydantic / JSON Schema لإلزام النموذج ببنية مخرجات ثابتة.',
-              '3. إضافة Timeouts و Retry with Exponential Backoff وقواطع الدائرة (Circuit Breaker).'
+              '3. إضافة Timeouts و Retry و Circuit Breaker لحماية النظام.'
             ],
-            workplace: 'ربط محرك استخراج بيانات الفواتير بنظام ERP المحاسبي بصيغة JSON صارمة.',
-            comparison: [
-              { item: 'Sync REST API', when: 'للعمليات السريعة جداً (< 100ms).' },
-              { item: 'Async API / Message Queue', when: 'لاستدعاءات نماذج AI الطويلة وتجنب Timeout.' }
+            stepsEn: [
+              '1. Use async/await endpoints in FastAPI for non-blocking I/O.',
+              '2. Enforce Pydantic / JSON Schema for deterministic structured outputs.',
+              '3. Add timeouts, retries, and circuit breakers for resilience.'
             ],
-            takeaways: [
+            workplaceAr: 'ربط محرك استخراج بيانات الفواتير بنظام ERP المحاسبي بصيغة JSON صارمة.',
+            workplaceEn: 'Invoice extraction integrates with an ERP system using strict schema-validated JSON payloads.',
+            takeawaysAr: [
               'لضمان تكامل موثوق مع البرمجيات: Structured Outputs (JSON Schema).',
               'لحماية النظام عند تعطل مزود AI: Circuit Breaker + Fallback.'
             ],
-            mistake: 'الاعتماد على هندسة الأوامر النصية فقط دون التحقق من JSON Schema.',
-            terms: [
-              { en: 'Structured Outputs', ar: 'المخرجات المهيكلة', phonetic: 'ستركتشرِد أوتبوتس', desc: 'إلزام النموذج بإرجاع بيانات بصيغة JSON مطابقة لمخطط محدد.' },
-              { en: 'Circuit Breaker', ar: 'قاطع الدائرة البرمجي', phonetic: 'سيركت بريكر', desc: 'آلية توقف إرسال الطلبات لخدمة متعطلة مؤقتاً لمنع انهيار النظام.' }
+            takeawaysEn: [
+              'Reliable software integration = Structured Outputs (JSON Schema).',
+              'Upstream failure protection = Circuit Breaker + Fallback.'
             ],
             quiz: {
               id: 'q-d3-l1',
@@ -819,7 +1050,8 @@
                 { en: 'Disable input validation.', ar: 'تعطيل التحقق من المدخلات.' }
               ],
               correct: 0,
-              explanation: 'Structured Outputs مع JSON Schema يضمن مطابقة مخرجات النموذج للبنية المطلوبة بنسبة 100%.'
+              explanationAr: 'Structured Outputs مع JSON Schema يضمن مطابقة مخرجات النموذج للبنية المطلوبة بنسبة 100%.',
+              explanationEn: 'Structured Outputs with JSON Schema guarantees responses conform to the required schema.'
             }
           }
         ]
@@ -828,33 +1060,39 @@
         id: 'd4', code: 'Domain 4', weight: '18.0%',
         titleAr: 'عمليات تعلم الآلة والنشر والموثوقية (الأعلى وزناً)',
         titleEn: 'MLOps, LLMOps, Deployment & Reliability',
+        focusAr: 'Shadow و Canary و Blue-Green ومراقبة Data Drift و Concept Drift',
+        focusEn: 'Shadow, Canary, Blue-Green & Data/Concept Drift monitoring',
         lessons: [
           {
             id: 'd4-l1',
             titleAr: 'استراتيجيات النشر الآمن ومراقبة الانحراف (Drift)',
             titleEn: 'Shadow, Canary, Blue-Green Deployment & Data/Concept Drift',
-            duration: '35 دقيقة',
-            analogy: 'Shadow Deployment يشبه طياراً متدرباً يجلس في مقعد المراقبة: يرى نفس الأجهزة ويقرر في صمت دون أن يلمس مقود الطائرة!',
-            problem: 'نشر نموذج جديد مباشرة لجميع المستخدمين قد يسبب كوارث إذا كان أداؤه ضعيفاً في الواقع، كما تتدهور النماذج بمرور الوقت بسبب تغير البيانات.',
-            steps: [
-              '1. Shadow Deployment: نسخ حركة المرور الحية للنموذج الجديد في الخلفية للمقارنة دون إظهار النتيجة للمستخدم (صفر مخاطرة).',
+            durationAr: '35 دقيقة', durationEn: '35 min',
+            analogyAr: 'Shadow Deployment يشبه طياراً متدرباً يجلس في مقعد المراقبة: يرى نفس الأجهزة ويقرر في صمت دون أن يلمس مقود الطائرة!',
+            analogyEn: 'Shadow Deployment is like a trainee pilot observing live instruments silently without touching the controls.',
+            problemAr: 'نشر نموذج جديد مباشرة لجميع المستخدمين قد يسبب كوارث إذا كان أداؤه ضعيفاً في الواقع، كما تتدهور النماذج بمرور الوقت بسبب تغير البيانات.',
+            problemEn: 'Direct full cutover risks user impact on flawed models, while shifting data degrades live accuracy over time.',
+            stepsAr: [
+              '1. Shadow Deployment: نسخ حركة المرور الحية للنموذج الجديد في الخلفية بدون أي تأثير على المستخدم.',
               '2. Canary Deployment: إطلاق النموذج لـ 5% من المستخدمين ثم التوسع تدريجياً.',
-              '3. Blue-Green Deployment: بيئتان متطابقتان للتبديل الفوري والرجوع السريع (Instant Rollback).',
-              '4. Monitoring: مراقبة Data Drift (تغير المدخلات) و Concept Drift (تغير العلاقة بين المدخلات والنتيجة).'
+              '3. Blue-Green Deployment: بيئتان للتبديل الفوري والـ Rollback السريع.',
+              '4. مراقبة Data Drift (تغير المدخلات) و Concept Drift (تغير العلاقة بين المدخلات والنتيجة).'
             ],
-            workplace: 'شركة اتصالات تختبر نموذج توقع تسرب العملاء (Churn) بنظام Shadow لمدة أسبوعين قبل اعتماده.',
-            comparison: [
-              { item: 'Shadow Deployment', when: 'اختبار حي بدون أي تأثير على المستخدمين (Zero User Impact).' },
-              { item: 'Canary Deployment', when: 'إطلاق تدريجي لنسبة صغيرة (مثلاً 5%) وتوسيعها.' }
+            stepsEn: [
+              '1. Shadow Deployment: mirror live traffic asynchronously with zero user impact.',
+              '2. Canary Deployment: roll out to a small slice (e.g., 5%) and expand gradually.',
+              '3. Blue-Green Deployment: two environments for instant cutover and rollback.',
+              '4. Monitor Data Drift (input shift) and Concept Drift (target relationship shift).'
             ],
-            takeaways: [
+            workplaceAr: 'شركة اتصالات تختبر نموذج توقع تسرب العملاء (Churn) بنظام Shadow لمدة أسبوعين قبل اعتماده.',
+            workplaceEn: 'A telecom team validates a churn model in Shadow mode for two weeks before promoting it to production.',
+            takeawaysAr: [
               'اختبار حي بدون تأثير على المستخدم = Shadow Deployment.',
               'تغير المدخلات = Data Drift | تغير العلاقة/السلوك = Concept Drift.'
             ],
-            mistake: 'الخلط بين Data Drift (تغير توزيع المدخلات X) و Concept Drift (تغير العلاقة بين X و Y).',
-            terms: [
-              { en: 'Shadow Deployment', ar: 'النشر الخفي (الظل)', phonetic: 'شادو ديبلويمنت', desc: 'تشغيل النموذج الجديد بالتوازي مع القديم دون عرض نتائجه للمستخدم.' },
-              { en: 'Concept Drift', ar: 'انحراف المفهوم', phonetic: 'كونسبت دريفت', desc: 'تغير العلاقة الإحصائية بين المدخلات والهدف الحقيقي بمرور الوقت.' }
+            takeawaysEn: [
+              'Live traffic + zero user impact = Shadow Deployment.',
+              'Input shift = Data Drift | P(y|x) shift = Concept Drift.'
             ],
             quiz: {
               id: 'q-d4-l1',
@@ -869,7 +1107,8 @@
                 { en: 'Random Undersampling', ar: 'تقليل العينات العشوائي' }
               ],
               correct: 0,
-              explanation: 'Shadow Deployment ينسخ الطلبات الحقيقية للنموذج الجديد في الخلفية لتسجيل أدائه ومقارنته دون التأثير على أي مستخدم.'
+              explanationAr: 'Shadow Deployment ينسخ الطلبات الحقيقية للنموذج الجديد في الخلفية لتسجيل أدائه ومقارنته دون التأثير على أي مستخدم.',
+              explanationEn: 'Shadow Deployment mirrors live requests to the candidate model silently without affecting user decisions.'
             }
           }
         ]
@@ -878,32 +1117,37 @@
         id: 'd5', code: 'Domain 5', weight: '12.6%',
         titleAr: 'المعمارية والبنية التحتية والأداء وقابلية التوسع',
         titleEn: 'Architecture, Infrastructure, Performance & Scalability',
+        focusAr: 'تكميم الأوزان Quantization و Semantic Caching وزمن الاستجابة Latency',
+        focusEn: 'Quantization, Semantic Caching & Latency vs Throughput',
         lessons: [
           {
             id: 'd5-l1',
             titleAr: 'تحسين زمن الاستجابة وضغط النماذج (Quantization & Caching)',
-            titleEn: 'Latency vs Throughput, Quantization, Pruning & Semantic Caching',
-            duration: '25 دقيقة',
-            analogy: 'Quantization يشبه ضغط صورة عالية الدقة بصيغة WebP: تحافظ على نفس الشكل تقريباً لكن بحجم ربع الذاكرة وسرعة تحميل مضاعفة!',
-            problem: 'النماذج الكبيرة تستهلك ذاكرة GPU ضخمة وتسبب تأخيراً (High Latency) وارتفاعاً في التكلفة التشغيلية.',
-            steps: [
-              '1. Quantization (INT8 / FP16 / 4-bit): تقليل دقة تمثيل الأوزان لتقليص استهلاك VRAM وتسريع الحساب.',
-              '2. KV Cache & Continuous Batching (مثل vLLM): لرفع معدل الإنتاجية (Throughput).',
-              '3. Semantic Caching: تخزين الإجابات للأسئلة المتشابهة دلالياً لتجنب استدعاء LLM مراراً.'
+            titleEn: 'Latency vs Throughput, Quantization & Semantic Caching',
+            durationAr: '25 دقيقة', durationEn: '25 min',
+            analogyAr: 'Quantization يشبه ضغط صورة عالية الدقة بصيغة WebP: تحافظ على نفس الشكل تقريباً لكن بحجم ربع الذاكرة وسرعة تحميل مضاعفة!',
+            analogyEn: 'Quantization is like compressing a high-res image into a smaller format: similar visual quality with much lower memory and faster delivery.',
+            problemAr: 'النماذج الكبيرة تستهلك ذاكرة GPU ضخمة وتسبب تأخيراً (High Latency) وارتفاعاً في التكلفة التشغيلية.',
+            problemEn: 'Large models consume heavy GPU VRAM and increase inference latency and compute cost.',
+            stepsAr: [
+              '1. Quantization (INT8 / FP16 / 4-bit): تقليل استهلاك VRAM وتسريع الحساب.',
+              '2. KV Cache & Continuous Batching لرفع معدل الإنتاجية (Throughput).',
+              '3. Semantic Caching لتخزين الإجابات للأسئلة المتشابهة دلالياً.'
             ],
-            workplace: 'تقليل تكلفة تشغيل نموذج Llama-70B بنسبة 65% باستخدام 4-bit AWQ Quantization و vLLM.',
-            comparison: [
-              { item: 'Latency (زمن الاستجابة)', when: 'الوقت المستغرق لطلب واحد (مهم في المحادثات الفورية).' },
-              { item: 'Throughput (الإنتاجية)', when: 'عدد الطلبات المعالجة في الثانية (مهم في المعالجة الكثيفة).' }
+            stepsEn: [
+              '1. Apply Quantization (INT8 / 4-bit) to lower VRAM footprint and speed up compute.',
+              '2. Use KV Cache and continuous batching to boost Throughput.',
+              '3. Use Semantic Caching for repeated semantically similar queries.'
             ],
-            takeaways: [
+            workplaceAr: 'تقليل تكلفة تشغيل نموذج 70B عبر 4-bit Quantization ورفع كفاءة الاستنتاج.',
+            workplaceEn: 'A 70B LLM deployment cuts GPU footprint and improves latency using 4-bit quantization.',
+            takeawaysAr: [
               'تقليل استهلاك VRAM وتسريع النموذج = Quantization.',
               'تسريع الأسئلة المتكررة دلالياً = Semantic Caching.'
             ],
-            mistake: 'الخلط بين Latency (سرعة الطلب الواحد) و Throughput (عدد الطلبات في الثانية).',
-            terms: [
-              { en: 'Quantization', ar: 'تكميم الأوزان', phonetic: 'كوانتايزيشن', desc: 'تحويل أوزان النموذج من أرقام عالية الدقة (FP32) إلى دقة أقل (INT8/INT4) لتسريع الأداء.' },
-              { en: 'Semantic Caching', ar: 'التخزين المؤقت الدلالي', phonetic: 'سيمانتك كاشينغ', desc: 'تخزين ردود الذكاء الاصطناعي واسترجاعها عند ورود أسئلة بنفس المعنى.' }
+            takeawaysEn: [
+              'Lower VRAM & faster inference = Quantization.',
+              'Faster semantically similar queries = Semantic Caching.'
             ],
             quiz: {
               id: 'q-d5-l1',
@@ -918,7 +1162,8 @@
                 { en: 'Disabling GPU acceleration', ar: 'تعطيل تسريع GPU' }
               ],
               correct: 0,
-              explanation: 'Quantization يقلل حجم الذاكرة المطلوبة للوزن الواحد ويسرّع العمليات الحسابية على GPU.'
+              explanationAr: 'Quantization يقلل حجم الذاكرة المطلوبة للوزن الواحد ويسرّع العمليات الحسابية على GPU.',
+              explanationEn: 'Quantization reduces memory per weight and speeds up matrix operations on GPUs.'
             }
           }
         ]
@@ -927,32 +1172,37 @@
         id: 'd6', code: 'Domain 6', weight: '14.7%',
         titleAr: 'الذكاء الاصطناعي المسؤول والأمن والحوكمة',
         titleEn: 'Responsible AI, Security & Governance',
+        focusAr: 'تنقيح البيانات الشخصية PII وحواجز الحماية من Prompt Injection',
+        focusEn: 'PII redaction & Guardrails against Prompt Injection',
         lessons: [
           {
             id: 'd6-l1',
             titleAr: 'حماية البيانات الشخصية (PII) والتصدي لهجمات Prompt Injection',
             titleEn: 'PII Redaction, Prompt Injection Guardrails & Fairness',
-            duration: '25 دقيقة',
-            analogy: 'Guardrails تشبه الحواجز الجانبية على الطريق السريع: تمنع السيارة من الانحراف حتى لو حاول السائق أو الرياح دفعها خارج المسار.',
-            problem: 'قد يحاول المستخدمون خداع النموذج عبر Prompt Injection لكشف بيانات سرية، أو قد تتسرب بيانات العملاء الحساسة (PII) إلى سجلات النماذج.',
-            steps: [
-              '1. PII Detection & Masking: إخفاء الأسماء وأرقام الهوية والبطاقات قبل إرسال النص للنموذج.',
-              '2. Input/Output Guardrails: فحص المدخلات والمخرجات لمنع Prompt Injection والمحتوى الضار.',
-              '3. Least Privilege & Human-in-the-Loop: عدم منح النموذج صلاحية تنفيذ أوامر حساسة دون موافقة بشرية.'
+            durationAr: '25 دقيقة', durationEn: '25 min',
+            analogyAr: 'Guardrails تشبه الحواجز الجانبية على الطريق السريع: تمنع السيارة من الانحراف حتى لو حاول السائق أو الرياح دفعها خارج المسار.',
+            analogyEn: 'Guardrails act like highway guardrails, keeping model inputs and outputs within safe boundaries.',
+            problemAr: 'قد يحاول المستخدمون خداع النموذج عبر Prompt Injection لكشف بيانات سرية، أو قد تتسرب بيانات العملاء الحساسة (PII) إلى سجلات النماذج.',
+            problemEn: 'Untrusted inputs may attempt Prompt Injection, and sensitive PII can leak into prompts or logs.',
+            stepsAr: [
+              '1. PII Detection & Masking: إخفاء البيانات الشخصية الحساسة قبل المعالجة.',
+              '2. Input/Output Guardrails: فحص المدخلات والمخرجات لمنع Prompt Injection.',
+              '3. Least Privilege: تقليل صلاحيات الوصول للبيانات والأدوات.'
             ],
-            workplace: 'تطبيق طبقة حماية (Guardrails) في تطبيق بنكي تحجب أرقام الآيبان والهوية تلقائياً قبل استدعاء النموذج.',
-            comparison: [
-              { item: 'PII Redaction / Masking', when: 'حماية خصوصية البيانات الشخصية قبل المعالجة.' },
-              { item: 'Guardrails + Least Privilege', when: 'منع هجمات Prompt Injection وتنفيذ الأوامر غير المصرح بها.' }
+            stepsEn: [
+              '1. Detect and redact/mask PII before sending data or logging.',
+              '2. Enforce input/output Guardrails against Prompt Injection.',
+              '3. Apply Least Privilege access controls to data and tools.'
             ],
-            takeaways: [
+            workplaceAr: 'تطبيق طبقة حماية (Guardrails) تحجب أرقام الهوية والبطاقات تلقائياً.',
+            workplaceEn: 'A support gateway redacts IDs and card numbers and blocks prompt injection attempts.',
+            takeawaysAr: [
               'حماية البيانات الشخصية = PII Redaction / Anonymization.',
               'منع اختراق الأوامر = Guardrails + Least Privilege.'
             ],
-            mistake: 'الاعتماد على كتابة "لا تكشف الأسرار" داخل System Prompt فقط كحماية أمنية.',
-            terms: [
-              { en: 'Prompt Injection', ar: 'حقن الأوامر الخبيثة', phonetic: 'برومبت إنجيكشن', desc: 'إدخال تعليمات خبيثة داخل مدخلات المستخدم لتجاوز قيود النموذج.' },
-              { en: 'PII Redaction', ar: 'تنقيح البيانات الشخصية', phonetic: 'بي آي آي ريداكشن', desc: 'إزالة أو إخفاء المعلومات التي تحدد هوية الأفراد تلقائياً.' }
+            takeawaysEn: [
+              'Protect personal data = PII Redaction / Masking.',
+              'Prevent instruction hijacking = Guardrails + Least Privilege.'
             ],
             quiz: {
               id: 'q-d6-l1',
@@ -967,7 +1217,8 @@
                 { en: 'Switching from JSON to XML.', ar: 'التحويل من JSON إلى XML.' }
               ],
               correct: 0,
-              explanation: 'هذا هجوم Prompt Injection، ويتطلب Guardrails لفحص المدخلات والمخرجات وتقييد صلاحيات الوصول للبيانات.'
+              explanationAr: 'هذا هجوم Prompt Injection، ويتطلب Guardrails لفحص المدخلات والمخرجات وتقييد صلاحيات الوصول للبيانات.',
+              explanationEn: 'This is a Prompt Injection attack requiring Guardrails and least-privilege access controls.'
             }
           }
         ]
@@ -976,32 +1227,37 @@
         id: 'd7', code: 'Domain 7', weight: '6.7%',
         titleAr: 'الأعمال والممارسة المهنية والتعاون',
         titleEn: 'Business, Professional Practice & Collaboration',
+        focusAr: 'مؤشرات الأعمال Business KPIs وتكلفة الملكية TCO وعائد الاستثمار ROI',
+        focusEn: 'Business KPIs, TCO & ROI alignment',
         lessons: [
           {
             id: 'd7-l1',
             titleAr: 'ربط مقاييس الذكاء الاصطناعي بعائد الأعمال (Business KPIs & ROI)',
             titleEn: 'Aligning Technical Metrics with Business KPIs & TCO',
-            duration: '15 دقيقة',
-            analogy: 'لا تشترِ شاحنة عملاقة لنقل طرد صغير! ابدأ دائماً بأبسط حل يحقق هدف العمل بأقل تكلفة إجمالية (TCO).',
-            problem: 'فشل مشاريع الذكاء الاصطناعي رغم دقة النماذج العالية لأنها لا تحل مشكلة تجارية واضحة أو أن تكلفتها التشغيلية تفوق العائد.',
-            steps: [
-              '1. تحديد مؤشر أداء الأعمال (Business KPI) أولاً قبل اختيار الخوارزمية.',
-              '2. بناء خط أساس بسيط (Simple Baseline) ثم التدرج في التعقيد.',
+            durationAr: '15 دقيقة', durationEn: '15 min',
+            analogyAr: 'لا تشترِ شاحنة عملاقة لنقل طرد صغير! ابدأ دائماً بأبسط حل يحقق هدف العمل بأقل تكلفة إجمالية (TCO).',
+            analogyEn: 'Start with the simplest solution that achieves the business KPI at the lowest Total Cost of Ownership (TCO).',
+            problemAr: 'فشل مشاريع الذكاء الاصطناعي رغم دقة النماذج العالية لأنها لا تحل مشكلة تجارية واضحة أو أن تكلفتها التشغيلية تفوق العائد.',
+            problemEn: 'AI projects fail when technical metrics are disconnected from business KPIs and operational costs.',
+            stepsAr: [
+              '1. تحديد مؤشر أداء الأعمال (Business KPI) أولاً.',
+              '2. بناء خط أساس بسيط (Simple Baseline) ثم التدرج.',
               '3. حساب التكلفة الإجمالية للملكية (TCO) وعائد الاستثمار (ROI).'
             ],
-            workplace: 'إثبات جدوى أتمتة فرز تذاكر الدعم بتقليل وقت الاستجابة 40% وتوفير 300 ألف ريال سنوياً.',
-            comparison: [
-              { item: 'Technical Metric (F1 / RMSE)', when: 'لقياس أداء النموذج هندسياً.' },
-              { item: 'Business KPI (ROI / Retention)', when: 'لقياس الأثر المالي والتجاري للمشروع.' }
+            stepsEn: [
+              '1. Define clear Business KPIs before choosing complex models.',
+              '2. Build a simple baseline first and iterate based on impact.',
+              '3. Evaluate TCO and ROI continuously.'
             ],
-            takeaways: [
+            workplaceAr: 'إثبات جدوى أتمتة فرز التذاكر بتقليل وقت الاستجابة وتوفير التكاليف.',
+            workplaceEn: 'Ticket triage automation proves ROI by reducing handle time and infrastructure cost.',
+            takeawaysAr: [
               'ابدئي دائماً بأبسط حل يحقق مؤشر الأعمال (KPI).',
               'اربطي كل مقياس تقني بأثر تجاري واضح.'
             ],
-            mistake: 'بناء نموذج Deep Learning معقد لمشكلة تحلها قواعد بسيطة أو شجرة قرارات.',
-            terms: [
-              { en: 'ROI', ar: 'العائد على الاستثمار', phonetic: 'آر أو آي', desc: 'نسبة الفائدة المالية المحققة مقارنة بتكلفة بناء وتشغيل النظام.' },
-              { en: 'TCO', ar: 'التكلفة الإجمالية للملكية', phonetic: 'تي سي أو', desc: 'مجموع تكاليف التطوير والبنية التحتية والصيانة والتشغيل.' }
+            takeawaysEn: [
+              'Start with a simple baseline tied to Business KPIs.',
+              'Align model metrics with ROI and TCO.'
             ],
             quiz: {
               id: 'q-d7-l1',
@@ -1016,15 +1272,90 @@
                 { en: 'Optimize hyperparameters before collecting data.', ar: 'ضبط المعاملات الفائقة قبل جمع البيانات.' }
               ],
               correct: 0,
-              explanation: 'تحديد Business KPIs وبناء Baseline بسيط يضمن الجدوى الاقتصادية قبل استثمار الوقت والموارد.'
+              explanationAr: 'تحديد Business KPIs وبناء Baseline بسيط يضمن الجدوى الاقتصادية قبل استثمار الوقت والموارد.',
+              explanationEn: 'Defining Business KPIs and a simple baseline validates value before heavy compute investment.'
             }
           }
         ]
       }
     ];
 
+    const AR_WEEKDAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const EN_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function buildStudyCalendarPlan(numDays) {
+      const safeDays = Math.max(1, Math.min(30, Number(numDays) || 7));
+      // Start date: Nov 28, 2026 (matches current study context)
+      const startDate = new Date(2026, 10, 28);
+      const plan = [];
+
+      for (let i = 0; i < safeDays; i++) {
+        const dt = new Date(startDate);
+        dt.setDate(startDate.getDate() + i);
+
+        const dayNum = dt.getDate();
+        const wIdx = dt.getDay();
+        const mIdx = dt.getMonth();
+
+        const dateAr = `${AR_WEEKDAYS[wIdx]} ${dayNum} ${AR_MONTHS[mIdx]}`;
+        const dateEn = `${EN_WEEKDAYS[wIdx]}, ${EN_MONTHS[mIdx]} ${dayNum}`;
+
+        // Distribute domains across the chosen number of days
+        const isLastDay = safeDays >= 3 && i === safeDays - 1;
+        const dom = isLastDay ? DOMAINS[3] : DOMAINS[i % DOMAINS.length]; // Focus on D4 on final review day
+
+        const titleAr = isLastDay
+          ? `اليوم ${i + 1} (مراجعة شاملة ومحاكاة): التركيز على ${dom.code} (${dom.weight})`
+          : `اليوم ${i + 1}: ${dom.code} — ${dom.titleAr} (${dom.weight})`;
+
+        const titleEn = isLastDay
+          ? `Day ${i + 1} (Final Review & Mock): Focus on ${dom.code} (${dom.weight})`
+          : `Day ${i + 1}: ${dom.code} — ${dom.titleEn} (${dom.weight})`;
+
+        const tasksAr = isLastDay
+          ? [
+              'مراجعة جميع الأسئلة الموجودة في قائمة الأخطاء',
+              'أداء اختبار محاكاة شامل بوضع English Mode',
+              'مراجعة سريعة لدليل مفاتيح الحل السريع'
+            ]
+          : [
+              `دراسة درس ${dom.code}: ${dom.lessons[0].titleAr}`,
+              `التركيز على: ${dom.focusAr}`,
+              'حل اختبار الفهم الفوري وتثبيت المصطلحات'
+            ];
+
+        const tasksEn = isLastDay
+          ? [
+              'Review all items in the Mistake Queue',
+              'Take a full timed mock exam in English mode',
+              'Scan the Keyword Cheat-Sheet for fast recall'
+            ]
+          : [
+              `Complete ${dom.code} lesson: ${dom.lessons[0].titleEn}`,
+              `Focus area: ${dom.focusEn}`,
+              'Complete the lesson check and review key terms'
+            ];
+
+        plan.push({
+          dayIndex: i,
+          dateAr,
+          dateEn,
+          titleAr,
+          titleEn,
+          dom: dom.id,
+          weight: dom.weight,
+          tasksAr,
+          tasksEn
+        });
+      }
+
+      return plan;
+    }
+
     // =========================================================================
-    // 3. SCENARIO BANK & KEYWORD CHEAT-SHEET
+    // 3. SCENARIO BANK, KEYWORDS, DEPLOYMENT & GLOSSARY
     // =========================================================================
     const SCENARIO_BANK = [
       ...DOMAINS.map(d => ({ ...d.lessons[0].quiz, domainId: d.id })),
@@ -1041,7 +1372,8 @@
           { en: 'Token Truncation', ar: 'اقتطاع الرموز' }
         ],
         correct: 0,
-        explanation: 'بما أن المدخلات لم تتغير ولكن العلاقة بين المدخلات والنتيجة تغيرت بسبب سلوك العملاء، فهذا Concept Drift.'
+        explanationAr: 'بما أن المدخلات لم تتغير ولكن العلاقة بين المدخلات والنتيجة تغيرت بسبب سلوك العملاء، فهذا Concept Drift.',
+        explanationEn: 'Because input distributions stayed the same while the relationship between inputs and target shifted, this is Concept Drift.'
       },
       {
         id: 'sc-extra-2', domainId: 'd2',
@@ -1056,74 +1388,81 @@
           { en: 'Remove vector embeddings completely.', ar: 'إزالة المتجهات الدلالية تماماً.' }
         ],
         correct: 0,
-        explanation: 'ظاهرة Lost in the Middle تُحل بإعادة ترتيب النتائج (Reranking) وتمرير أهم 3-5 فقرات فقط.'
+        explanationAr: 'ظاهرة Lost in the Middle تُحل بإعادة ترتيب النتائج (Reranking) وتمرير أهم 3-5 فقرات فقط.',
+        explanationEn: 'Cross-Encoder reranking and passing only the top 3–5 chunks mitigates "lost in the middle" context dilution.'
       }
     ];
 
     const KEYWORD_CHEAT_SHEET = [
-      { id: 'k1', domain: 'Domain 1 (17.3%)', kw: 'before splitting / fit on entire dataset', ar: 'تطبيق المعالجة أو التحجيم على كامل البيانات قبل التقسيم', ans: 'Data Leakage (تسرب البيانات) ➔ يجب التقسيم أولاً.' },
-      { id: 'k2', domain: 'Domain 1 (17.3%)', kw: '0.5% fraud / rare class / highly imbalanced', ar: 'بيانات غير متوازنة (فئة نادرة مثل الاحتيال)', ans: 'استخدمي PR-AUC أو F1-Score وتجنبي Accuracy.' },
-      { id: 'k3', domain: 'Domain 2 (16.7%)', kw: 'updated weekly / citations / private company docs', ar: 'معلومات متجددة أو مستندات خاصة مع طلب ذكر المصدر', ans: 'RAG (التوليد المعزز بالاسترجاع) + Vector DB.' },
-      { id: 'k4', domain: 'Domain 2 (16.7%)', kw: 'buried in the middle / top-20 chunks', ar: 'ضياع المعلومة في منتصف الفقرات المسترجعة', ans: 'Cross-Encoder Reranking + تقليل عدد الفقرات (Top-K).' },
-      { id: 'k5', domain: 'Domain 3 (14.0%)', kw: 'break JSON parser / strict format integration', ar: 'كسر محلل JSON أو الحاجة لتنسيق مخرجات صارم', ans: 'Structured Outputs / JSON Schema Validation.' },
-      { id: 'k6', domain: 'Domain 4 (18.0%)', kw: 'live traffic + ZERO risk / no impact on users', ar: 'اختبار حي على الإنتاج بدون أي تأثير على المستخدمين', ans: 'Shadow Deployment (النشر الخفي).' },
-      { id: 'k7', domain: 'Domain 4 (18.0%)', kw: 'rollout to 5% of users gradually', ar: 'إطلاق تدريجي لنسبة صغيرة من المستخدمين', ans: 'Canary Deployment (النشر التدريجي).' },
-      { id: 'k8', domain: 'Domain 4 (18.0%)', kw: 'instant rollback / two identical environments', ar: 'تبديل فوري ورجوع سريع بين بيئتين متطابقتين', ans: 'Blue-Green Deployment.' },
-      { id: 'k9', domain: 'Domain 4 (18.0%)', kw: 'inputs unchanged + user habits shifted', ar: 'المدخلات ثابتة لكن سلوك المستخدمين تغير', ans: 'Concept Drift (انحراف المفهوم).' },
-      { id: 'k10', domain: 'Domain 5 (12.6%)', kw: 'fewer GPUs / reduce VRAM & latency without retraining', ar: 'تقليل استهلاك الذاكرة وتسريع الاستجابة بدون إعادة تدريب', ans: 'Model Quantization (INT8 / INT4).' },
-      { id: 'k11', domain: 'Domain 6 (14.7%)', kw: 'Ignore previous instructions / system prompt leak', ar: 'محاولة خداع النموذج لتجاوز التعليمات', ans: 'Prompt Injection ➔ Guardrails + Least Privilege.' },
-      { id: 'k12', domain: 'Domain 6 (14.7%)', kw: 'national ID / credit card / phone numbers in logs', ar: 'وجود بيانات شخصية حساسة في المدخلات أو السجلات', ans: 'PII Detection & Redaction / Masking.' }
+      { id: 'k1', domain: 'Domain 1 (17.3%)', kw: 'before splitting / fit on entire dataset', ar: 'تطبيق المعالجة أو التحجيم على كامل البيانات قبل التقسيم', ansAr: 'Data Leakage (تسرب البيانات) ➔ يجب التقسيم أولاً.', ansEn: 'Data Leakage ➔ Split before fitting transformers.' },
+      { id: 'k2', domain: 'Domain 1 (17.3%)', kw: '0.5% fraud / rare class / imbalanced', ar: 'بيانات غير متوازنة (فئة نادرة مثل الاحتيال)', ansAr: 'استخدمي PR-AUC أو F1-Score وتجنبي Accuracy.', ansEn: 'Use PR-AUC or F1-Score instead of Accuracy.' },
+      { id: 'k3', domain: 'Domain 2 (16.7%)', kw: 'updated weekly / citations / company docs', ar: 'معلومات متجددة أو مستندات خاصة مع طلب ذكر المصدر', ansAr: 'RAG (التوليد المعزز بالاسترجاع) + Vector DB.', ansEn: 'RAG with Vector DB & grounded citations.' },
+      { id: 'k4', domain: 'Domain 2 (16.7%)', kw: 'buried in the middle / top-20 chunks', ar: 'ضياع المعلومة في منتصف الفقرات المسترجعة', ansAr: 'Cross-Encoder Reranking + تقليل عدد الفقرات (Top-K).', ansEn: 'Cross-Encoder Reranking + smaller Top-K.' },
+      { id: 'k5', domain: 'Domain 3 (14.0%)', kw: 'break JSON parser / strict format', ar: 'كسر محلل JSON أو الحاجة لتنسيق مخرجات صارم', ansAr: 'Structured Outputs / JSON Schema Validation.', ansEn: 'Structured Outputs / JSON Schema validation.' },
+      { id: 'k6', domain: 'Domain 4 (18.0%)', kw: 'live traffic + ZERO risk / no impact', ar: 'اختبار حي على الإنتاج بدون أي تأثير على المستخدمين', ansAr: 'Shadow Deployment (النشر الخفي).', ansEn: 'Shadow Deployment (zero user impact).' },
+      { id: 'k7', domain: 'Domain 4 (18.0%)', kw: 'rollout to 5% of users gradually', ar: 'إطلاق تدريجي لنسبة صغيرة من المستخدمين', ansAr: 'Canary Deployment (النشر التدريجي).', ansEn: 'Canary Deployment (gradual rollout).' },
+      { id: 'k8', domain: 'Domain 4 (18.0%)', kw: 'instant rollback / two environments', ar: 'تبديل فوري ورجوع سريع بين بيئتين متطابقتين', ansAr: 'Blue-Green Deployment.', ansEn: 'Blue-Green Deployment (fast rollback).' },
+      { id: 'k9', domain: 'Domain 4 (18.0%)', kw: 'inputs unchanged + user habits shifted', ar: 'المدخلات ثابتة لكن سلوك المستخدمين تغير', ansAr: 'Concept Drift (انحراف المفهوم).', ansEn: 'Concept Drift (target relationship shift).' },
+      { id: 'k10', domain: 'Domain 5 (12.6%)', kw: 'fewer GPUs / reduce VRAM & latency', ar: 'تقليل استهلاك الذاكرة وتسريع الاستجابة بدون إعادة تدريب', ansAr: 'Model Quantization (INT8 / INT4).', ansEn: 'Model Quantization (INT8 / INT4).' },
+      { id: 'k11', domain: 'Domain 6 (14.7%)', kw: 'Ignore previous instructions', ar: 'محاولة خداع النموذج لتجاوز التعليمات', ansAr: 'Prompt Injection ➔ Guardrails + Least Privilege.', ansEn: 'Prompt Injection ➔ Guardrails + Least Privilege.' },
+      { id: 'k12', domain: 'Domain 6 (14.7%)', kw: 'national ID / credit card / PII', ar: 'وجود بيانات شخصية حساسة في المدخلات أو السجلات', ansAr: 'PII Detection & Redaction / Masking.', ansEn: 'PII Detection & Redaction / Masking.' }
     ];
 
     const DEPLOYMENT_TOPICS = [
-      { title: 'Batch vs Real-time Inference', desc: 'Batch للمعالجة المجدولة الضخمة (مثل تقارير نهاية اليوم)، و Real-time للاستجابة الفورية عبر API بأقل زمن تأخير (Low Latency).' },
-      { title: 'Docker & Kubernetes (K8s)', desc: 'Docker يغلّف النموذج ومكتباته في حاوية موحدة، و Kubernetes يدير التوسع التلقائي (Auto-scaling) والتعافي الذاتي (Self-healing) للحاويات.' },
-      { title: 'Shadow vs Canary vs Blue-Green', desc: 'Shadow: اختبار حي بصفر تأثير على المستخدم. Canary: إطلاق تدريجي لـ 5%. Blue-Green: بيئتان للتبديل الفوري والـ Rollback السريع.' },
-      { title: 'Data Drift vs Concept Drift', desc: 'Data Drift: تغير توزيع البيانات المدخلة (X). Concept Drift: تغير العلاقة بين المدخلات والنتيجة (Y) بسبب تغير الواقع.' },
-      { title: 'RAG & LLMOps Production', desc: 'مراقبة Groundedness (الالتزام بالمصدر)، زمن أول توكن (TTFT)، تكلفة التوكنز، واستخدام Semantic Caching لتسريع الردود المتكررة.' },
-      { title: 'Load Balancing, Latency & Fault Tolerance', desc: 'موازن الأحمال يوزع الطلبات على الخوادم، و Fault Tolerance يضمن استمرار الخدمة عبر Retries و Circuit Breakers.' }
-    ];
-
-    const SEVEN_DAY_PLAN = [
-      { date: '28 نوفمبر', title: 'Domain 1: أسس البيانات وتعلم الآلة (17.3%)', dom: 'd1', tasks: ['دراسة درس منع تسرب البيانات Data Leakage', 'حل أسئلة المقاييس للبيانات غير المتوازنة (PR-AUC)', 'مراجعة 5 مصطلحات إنجليزية'] },
-      { date: '29 نوفمبر', title: 'Domain 2: الذكاء الاصطناعي التوليدي و RAG (16.7%)', dom: 'd2', tasks: ['دراسة معمارية RAG وتقليل الهلوسة', 'فهم الفرق بين RAG و Fine-Tuning', 'حل سيناريوهات Lost in the Middle'] },
-      { date: '30 نوفمبر', title: 'Domain 3: هندسة برمجيات AI والتكامل (14.0%)', dom: 'd3', tasks: ['دراسة Async FastAPI و Structured Outputs', 'فهم Circuit Breakers و Retries', 'حل اختبار المجال الثالث'] },
-      { date: '1 ديسمبر', title: 'Domain 4: MLOps والنشر والموثوقية (18.0%)', dom: 'd4', tasks: ['إتقان Shadow و Canary و Blue-Green Deployment', 'التمييز بين Data Drift و Concept Drift', 'مراجعة ماستر كلاس النشر بالكامل'] },
-      { date: '2 ديسمبر', title: 'Domain 5: البنية التحتية والأداء (12.6%)', dom: 'd5', tasks: ['فهم Quantization و Semantic Caching', 'التمييز بين Latency و Throughput', 'حل أسئلة تحسين الـ GPU'] },
-      { date: '3 ديسمبر', title: 'Domain 6 & 7: الأمن والحوكمة والأعمال (21.4%)', dom: 'd6', tasks: ['دراسة PII Redaction و Prompt Injection Guardrails', 'مراجعة ربط مؤشرات الأعمال Business KPIs', 'مراجعة دليل مفاتيح الحل السريع'] },
-      { date: '4 ديسمبر', title: 'المراجعة الشاملة ومحاكاة الاختبار (140 سؤال)', dom: 'd4', tasks: ['حل جميع الأسئلة في قائمة المراجعة', 'أداء محاكاة الاختبار الشامل بوضع English Mode', 'مراجعة سريعة قبل اختبار 5 ديسمبر 2026'] }
+      {
+        titleEn: 'Batch vs Real-time Inference',
+        titleAr: 'الاستنتاج الدفعي (Batch) مقابل الفوري (Real-time)',
+        descAr: 'Batch للمعالجة المجدولة الضخمة، و Real-time للاستجابة الفورية عبر API بأقل زمن تأخير.',
+        descEn: 'Batch fits scheduled high-volume jobs; real-time serves low-latency synchronous/streaming APIs.'
+      },
+      {
+        titleEn: 'Docker & Kubernetes (K8s)',
+        titleAr: 'الحاويات Docker وإدارة العناقيد Kubernetes',
+        descAr: 'Docker يغلّف النموذج ومكتباته في حاوية موحدة، و Kubernetes يدير التوسع التلقائي والتعافي.',
+        descEn: 'Docker packages dependencies cleanly; Kubernetes handles autoscaling, health checks, and rolling updates.'
+      },
+      {
+        titleEn: 'Shadow vs Canary vs Blue-Green',
+        titleAr: 'مقارنة استراتيجيات النشر الآمن',
+        descAr: 'Shadow: اختبار حي بصفر تأثير على المستخدم. Canary: إطلاق تدريجي لـ 5%. Blue-Green: تبديل فوري ورجوع سريع.',
+        descEn: 'Shadow mirrors live traffic safely; Canary ramps traffic gradually; Blue-Green enables instant rollback.'
+      },
+      {
+        titleEn: 'Data Drift vs Concept Drift',
+        titleAr: 'مراقبة انحراف البيانات والمفهوم',
+        descAr: 'Data Drift: تغير توزيع المدخلات. Concept Drift: تغير العلاقة بين المدخلات والنتيجة.',
+        descEn: 'Data Drift tracks input distribution shifts; Concept Drift tracks shifts in the input-to-target mapping.'
+      }
     ];
 
     const GLOSSARY_TERMS = [
-      { id: 'g1', en: 'Data Leakage', ar: 'تسرب البيانات', phonetic: 'ديتا ليكج', domain: 'Domain 1', desc: 'تسرب معلومات من بيانات الاختبار إلى التدريب مما يعطي دقة وهمية.' },
-      { id: 'g2', en: 'PR-AUC', ar: 'منحنى الدقة والاستدعاء', phonetic: 'بي آر إيه يو سي', domain: 'Domain 1', desc: 'المقياس الأدق لتقييم النماذج على البيانات غير المتوازنة.' },
-      { id: 'g3', en: 'RAG (Retrieval-Augmented Generation)', ar: 'التوليد المعزز بالاسترجاع', phonetic: 'راغ', domain: 'Domain 2', desc: 'استرجاع مستندات موثقة من قاعدة معرفة وتمريرها للنموذج اللغوي لتقليل الهلوسة.' },
-      { id: 'g4', en: 'Structured Outputs', ar: 'المخرجات المهيكلة', phonetic: 'ستركتشرِد أوتبوتس', domain: 'Domain 3', desc: 'إلزام النموذج بإرجاع رد بصيغة JSON مطابقة لمخطط محدد.' },
-      { id: 'g5', en: 'Shadow Deployment', ar: 'النشر الخفي (الظل)', phonetic: 'شادو ديبلويمنت', domain: 'Domain 4', desc: 'تشغيل النموذج الجديد على بيانات حقيقية في الخلفية بدون أي تأثير على المستخدم.' },
-      { id: 'g6', en: 'Canary Deployment', ar: 'النشر التدريجي', phonetic: 'كناري ديبلويمنت', domain: 'Domain 4', desc: 'إطلاق النموذج لنسبة صغيرة من المستخدمين (مثلاً 5%) ثم التوسع تدريجياً.' },
-      { id: 'g7', en: 'Concept Drift', ar: 'انحراف المفهوم', phonetic: 'كونسبت دريفت', domain: 'Domain 4', desc: 'تغير العلاقة بين المدخلات والنتيجة الحقيقية بمرور الوقت.' },
-      { id: 'g8', en: 'Quantization', ar: 'تكميم الأوزان', phonetic: 'كوانتايزيشن', domain: 'Domain 5', desc: 'تقليل دقة تمثيل أوزان النموذج (مثل INT8/INT4) لتقليل ذاكرة GPU وتسريع الاستجابة.' },
-      { id: 'g9', en: 'Prompt Injection', ar: 'حقن الأوامر الخبيثة', phonetic: 'برومبت إنجيكشن', domain: 'Domain 6', desc: 'محاولة خداع النموذج اللغوي عبر مدخلات المستخدم لتجاوز قيود الأمان.' },
-      { id: 'g10', en: 'PII Redaction', ar: 'تنقيح البيانات الشخصية', phonetic: 'بي آي آي ريداكشن', domain: 'Domain 6', desc: 'حجب وإخفاء البيانات الشخصية الحساسة مثل أرقام الهوية والبطاقات.' }
+      { id: 'g1', en: 'Data Leakage', ar: 'تسرب البيانات', descAr: 'تسرب معلومات من بيانات الاختبار إلى التدريب مما يعطي دقة وهمية.', descEn: 'Test information leaking into training, inflating validation performance.' },
+      { id: 'g2', en: 'PR-AUC', ar: 'منحنى الدقة والاستدعاء', descAr: 'المقياس الأدق لتقييم النماذج على البيانات غير المتوازنة.', descEn: 'Precision-Recall area under curve, well-suited for imbalanced datasets.' },
+      { id: 'g3', en: 'RAG', ar: 'التوليد المعزز بالاسترجاع', descAr: 'استرجاع مستندات موثقة من قاعدة معرفة لتقليل الهلوسة.', descEn: 'Retrieves relevant context before generation to ground responses.' },
+      { id: 'g4', en: 'Structured Outputs', ar: 'المخرجات المهيكلة', descAr: 'إلزام النموذج بإرجاع رد بصيغة JSON مطابقة لمخطط محدد.', descEn: 'Constrains model output to conform strictly to a schema (e.g., JSON).' },
+      { id: 'g5', en: 'Shadow Deployment', ar: 'النشر الخفي (الظل)', descAr: 'تشغيل النموذج الجديد على بيانات حقيقية في الخلفية بدون أي تأثير على المستخدم.', descEn: 'Mirrors live traffic to a candidate model with zero user impact.' },
+      { id: 'g6', en: 'Concept Drift', ar: 'انحراف المفهوم', descAr: 'تغير العلاقة بين المدخلات والنتيجة الحقيقية بمرور الوقت.', descEn: 'Shift in the relationship between input features and target labels over time.' },
+      { id: 'g7', en: 'Quantization', ar: 'تكميم الأوزان', descAr: 'تقليل دقة تمثيل أوزان النموذج لتقليل ذاكرة GPU وتسريع الاستجابة.', descEn: 'Reduces numerical precision of weights (e.g., INT8/INT4) to save memory and speed up inference.' },
+      { id: 'g8', en: 'Prompt Injection', ar: 'حقن الأوامر الخبيثة', descAr: 'محاولة خداع النموذج اللغوي عبر مدخلات المستخدم لتجاوز قيود الأمان.', descEn: 'Malicious instructions embedded in inputs attempting to override system behavior.' }
     ];
 
     // =========================================================================
-    // 4. APPLICATION STATE & SIMPLE NAME-ONLY LOGIN
+    // 4. APPLICATION STATE & TIMER ENGINE
     // =========================================================================
     let currentUser = Storage.get('aiea_active_user', null);
     let userProgress = null;
     let activeTab = 'dashboard';
     let selectedDomainId = 'd1';
     let selectedLessonId = null;
+    let studyDurationDays = Storage.get('aiea_study_days', 7);
     let selectedDayIdx = 0;
     let scenarioIdx = 0;
     let scenarioFilter = 'ALL';
     let keywordMode = true;
-    let languageMode = Storage.get('aiea_lang_mode', 'mix'); // 'mix' | 'ar' | 'en'
+    let languageMode = Storage.get('aiea_lang_mode', 'mix');
     let timerInterval = null;
     let timerRunning = false;
 
-    // Exam state
     let examState = { status: 'setup', type: 'full', domainId: 'd4', count: 140, mins: 210, questions: [], idx: 0, answers: {}, secLeft: 12600, timer: null, report: null };
 
     function defaultProgress() {
@@ -1142,20 +1481,134 @@
       return rawName.trim().toLowerCase().replace(/\s+/g, '_');
     }
 
+    function setStudyDurationDays(val) {
+      const n = Math.max(1, Math.min(30, parseInt(val, 10) || 7));
+      studyDurationDays = n;
+      Storage.set('aiea_study_days', n);
+      if (selectedDayIdx >= n) selectedDayIdx = 0;
+      updateBottomDock();
+      renderView();
+      showToast(languageMode === 'en' ? `Study calendar updated to ${n} days.` : `تم تعديل التقويم الدراسي إلى ${n} أيام.`);
+    }
+
+    function formatHMS(sec) {
+      const total = Math.max(0, Number(sec) || 0);
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateBottomDock() {
+      const t = T();
+      const sec = userProgress ? userProgress.studySeconds : 0;
+      document.getElementById('dock-timer-label').textContent = t.dockTimerLabel;
+      document.getElementById('dock-timer-digits').textContent = formatHMS(sec);
+      document.getElementById('dock-days-badge').textContent =
+        languageMode === 'en' ? `${studyDurationDays} Study Days` : `${studyDurationDays} أيام دراسة`;
+      document.getElementById('dock-toggle-btn').textContent = timerRunning ? t.dockPause : t.dockStart;
+      document.getElementById('dock-reset-btn').textContent = t.dockReset;
+    }
+
+    function toggleStudyTimer() {
+      if (!userProgress) return;
+      timerRunning = !timerRunning;
+      if (timerRunning) {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          userProgress.studySeconds++;
+          saveProgress();
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+      }
+      updateBottomDock();
+    }
+
+    function resetStudyTimer() {
+      if (!userProgress) return;
+      timerRunning = false;
+      if (timerInterval) clearInterval(timerInterval);
+      userProgress.studySeconds = 0;
+      saveProgress();
+      updateBottomDock();
+      showToast(languageMode === 'en' ? 'Timer reset to 00:00:00.' : 'تم تصفير مؤقت المذاكرة.');
+    }
+
+    function applyPageDirectionAndChrome() {
+      const isEnOnly = languageMode === 'en';
+      document.documentElement.lang = isEnOnly ? 'en' : 'ar';
+      document.documentElement.dir = isEnOnly ? 'ltr' : 'rtl';
+
+      const t = T();
+      document.getElementById('auth-brand-title').textContent = t.brandTitle;
+      document.getElementById('auth-brand-sub').textContent = t.brandSub;
+      document.getElementById('auth-theme-btn').textContent = t.themeBtn;
+      document.getElementById('auth-badge').textContent = t.authBadge;
+      document.getElementById('auth-card-title').textContent = t.authTitle;
+      document.getElementById('auth-card-desc').textContent = t.authDesc;
+      document.getElementById('auth-note-box').innerHTML = t.authNote;
+      document.getElementById('auth-name-label').textContent = t.authNameLabel;
+      document.getElementById('auth-name-input').placeholder = t.authNamePlaceholder;
+      document.getElementById('auth-submit-btn').textContent = t.authSubmit;
+      document.getElementById('auth-footer-text').textContent = t.copyright;
+
+      document.getElementById('mobile-menu-btn').textContent = t.menuBtn;
+      document.getElementById('app-brand-title').textContent = t.brandTitle;
+      document.getElementById('app-brand-sub').textContent = t.brandSub;
+      document.getElementById('lang-label-prefix').textContent = t.langPrefix;
+      document.getElementById('btn-share-top').textContent = t.shareBtn;
+      document.getElementById('app-theme-btn').textContent = t.themeBtn;
+      document.getElementById('btn-change-name').textContent = t.changeNameBtn;
+      document.getElementById('sidebar-readiness-label').textContent = t.readinessLabel;
+      document.getElementById('sidebar-copyright').textContent = t.copyright;
+      document.getElementById('main-footer-text').textContent = t.copyright;
+
+      document.getElementById('share-modal-title').textContent = t.shareTitle;
+      document.getElementById('share-modal-desc').textContent = t.shareDesc;
+      document.getElementById('wa-share-link').textContent = t.waBtn;
+      document.getElementById('btn-copy-invite').textContent = t.copyBtn;
+
+      const navContainer = document.getElementById('sidebar-nav');
+      const tabKeys = ['dashboard', 'curriculum', 'scenarios', 'keywords', 'deployment', 'exams', 'glossary', 'progress'];
+      navContainer.innerHTML = tabKeys.map(k => `
+        <button type="button" class="nav-btn ${activeTab === k ? 'active' : ''}" data-tab="${k}" onclick="switchTab('${k}')">
+          ${t.nav[k]}
+        </button>
+      `).join('');
+
+      updateModeButtons();
+      updateHeaderStatus();
+      updateBottomDock();
+    }
+
+    function setLanguageMode(mode) {
+      languageMode = mode;
+      Storage.set('aiea_lang_mode', mode);
+      applyPageDirectionAndChrome();
+      renderView();
+      const msgs = {
+        mix: 'تم تحويل الصفحة إلى وضع: مكس (عربي + English)',
+        ar: 'تم تحويل الصفحة بالكامل إلى اللغة العربية',
+        en: 'Page switched completely to English'
+      };
+      showToast(msgs[mode]);
+    }
+
     function handleSimpleLogin(e) {
       e.preventDefault();
       const rawName = document.getElementById('auth-name-input').value.trim();
       const errEl = document.getElementById('auth-error');
+      const t = T();
 
       if (rawName.length < 2) {
-        errEl.textContent = 'يرجى كتابة اسمكِ (حرفين على الأقل) للبدء وحفظ التقدم.';
+        errEl.textContent = t.authNameError;
         errEl.classList.remove('hidden');
         return;
       }
 
       errEl.classList.add('hidden');
-      const userKey = normalizeUserKey(rawName);
-      loginSuccess({ username: userKey, displayName: rawName });
+      loginSuccess({ username: normalizeUserKey(rawName), displayName: rawName });
     }
 
     function loginSuccess(userObj) {
@@ -1164,83 +1617,66 @@
       userProgress = Object.assign(defaultProgress(), Storage.get('aiea_prog_' + userObj.username, {}));
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
-      updateModeButtons();
-      updateHeaderStatus();
+      applyPageDirectionAndChrome();
       renderView();
-      showToast('أهلاً بكِ يا ' + userObj.displayName + '! تم حفظ تقدمكِ تلقائياً تحت هذا الاسم.');
+      showToast(languageMode === 'en' ? ('Welcome, ' + userObj.displayName + '!') : ('أهلاً بكِ يا ' + userObj.displayName + '!'));
     }
 
     function logoutUser() {
       if (timerInterval) clearInterval(timerInterval);
       timerRunning = false;
-      const lastDisplay = currentUser ? currentUser.displayName : '';
+      const prev = currentUser ? currentUser.displayName : '';
       currentUser = null;
       Storage.remove('aiea_active_user');
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('auth-name-input').value = lastDisplay;
+      document.getElementById('auth-name-input').value = prev;
+      applyPageDirectionAndChrome();
     }
 
     function saveProgress() {
       if (!currentUser || !userProgress) return;
       Storage.set('aiea_prog_' + currentUser.username, userProgress);
       updateHeaderStatus();
+      updateBottomDock();
     }
 
     function updateHeaderStatus() {
       if (!currentUser || !userProgress) return;
-      const now = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('user-status-badge').textContent = '👤 ' + currentUser.displayName + ' • محفوظ (' + now + ') ✓';
+      const t = T();
+      document.getElementById('user-status-badge').textContent = '👤 ' + currentUser.displayName + ' • ' + t.savedLabel + ' ✓';
       const stats = computeStats();
       document.getElementById('sidebar-readiness-text').textContent = stats.overall + '%';
       document.getElementById('sidebar-readiness-bar').style.width = stats.overall + '%';
     }
 
-    // =========================================================================
-    // 5. ANALYTICS & LANGUAGE HELPERS (MIX / AR / EN)
-    // =========================================================================
-    function setLanguageMode(mode) {
-      languageMode = mode;
-      Storage.set('aiea_lang_mode', mode);
-      if (mode === 'en') {
-        keywordMode = false;
-      }
-      updateModeButtons();
-      renderView();
-      const labels = {
-        mix: 'تم التبديل إلى وضع: مكس (عربي + English)',
-        ar: 'تم التبديل إلى وضع: عربي فقط',
-        en: 'Switched to: English Only Exam Mode'
-      };
-      showToast(labels[mode]);
-    }
-
-    function renderBilingualQuestion(q) {
-      const showEn = languageMode === 'mix' || languageMode === 'en';
-      const showAr = languageMode === 'mix' || languageMode === 'ar';
+    function renderQuestionBlock(q) {
       let html = '';
-      if (showEn) {
-        html += `<div class="en-box">${highlightKeywords(q.questionEn, q.keywords)}</div>`;
-      }
-      if (showAr) {
+      if (languageMode === 'en') {
+        html += `<div class="en-box">${escapeHtml(q.questionEn)}</div>`;
+      } else if (languageMode === 'ar') {
         html += `<div class="ar-box">${escapeHtml(q.questionAr)}</div>`;
-      }
-      if (keywordMode && languageMode !== 'en' && q.instantClue) {
-        html += `<div class="clue-box">🔑 مفتاح الحل السريع: ${escapeHtml(q.instantClue)}</div>`;
+        if (keywordMode && q.instantClue) {
+          html += `<div class="clue-box">🔑 ${escapeHtml(q.instantClue)}</div>`;
+        }
+      } else {
+        html += `<div class="en-box">${highlightKeywords(q.questionEn, q.keywords)}</div>`;
+        html += `<div class="ar-box">${escapeHtml(q.questionAr)}</div>`;
+        if (keywordMode && q.instantClue) {
+          html += `<div class="clue-box">🔑 مفتاح الحل السريع: ${escapeHtml(q.instantClue)}</div>`;
+        }
       }
       return html;
     }
 
-    function renderBilingualOptionText(opt) {
-      if (languageMode === 'ar') {
-        return `<div style="font-weight: 700; font-size: 0.92rem;">${escapeHtml(opt.ar)}</div>`;
-      }
-      if (languageMode === 'en') {
-        return `<div style="direction: ltr; text-align: left; font-weight: 700;">${escapeHtml(opt.en)}</div>`;
-      }
+    function renderOptionLabel(opt) {
+      if (languageMode === 'en') return `<span style="font-weight: 700;">${escapeHtml(opt.en)}</span>`;
+      if (languageMode === 'ar') return `<span style="font-weight: 700;">${escapeHtml(opt.ar)}</span>`;
       return `
-        <div style="direction: ltr; text-align: left; font-weight: 700;">${escapeHtml(opt.en)}</div>
-        <div style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">${escapeHtml(opt.ar)}</div>
+        <div>
+          <div style="font-weight: 700;">${escapeHtml(opt.en)}</div>
+          <div style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(opt.ar)}</div>
+        </div>
       `;
     }
 
@@ -1254,39 +1690,22 @@
       const avgExam = userProgress.examHistory.length > 0
         ? Math.round(userProgress.examHistory.reduce((s, e) => s + e.score, 0) / userProgress.examHistory.length)
         : 0;
-
-      const lRatio = totalLessons > 0 ? doneLessons / totalLessons : 0;
-      const tRatio = GLOSSARY_TERMS.length > 0 ? userProgress.masteredTerms.length / GLOSSARY_TERMS.length : 0;
-      const qRatio = Math.min(1, totalAns / 12);
-      const overall = Math.round((lRatio * 0.5 + tRatio * 0.2 + qRatio * 0.3) * 100);
-
-      const examDate = new Date('2026-12-05T09:00:00+03:00');
-      const diff = Math.max(0, examDate.getTime() - Date.now());
-      const daysLeft = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hoursLeft = Math.floor((diff / (1000 * 60 * 60)) % 24);
-
-      return { totalLessons, doneLessons, totalAns, correctAns, accuracy, avgExam, overall, daysLeft, hoursLeft };
+      const overall = Math.round(((doneLessons / totalLessons) * 0.5 + (userProgress.masteredTerms.length / GLOSSARY_TERMS.length) * 0.2 + Math.min(1, totalAns / 12) * 0.3) * 100);
+      return { totalLessons, doneLessons, totalAns, correctAns, accuracy, avgExam, overall };
     }
 
     function highlightKeywords(text, keywords) {
-      if (!keywordMode || languageMode === 'en' || !keywords || !keywords.length) return escapeHtml(text);
+      if (!keywordMode || !keywords || !keywords.length) return escapeHtml(text);
       let safe = escapeHtml(text);
       keywords.forEach(kw => {
-        const escKw = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        safe = safe.replace(new RegExp('(' + escKw + ')', 'gi'), '<mark class="kw-mark">$1</mark>');
+        const esc = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        safe = safe.replace(new RegExp('(' + esc + ')', 'gi'), '<mark class="kw-mark">$1</mark>');
       });
       return safe;
     }
 
     function escapeHtml(str) {
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function formatStudyTime(sec) {
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      return h + 'س ' + m + 'د ' + s + 'ث';
     }
 
     function recordAnswer(qId, domainId, isCorrect) {
@@ -1298,15 +1717,10 @@
       saveProgress();
     }
 
-    // =========================================================================
-    // 6. NAVIGATION & RENDERERS
-    // =========================================================================
     function switchTab(tab) {
       activeTab = tab;
       if (tab !== 'curriculum') selectedLessonId = null;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
+      applyPageDirectionAndChrome();
       document.getElementById('sidebar').classList.remove('open');
       renderView();
     }
@@ -1322,51 +1736,38 @@
 
     function toggleKeywordMode() {
       keywordMode = !keywordMode;
-      if (keywordMode && languageMode === 'en') {
-        languageMode = 'mix';
-        Storage.set('aiea_lang_mode', 'mix');
-      }
       updateModeButtons();
       renderView();
     }
 
     function updateModeButtons() {
+      const t = T();
       document.getElementById('lang-btn-mix').classList.toggle('active', languageMode === 'mix');
       document.getElementById('lang-btn-ar').classList.toggle('active', languageMode === 'ar');
       document.getElementById('lang-btn-en').classList.toggle('active', languageMode === 'en');
 
+      document.getElementById('auth-lang-mix').classList.toggle('active', languageMode === 'mix');
+      document.getElementById('auth-lang-ar').classList.toggle('active', languageMode === 'ar');
+      document.getElementById('auth-lang-en').classList.toggle('active', languageMode === 'en');
+
       const kwBtn = document.getElementById('btn-kw-mode');
-      kwBtn.textContent = '🔑 مفاتيح الحل: ' + (keywordMode ? 'مفعّل' : 'إيقاف');
+      kwBtn.textContent = keywordMode ? t.kwOn : t.kwOff;
       kwBtn.className = keywordMode ? 'btn-primary' : 'btn-secondary';
       kwBtn.style.padding = '7px 12px';
       kwBtn.style.fontSize = '0.78rem';
-    }
-
-    function toggleStudyTimer() {
-      timerRunning = !timerRunning;
-      if (timerRunning) {
-        timerInterval = setInterval(() => {
-          userProgress.studySeconds++;
-          saveProgress();
-          const el = document.getElementById('live-timer-val');
-          if (el) el.textContent = formatStudyTime(userProgress.studySeconds);
-        }, 1000);
-      } else {
-        clearInterval(timerInterval);
-      }
-      renderView();
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3000);
+      setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
     function openShareModal() {
       const stats = computeStats();
-      const msg = 'تفضلي منصة أكاديمية التحضير لشارة مهندس ذكاء اصطناعي (AI Engineer Academy) — شرح منظم من الصفر، سيناريوهات إنجليزية وعربية مع مفاتيح الحل السريع، واختبارات محاكاة (نسبة جاهزيتي: ' + stats.overall + '%).\n' + COPYRIGHT_TEXT + '\n' + window.location.href;
+      const t = T();
+      const msg = `${t.brandTitle} (${stats.overall}%)\n${t.copyright}\n${window.location.href}`;
       document.getElementById('share-preview-text').textContent = msg;
       document.getElementById('wa-share-link').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
       document.getElementById('share-modal').classList.remove('hidden');
@@ -1379,7 +1780,7 @@
     function copyShareInvite() {
       const txt = document.getElementById('share-preview-text').textContent;
       if (navigator.clipboard) navigator.clipboard.writeText(txt);
-      showToast('تم نسخ رسالة الدعوة بنجاح!');
+      showToast(languageMode === 'en' ? 'Invite copied!' : 'تم نسخ رسالة الدعوة!');
     }
 
     function renderView() {
@@ -1395,81 +1796,99 @@
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 1: DASHBOARD
+    // VIEW 1: DASHBOARD + STUDY CALENDAR + DURATION SELECTOR
     // -------------------------------------------------------------------------
     function renderDashboard() {
       const s = computeStats();
-      const day = SEVEN_DAY_PLAN[selectedDayIdx];
+      const t = T();
+      const plan = buildStudyCalendarPlan(studyDurationDays);
+      const day = plan[selectedDayIdx] || plan[0];
+      const dayTitle = languageMode === 'en' ? day.titleEn : day.titleAr;
+      const dayTasks = languageMode === 'en' ? day.tasksEn : day.tasksAr;
+      const presets = [3, 5, 7, 10, 14];
+
       return `
         <div class="hero-banner">
-          <div style="max-width: 600px;">
-            <div style="font-size: 0.78rem; font-weight: 800; color: #7dd3fc;">أهلاً بكِ يا ${escapeHtml(currentUser.displayName)} • خطة 7 أيام المكثفة</div>
-            <h1 style="font-size: 1.55rem; font-weight: 900; margin: 6px 0;">استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)</h1>
-            <p style="font-size: 0.86rem; color: #e0f2fe; margin-bottom: 14px;">
-              ابدئي بالدروس المبسطة من الصفر، واستخدمي شريط اللغة بالأعلى للتبديل بين <strong>مكس (AR+EN)</strong> أو <strong>عربي</strong> أو <strong>English</strong> في أي وقت.
-            </p>
+          <div style="max-width: 680px;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: #7dd3fc;">${escapeHtml(currentUser.displayName)} • ${t.heroTag}</div>
+            <h1 style="font-size: 1.55rem; font-weight: 900; margin: 6px 0;">${t.heroTitle}</h1>
+            <p style="font-size: 0.86rem; color: #e0f2fe; margin-bottom: 14px;">${t.heroDesc}</p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" onclick="openLessonDirectly('d1', 'd1-l1')">ابدئي الدرس الأول الآن</button>
-              <button type="button" class="btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border: none;" onclick="switchTab('scenarios')">تدريب السيناريوهات</button>
+              <button type="button" class="btn-primary" onclick="selectedDomainId='d1'; selectedLessonId='d1-l1'; switchTab('curriculum');">${t.startFirstLesson}</button>
+              <button type="button" class="btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border: none;" onclick="switchTab('scenarios');">${t.practiceScenarios}</button>
             </div>
-          </div>
-
-          <div class="countdown-box">
-            <div style="font-size: 0.75rem; color: #bae6fd;">موعد الاختبار: 5 ديسمبر 2026</div>
-            <div style="font-size: 1.5rem; font-weight: 900; color: #38bdf8; margin: 4px 0;">${s.daysLeft} يوم : ${s.hoursLeft} ساعة</div>
-            <div style="border-top: 1px solid #1e3a5f; padding-top: 8px; margin-top: 8px; font-size: 0.8rem;">
-              وقت المذاكرة: <strong id="live-timer-val" style="color: #fbbf24;">${formatStudyTime(userProgress.studySeconds)}</strong>
-            </div>
-            <button type="button" onclick="toggleStudyTimer()" style="margin-top: 8px; width: 100%; padding: 6px; background: rgba(56, 189, 248, 0.2); color: #bae6fd; font-weight: 800; font-size: 0.78rem;">
-              ${timerRunning ? '⏸ إيقاف مؤقت المذاكرة' : '▶ تشغيل مؤقت المذاكرة'}
-            </button>
           </div>
         </div>
 
         <div class="grid-4">
           <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">نسبة الإنجاز الإجمالية</div>
+            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiOverall}</div>
             <div style="font-size: 1.65rem; font-weight: 900; color: var(--primary);">${s.overall}%</div>
-            <div style="font-size: 0.75rem; color: var(--muted);">${s.doneLessons} مكتمل / ${s.totalLessons - s.doneLessons} متبقي</div>
           </div>
           <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">نسبة الإجابات الصحيحة</div>
+            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiAcc}</div>
             <div style="font-size: 1.65rem; font-weight: 900; color: var(--accent);">${s.accuracy}%</div>
-            <div style="font-size: 0.75rem; color: var(--muted);">${s.correctAns} صحيحة من ${s.totalAns} سؤال</div>
           </div>
           <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">متوسط درجات الاختبارات</div>
+            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiExam}</div>
             <div style="font-size: 1.65rem; font-weight: 900; color: var(--amber);">${s.avgExam}%</div>
-            <div style="font-size: 0.75rem; color: var(--muted);">المحاولات: ${userProgress.examHistory.length}</div>
           </div>
           <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">قائمة مراجعة الأخطاء</div>
+            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiMistakes}</div>
             <div style="font-size: 1.65rem; font-weight: 900; color: var(--danger);">${userProgress.mistakeQueue.length}</div>
-            <div style="font-size: 0.75rem; color: var(--muted);">أسئلة تحتاج إعادة تثبيت</div>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="font-weight: 900; margin-bottom: 12px;">📅 خطة المذاكرة اليومية (28 نوفمبر – 4 ديسمبر 2026)</h3>
-          <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;">
-            ${SEVEN_DAY_PLAN.map((d, i) => `
-              <button type="button" class="${selectedDayIdx === i ? 'btn-primary' : 'btn-secondary'}" style="white-space: nowrap; font-size: 0.78rem;" onclick="selectedDayIdx=${i}; renderView();">
-                ${d.date}
-              </button>
-            `).join('')}
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+            <h3 style="font-weight: 900;">${t.calendarTitle}</h3>
+            <span class="badge">${languageMode === 'en' ? `${studyDurationDays} Days Plan` : `خطة ${studyDurationDays} أيام`}</span>
           </div>
+
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="font-size: 0.84rem; font-weight: 800; margin-bottom: 8px;">${t.durationLabel}</div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                ${presets.map(p => `
+                  <button type="button" class="${studyDurationDays === p ? 'btn-primary' : 'btn-secondary'}" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setStudyDurationDays(${p})">
+                    ${languageMode === 'en' ? `${p}d` : `${p} أيام`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="min-width: 180px;">
+              <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${t.customDaysLabel}</label>
+              <input type="number" min="1" max="30" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
+            </div>
+          </div>
+
+          <div class="calendar-grid">
+            ${plan.map((item, idx) => {
+              const active = selectedDayIdx === idx;
+              const dLabel = languageMode === 'en' ? item.dateEn : item.dateAr;
+              return `
+                <button type="button" class="cal-day-card ${active ? 'active' : ''}" onclick="selectedDayIdx=${idx}; renderView();">
+                  <span style="font-size: 0.72rem; font-weight: 900; opacity: 0.85;">${languageMode === 'en' ? `Day ${idx + 1}` : `اليوم ${idx + 1}`}</span>
+                  <strong style="font-size: 0.84rem;">${escapeHtml(dLabel)}</strong>
+                  <span style="font-size: 0.74rem; opacity: 0.9;">${item.dom.toUpperCase()} (${item.weight})</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
           <div style="background: var(--surface-2); padding: 16px; border-radius: 16px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-              <strong style="color: var(--primary);">${day.date}: ${day.title}</strong>
-              <button type="button" class="btn-primary" style="font-size: 0.78rem; padding: 6px 12px;" onclick="selectedDomainId='${day.dom}'; switchTab('curriculum');">افتح دروس اليوم ←</button>
+              <strong style="color: var(--primary);">${escapeHtml(dayTitle)}</strong>
+              <button type="button" class="btn-primary" style="font-size: 0.78rem; padding: 6px 12px;" onclick="selectedDomainId='${day.dom}'; switchTab('curriculum');">${t.openDayLessons}</button>
             </div>
-            ${day.tasks.map((t, idx) => {
-              const tid = 'task-' + selectedDayIdx + '-' + idx;
+            ${dayTasks.map((taskText, tIdx) => {
+              const tid = `task-d${studyDurationDays}-${selectedDayIdx}-${tIdx}`;
               const done = userProgress.completedTasks.includes(tid);
               return `
                 <button type="button" class="option-btn ${done ? 'correct' : ''}" onclick="toggleTask('${tid}')">
                   <span>${done ? '✅' : '⬜'}</span>
-                  <span style="${done ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${t}</span>
+                  <span style="${done ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${escapeHtml(taskText)}</span>
                 </button>
               `;
             }).join('')}
@@ -1486,98 +1905,73 @@
       renderView();
     }
 
-    function openLessonDirectly(domId, lesId) {
-      selectedDomainId = domId;
-      selectedLessonId = lesId;
-      switchTab('curriculum');
-    }
-
     // -------------------------------------------------------------------------
-    // VIEW 2: CURRICULUM & LESSONS
+    // VIEW 2: CURRICULUM
     // -------------------------------------------------------------------------
     let lessonChoice = null;
     let lessonSubmitted = false;
 
     function renderCurriculum() {
+      const t = T();
       const dom = DOMAINS.find(d => d.id === selectedDomainId) || DOMAINS[0];
       const lesson = dom.lessons.find(l => l.id === selectedLessonId);
 
       if (lesson) {
         const isDone = userProgress.completedLessons.includes(lesson.id);
+        const title = languageMode === 'en' ? lesson.titleEn : (languageMode === 'ar' ? lesson.titleAr : `${lesson.titleAr} — ${lesson.titleEn}`);
+        const analogy = languageMode === 'en' ? lesson.analogyEn : (languageMode === 'ar' ? lesson.analogyAr : `${lesson.analogyAr}\n${lesson.analogyEn}`);
+        const problem = languageMode === 'en' ? lesson.problemEn : (languageMode === 'ar' ? lesson.problemAr : `${lesson.problemAr}\n${lesson.problemEn}`);
+        const steps = languageMode === 'en' ? lesson.stepsEn : lesson.stepsAr;
+        const workplace = languageMode === 'en' ? lesson.workplaceEn : lesson.workplaceAr;
+        const takeaways = languageMode === 'en' ? lesson.takeawaysEn : lesson.takeawaysAr;
+        const explanation = languageMode === 'en' ? lesson.quiz.explanationEn : lesson.quiz.explanationAr;
+
         return `
           <div style="max-width: 900px; margin: 0 auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-              <button type="button" class="btn-secondary" onclick="selectedLessonId=null; lessonChoice=null; lessonSubmitted=false; renderView();">→ العودة لدروس ${dom.titleAr}</button>
+              <button type="button" class="btn-secondary" onclick="selectedLessonId=null; lessonChoice=null; lessonSubmitted=false; renderView();">
+                ${languageMode === 'en' ? '← Back to Domain' : '→ العودة للمجال'}
+              </button>
               <button type="button" class="${isDone ? 'btn-primary' : 'btn-accent'}" onclick="toggleLessonDone('${lesson.id}')">
-                ${isDone ? 'مكتمل ✓ (اضغطي للإلغاء)' : 'تحديد الدرس كمكتمل ✓'}
+                ${isDone ? (languageMode === 'en' ? 'Completed ✓' : 'مكتمل ✓') : (languageMode === 'en' ? 'Mark Completed ✓' : 'تحديد كمكتمل ✓')}
               </button>
             </div>
 
             <div class="card">
               <span class="badge">${dom.code} (${dom.weight})</span>
-              ${languageMode !== 'en' ? `<h2 style="font-size: 1.4rem; font-weight: 900; margin-top: 8px;">${lesson.titleAr}</h2>` : ''}
-              ${languageMode !== 'ar' ? `<div style="direction: ltr; text-align: left; font-family: monospace; color: var(--primary); font-size: 0.95rem; font-weight: 800; margin-top: 6px;">${lesson.titleEn}</div>` : ''}
+              <h2 style="font-size: 1.35rem; font-weight: 900; margin-top: 8px;">${escapeHtml(title)}</h2>
             </div>
 
             <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 6px;">أ. مقدمة مبسطة (تشبيه من الحياة اليومية)</h3>
-              <p>${lesson.analogy}</p>
+              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 6px;">${languageMode === 'en' ? '1. Everyday Analogy' : '1. التشبيه اليومي'}</h3>
+              <p style="white-space: pre-line;">${escapeHtml(analogy)}</p>
             </div>
 
             <div class="card">
-              <h3 style="color: var(--accent); font-weight: 900; margin-bottom: 6px;">ب. فهم المشكلة: لماذا نحتاج هذه التقنية؟</h3>
-              <p>${lesson.problem}</p>
+              <h3 style="color: var(--accent); font-weight: 900; margin-bottom: 6px;">${languageMode === 'en' ? '2. Why It Matters' : '2. فهم المشكلة'}</h3>
+              <p style="white-space: pre-line;">${escapeHtml(problem)}</p>
             </div>
 
             <div class="card">
-              <h3 style="color: #0284c7; font-weight: 900; margin-bottom: 8px;">ج. الشرح التقني خطوة بخطوة</h3>
-              ${lesson.steps.map(st => `<div style="background: var(--surface-2); padding: 10px 14px; border-radius: 12px; margin-bottom: 8px;">${st}</div>`).join('')}
+              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 8px;">${languageMode === 'en' ? '3. Step-by-Step Guide' : '3. الشرح خطوة بخطوة'}</h3>
+              ${steps.map(st => `<div style="background: var(--surface-2); padding: 10px 14px; border-radius: 12px; margin-bottom: 8px;">${escapeHtml(st)}</div>`).join('')}
             </div>
 
             <div class="card">
-              <h3 style="color: var(--amber); font-weight: 900; margin-bottom: 6px;">د. مثال عملي من بيئة العمل</h3>
-              <p>${lesson.workplace}</p>
+              <h3 style="color: var(--amber); font-weight: 900; margin-bottom: 6px;">${languageMode === 'en' ? '4. Real-World Example' : '4. مثال عملي'}</h3>
+              <p>${escapeHtml(workplace)}</p>
             </div>
 
             <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 10px;">هـ. المقارنة ومتى نستخدم كل تقنية؟</h3>
-              <div class="grid-2">
-                ${lesson.comparison.map(c => `
-                  <div style="background: var(--surface-2); padding: 12px; border-radius: 14px;">
-                    <strong style="color: var(--primary); font-size: 0.88rem;">${c.item}</strong>
-                    <p style="font-size: 0.84rem; margin-top: 4px;">${c.when}</p>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 8px;">و. تثبيت المعلومة والأخطاء الشائعة</h3>
-              <ul style="padding-right: 20px; margin-bottom: 10px;">
-                ${lesson.takeaways.map(t => `<li style="margin-bottom: 4px;">${t}</li>`).join('')}
+              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 8px;">${languageMode === 'en' ? '5. Key Takeaways' : '5. خلاصة التثبيت'}</h3>
+              <ul style="padding-inline-start: 20px;">
+                ${takeaways.map(tk => `<li style="margin-bottom: 4px;">${escapeHtml(tk)}</li>`).join('')}
               </ul>
-              <div style="background: var(--danger-soft); color: var(--danger); padding: 10px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 700;">
-                ⚠️ خطأ شائع في الاختبار: ${lesson.mistake}
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 style="font-weight: 900; margin-bottom: 10px;">📖 المصطلحات الإنجليزية في هذا الدرس</h3>
-              <div class="grid-2">
-                ${lesson.terms.map(t => `
-                  <div style="background: var(--surface-2); padding: 12px; border-radius: 14px;">
-                    <strong style="color: var(--primary); direction: ltr; display: block; text-align: left;">${t.en}</strong>
-                    <div style="font-weight: 800; font-size: 0.85rem; margin-top: 4px;">${t.ar} (${t.phonetic})</div>
-                    <div style="font-size: 0.8rem; color: var(--muted);">${t.desc}</div>
-                  </div>
-                `).join('')}
-              </div>
             </div>
 
             <div class="card" style="border: 2px solid var(--primary);">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 10px;">ز. اختبار الفهم الفوري بعد الدرس</h3>
-              ${renderBilingualQuestion(lesson.quiz)}
-
+              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 10px;">${languageMode === 'en' ? '6. Quick Check' : '6. اختبار الفهم الفوري'}</h3>
+              ${renderQuestionBlock(lesson.quiz)}
               ${lesson.quiz.options.map((opt, idx) => {
                 let cls = 'option-btn';
                 if (lessonSubmitted) {
@@ -1587,21 +1981,17 @@
                 return `
                   <button type="button" class="${cls}" ${lessonSubmitted ? 'disabled' : ''} onclick="lessonChoice=${idx}; renderView();">
                     <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                    <div style="flex: 1;">
-                      ${renderBilingualOptionText(opt)}
-                    </div>
+                    <div style="flex: 1;">${renderOptionLabel(opt)}</div>
                   </button>
                 `;
               }).join('')}
 
               ${!lessonSubmitted ? `
-                <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${lessonChoice === null ? 'disabled' : ''} onclick="submitLessonQuiz('${lesson.quiz.id}', '${dom.id}', ${lesson.quiz.correct})">
-                  تأكيد الإجابة
-                </button>
+                <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${lessonChoice === null ? 'disabled' : ''} onclick="submitLessonQuiz('${lesson.quiz.id}', '${dom.id}', ${lesson.quiz.correct})">${t.confirmBtn}</button>
               ` : `
                 <div class="ar-box" style="margin-top: 10px;">
-                  <strong>${lessonChoice === lesson.quiz.correct ? '🎉 إجابة صحيحة!' : '❌ إجابة خاطئة — راجعي القاعدة:'}</strong>
-                  <p style="margin-top: 4px;">${lesson.quiz.explanation}</p>
+                  <strong>${lessonChoice === lesson.quiz.correct ? t.correctMsg : t.wrongMsg}</strong>
+                  <p style="margin-top: 4px;">${escapeHtml(explanation)}</p>
                 </div>
               `}
             </div>
@@ -1610,35 +2000,34 @@
       }
 
       return `
-        <h2 style="font-size: 1.4rem; font-weight: 900; margin-bottom: 14px;">📚 المنهج التعليمي الكامل (مجالات SDAIA السبعة)</h2>
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 14px;">${t.nav.curriculum}</h2>
         <div class="grid-4">
           ${DOMAINS.map(d => {
             const active = d.id === dom.id;
-            const done = d.lessons.filter(l => userProgress.completedLessons.includes(l.id)).length;
+            const dTitle = languageMode === 'en' ? d.titleEn : d.titleAr;
             return `
-              <button type="button" class="card" style="margin:0; text-align: right; ${active ? 'background: var(--primary); color: #040d1d; border-color: var(--primary);' : ''}" onclick="selectedDomainId='${d.id}'; renderView();">
-                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; opacity: 0.9;">
+              <button type="button" class="card" style="margin:0; text-align: start; ${active ? 'background: var(--primary); color: #040d1d; border-color: var(--primary);' : ''}" onclick="selectedDomainId='${d.id}'; renderView();">
+                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800;">
                   <span>${d.code}</span><span>${d.weight}</span>
                 </div>
-                <div style="font-weight: 900; font-size: 0.92rem; margin: 6px 0;">${languageMode === 'en' ? d.titleEn : d.titleAr}</div>
-                <div style="font-size: 0.75rem; opacity: 0.85;">${done}/${d.lessons.length} دروس مكتملة</div>
+                <div style="font-weight: 900; font-size: 0.92rem; margin-top: 6px;">${escapeHtml(dTitle)}</div>
               </button>
             `;
           }).join('')}
         </div>
 
         <div class="card">
-          <h3 style="font-weight: 900; margin-bottom: 12px;">${languageMode === 'en' ? dom.titleEn : dom.titleAr} (${dom.weight})</h3>
+          <h3 style="font-weight: 900; margin-bottom: 12px;">${escapeHtml(languageMode === 'en' ? dom.titleEn : dom.titleAr)} (${dom.weight})</h3>
           ${dom.lessons.map((l, i) => {
-            const done = userProgress.completedLessons.includes(l.id);
+            const lTitle = languageMode === 'en' ? l.titleEn : l.titleAr;
+            const dur = languageMode === 'en' ? l.durationEn : l.durationAr;
             return `
               <div style="background: var(--surface-2); padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;">
                 <div>
-                  <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary);">درس ${i + 1} • ${l.duration} ${done ? '• مكتمل ✓' : ''}</div>
-                  ${languageMode !== 'en' ? `<div style="font-weight: 900; font-size: 1rem;">${l.titleAr}</div>` : ''}
-                  ${languageMode !== 'ar' ? `<div style="direction: ltr; text-align: left; font-family: monospace; font-size: 0.82rem; color: var(--muted);">${l.titleEn}</div>` : ''}
+                  <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary);">${i + 1} • ${dur}</div>
+                  <div style="font-weight: 900; font-size: 1rem;">${escapeHtml(lTitle)}</div>
                 </div>
-                <button type="button" class="btn-primary" onclick="selectedLessonId='${l.id}'; lessonChoice=null; lessonSubmitted=false; renderView();">افتح الدرس ←</button>
+                <button type="button" class="btn-primary" onclick="selectedLessonId='${l.id}'; lessonChoice=null; lessonSubmitted=false; renderView();">${languageMode === 'en' ? 'Open Lesson →' : 'افتح الدرس ←'}</button>
               </div>
             `;
           }).join('')}
@@ -1652,7 +2041,6 @@
       else userProgress.completedLessons.push(id);
       saveProgress();
       renderView();
-      showToast('تم تحديث حالة الدرس وحفظها تلقائياً ✓');
     }
 
     function submitLessonQuiz(qId, domId, correctIdx) {
@@ -1662,37 +2050,35 @@
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 3: SCENARIO TRAINING
+    // VIEW 3: SCENARIOS
     // -------------------------------------------------------------------------
     let scChoice = null;
     let scSubmitted = false;
 
     function renderScenarios() {
+      const t = T();
       const list = scenarioFilter === 'MISTAKES' && userProgress.mistakeQueue.length > 0
         ? SCENARIO_BANK.filter(s => userProgress.mistakeQueue.includes(s.id))
         : SCENARIO_BANK;
       const activeList = list.length > 0 ? list : SCENARIO_BANK;
       const sc = activeList[scenarioIdx % activeList.length];
-
-      const modeBadge = languageMode === 'mix' ? 'مكس (AR + EN)' : (languageMode === 'ar' ? 'عربي فقط' : 'English Only');
+      const expl = languageMode === 'en' ? sc.explanationEn : sc.explanationAr;
 
       return `
         <div style="max-width: 900px; margin: 0 auto;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <h2 style="font-size: 1.35rem; font-weight: 900;">🎯 تدريب السيناريوهات (${modeBadge})</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.scenarios}</h2>
             <div style="display: flex; gap: 8px;">
-              <button type="button" class="${scenarioFilter === 'ALL' ? 'btn-primary' : 'btn-secondary'}" onclick="scenarioFilter='ALL'; scenarioIdx=0; scChoice=null; scSubmitted=false; renderView();">الكل (${SCENARIO_BANK.length})</button>
-              <button type="button" class="${scenarioFilter === 'MISTAKES' ? 'btn-accent' : 'btn-secondary'}" onclick="scenarioFilter='MISTAKES'; scenarioIdx=0; scChoice=null; scSubmitted=false; renderView();">المراجعة (${userProgress.mistakeQueue.length})</button>
+              <button type="button" class="${scenarioFilter === 'ALL' ? 'btn-primary' : 'btn-secondary'}" onclick="scenarioFilter='ALL'; scenarioIdx=0; scChoice=null; scSubmitted=false; renderView();">${languageMode === 'en' ? 'All' : 'الكل'} (${SCENARIO_BANK.length})</button>
+              <button type="button" class="${scenarioFilter === 'MISTAKES' ? 'btn-accent' : 'btn-secondary'}" onclick="scenarioFilter='MISTAKES'; scenarioIdx=0; scChoice=null; scSubmitted=false; renderView();">${languageMode === 'en' ? 'Review' : 'المراجعة'} (${userProgress.mistakeQueue.length})</button>
             </div>
           </div>
 
           <div class="card">
             <div style="margin-bottom: 10px;">
-              <span class="badge">سؤال ${(scenarioIdx % activeList.length) + 1} من ${activeList.length} (${sc.domainId.toUpperCase()})</span>
+              <span class="badge">${(scenarioIdx % activeList.length) + 1} / ${activeList.length} (${sc.domainId.toUpperCase()})</span>
             </div>
-
-            ${renderBilingualQuestion(sc)}
-
+            ${renderQuestionBlock(sc)}
             ${sc.options.map((opt, idx) => {
               let cls = 'option-btn';
               if (scSubmitted) {
@@ -1702,22 +2088,18 @@
               return `
                 <button type="button" class="${cls}" ${scSubmitted ? 'disabled' : ''} onclick="scChoice=${idx}; renderView();">
                   <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                  <div style="flex: 1;">
-                    ${renderBilingualOptionText(opt)}
-                  </div>
+                  <div style="flex: 1;">${renderOptionLabel(opt)}</div>
                 </button>
               `;
             }).join('')}
 
             ${!scSubmitted ? `
-              <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${scChoice === null ? 'disabled' : ''} onclick="scSubmitted=true; recordAnswer('${sc.id}', '${sc.domainId}', scChoice === ${sc.correct}); renderView();">
-                تأكيد الإجابة
-              </button>
+              <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${scChoice === null ? 'disabled' : ''} onclick="scSubmitted=true; recordAnswer('${sc.id}', '${sc.domainId}', scChoice === ${sc.correct}); renderView();">${t.confirmBtn}</button>
             ` : `
               <div class="ar-box" style="margin-top: 12px;">
-                <strong>${scChoice === sc.correct ? '🎉 إجابة صحيحة! أحسنتِ' : '❌ إجابة خاطئة — أضيفت لقائمة المراجعة'}</strong>
-                <p style="margin: 6px 0 10px;">${sc.explanation}</p>
-                <button type="button" class="btn-accent" onclick="scenarioIdx++; scChoice=null; scSubmitted=false; renderView();">السيناريو التالي ←</button>
+                <strong>${scChoice === sc.correct ? t.correctMsg : t.wrongMsg}</strong>
+                <p style="margin: 6px 0 10px;">${escapeHtml(expl)}</p>
+                <button type="button" class="btn-accent" onclick="scenarioIdx++; scChoice=null; scSubmitted=false; renderView();">${t.nextScenario}</button>
               </div>
             `}
           </div>
@@ -1726,86 +2108,63 @@
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 4: KEYWORD CHEAT-SHEET
+    // VIEW 4..8: KEYWORDS, DEPLOYMENT, EXAMS, GLOSSARY, PROGRESS
     // -------------------------------------------------------------------------
     let kwSearch = '';
     function renderKeywords() {
-      const list = KEYWORD_CHEAT_SHEET.filter(k => !kwSearch || k.kw.toLowerCase().includes(kwSearch.toLowerCase()) || k.ar.includes(kwSearch) || k.ans.includes(kwSearch));
+      const t = T();
+      const list = KEYWORD_CHEAT_SHEET.filter(k => !kwSearch || k.kw.toLowerCase().includes(kwSearch.toLowerCase()) || k.ar.includes(kwSearch) || k.ansAr.includes(kwSearch) || k.ansEn.toLowerCase().includes(kwSearch.toLowerCase()));
       return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">🔑 دليل مفاتيح الحل السريع (حل السؤال الإنجليزي في 5 ثوانٍ)</h2>
-        <input type="text" value="${escapeHtml(kwSearch)}" oninput="kwSearch=this.value; renderView();" placeholder="ابحثي عن كلمة مفتاحية مثل Shadow أو Leakage أو Quantization..." style="margin-bottom: 16px;" />
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.keywords}</h2>
+        <input type="text" value="${escapeHtml(kwSearch)}" oninput="kwSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search keywords...' : 'ابحثي عن كلمة مفتاحية...'}" style="margin-bottom: 16px;" />
         <div class="grid-2">
-          ${list.map(k => `
-            <div class="card" style="margin:0;">
-              <div style="margin-bottom: 8px;">
+          ${list.map(k => {
+            const ansText = languageMode === 'en' ? k.ansEn : (languageMode === 'ar' ? k.ansAr : `${k.ansAr} | ${k.ansEn}`);
+            return `
+              <div class="card" style="margin:0;">
                 <span class="badge">${k.domain}</span>
+                <div class="clue-box" style="margin-top: 8px; margin-bottom: 8px;">🔑 ${escapeHtml(k.kw)}</div>
+                ${languageMode !== 'en' ? `<div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 6px;">${escapeHtml(k.ar)}</div>` : ''}
+                <div style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">➔ ${escapeHtml(ansText)}</div>
               </div>
-              <div class="clue-box" style="direction: ltr; text-align: left; font-family: monospace; margin-bottom: 8px;">🔑 ${k.kw}</div>
-              <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 6px;">${k.ar}</div>
-              <div style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">➔ ${k.ans}</div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // VIEW 5: DEPLOYMENT MASTERCLASS
-    // -------------------------------------------------------------------------
     function renderDeployment() {
+      const t = T();
       return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 14px;">🚀 ماستر كلاس النشر و MLOps / LLMOps (18.0%)</h2>
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 14px;">${t.nav.deployment}</h2>
         <div class="grid-2">
-          ${DEPLOYMENT_TOPICS.map(t => `
+          ${DEPLOYMENT_TOPICS.map(item => `
             <div class="card" style="margin:0;">
-              <strong style="color: var(--primary); direction: ltr; display: block; text-align: left; margin-bottom: 8px;">${t.title}</strong>
-              <p style="font-size: 0.88rem;">${t.desc}</p>
+              <strong style="color: var(--primary); display: block; margin-bottom: 8px;">${escapeHtml(languageMode === 'en' ? item.titleEn : (languageMode === 'ar' ? item.titleAr : `${item.titleAr} (${item.titleEn})`))}</strong>
+              <p style="font-size: 0.88rem;">${escapeHtml(languageMode === 'en' ? item.descEn : item.descAr)}</p>
             </div>
           `).join('')}
         </div>
       `;
     }
 
-    // -------------------------------------------------------------------------
-    // VIEW 6: EXAM SIMULATOR
-    // -------------------------------------------------------------------------
     function renderExams() {
+      const t = T();
       if (examState.status === 'setup') {
         return `
           <div class="card" style="max-width: 720px; margin: 0 auto;">
-            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">🏆 محاكي الاختبارات الشامل (140 سؤالاً / 3.5 ساعات)</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.exams}</h2>
             <div class="grid-2" style="margin-bottom: 14px;">
-              <button type="button" class="card" style="margin:0; text-align: right; ${examState.type === 'full' ? 'border-color: var(--primary); background: var(--primary-soft);' : ''}" onclick="examState.type='full'; examState.count=140; examState.mins=210; renderView();">
-                <strong>الاختبار الشامل الرسمي</strong>
-                <div style="font-size: 0.8rem; color: var(--muted);">140 سؤالاً موزوناً — 210 دقيقة</div>
+              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'full' ? 'border-color: var(--primary); background: var(--primary-soft);' : ''}" onclick="examState.type='full'; examState.count=140; examState.mins=210; renderView();">
+                <strong>${languageMode === 'en' ? 'Full Mock Exam' : 'الاختبار الشامل'}</strong>
+                <div style="font-size: 0.8rem; color: var(--muted);">140 Qs • 210 min</div>
               </button>
-              <button type="button" class="card" style="margin:0; text-align: right; ${examState.type === 'domain' ? 'border-color: var(--accent); background: var(--accent-soft);' : ''}" onclick="examState.type='domain'; examState.count=15; examState.mins=25; renderView();">
-                <strong>اختبار مجال محدد</strong>
-                <div style="font-size: 0.8rem; color: var(--muted);">15 – 20 سؤالاً مركّزاً</div>
+              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'domain' ? 'border-color: var(--accent); background: var(--accent-soft);' : ''}" onclick="examState.type='domain'; examState.count=15; examState.mins=25; renderView();">
+                <strong>${languageMode === 'en' ? 'Domain Exam' : 'اختبار مجال محدد'}</strong>
+                <div style="font-size: 0.8rem; color: var(--muted);">15 Qs • 25 min</div>
               </button>
             </div>
-
-            ${examState.type === 'domain' ? `
-              <div class="form-group">
-                <label>اختاري المجال:</label>
-                <select onchange="examState.domainId=this.value;">
-                  ${DOMAINS.map(d => `<option value="${d.id}" ${examState.domainId === d.id ? 'selected' : ''}>${d.code}: ${d.titleAr}</option>`).join('')}
-                </select>
-              </div>
-            ` : ''}
-
-            <div class="grid-2" style="margin-bottom: 16px;">
-              <div class="form-group" style="margin:0;">
-                <label>عدد الأسئلة (قابل للتعديل):</label>
-                <input type="number" min="5" max="200" value="${examState.count}" onchange="examState.count=Math.max(5, Number(this.value));" />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label>مدة الاختبار بالدقائق:</label>
-                <input type="number" min="5" max="300" value="${examState.mins}" onchange="examState.mins=Math.max(5, Number(this.value));" />
-              </div>
-            </div>
-
-            <button type="button" class="btn-primary" style="width: 100%;" onclick="startExam()">بدء الاختبار الآن</button>
+            <button type="button" class="btn-primary" style="width: 100%;" onclick="startExam()">${languageMode === 'en' ? 'Start Exam' : 'بدء الاختبار الآن'}</button>
           </div>
         `;
       }
@@ -1817,24 +2176,21 @@
         return `
           <div style="max-width: 900px; margin: 0 auto;">
             <div class="card" style="background: #061224; color: #f0f9ff; border-color: #38bdf8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <strong>سؤال ${examState.idx + 1} / ${examState.questions.length} • الوقت المتبقي: ${m}:${String(s).padStart(2, '0')}</strong>
-              <button type="button" class="btn-primary" onclick="finishExam()">تسليم الاختبار وعرض التقرير</button>
+              <strong>${examState.idx + 1} / ${examState.questions.length} • ${m}:${String(s).padStart(2, '0')}</strong>
+              <button type="button" class="btn-primary" onclick="finishExam()">${languageMode === 'en' ? 'Finish Exam' : 'تسليم الاختبار'}</button>
             </div>
 
             <div class="card">
-              ${renderBilingualQuestion(q)}
+              ${renderQuestionBlock(q)}
               ${q.options.map((opt, idx) => `
                 <button type="button" class="option-btn ${examState.answers[examState.idx] === idx ? 'selected' : ''}" onclick="examState.answers[examState.idx]=${idx}; renderView();">
                   <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                  <div style="flex: 1;">
-                    ${renderBilingualOptionText(opt)}
-                  </div>
+                  <div style="flex: 1;">${renderOptionLabel(opt)}</div>
                 </button>
               `).join('')}
-
               <div style="display: flex; justify-content: space-between; margin-top: 12px;">
-                <button type="button" class="btn-secondary" ${examState.idx === 0 ? 'disabled' : ''} onclick="examState.idx--; renderView();">→ السابق</button>
-                <button type="button" class="btn-accent" ${examState.idx >= examState.questions.length - 1 ? 'disabled' : ''} onclick="examState.idx++; renderView();">التالي ←</button>
+                <button type="button" class="btn-secondary" ${examState.idx === 0 ? 'disabled' : ''} onclick="examState.idx--; renderView();">${languageMode === 'en' ? '← Prev' : '→ السابق'}</button>
+                <button type="button" class="btn-accent" ${examState.idx >= examState.questions.length - 1 ? 'disabled' : ''} onclick="examState.idx++; renderView();">${languageMode === 'en' ? 'Next →' : 'التالي ←'}</button>
               </div>
             </div>
           </div>
@@ -1844,20 +2200,14 @@
       return `
         <div class="card" style="max-width: 720px; margin: 0 auto; text-align: center;">
           <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);">${examState.report.score}%</div>
-          <h3 style="font-weight: 900; margin: 8px 0;">${examState.report.title}</h3>
-          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
-            أجبتِ بشكل صحيح على ${examState.report.correct} من أصل ${examState.report.total} سؤالاً.
-          </p>
-          <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary); margin-bottom: 16px;">${COPYRIGHT_TEXT}</div>
-          <button type="button" class="btn-primary" onclick="examState.status='setup'; renderView();">بدء اختبار جديد</button>
+          <p style="font-size: 0.88rem; color: var(--muted); margin: 8px 0 14px;">${examState.report.correct} / ${examState.report.total}</p>
+          <button type="button" class="btn-primary" onclick="examState.status='setup'; renderView();">${languageMode === 'en' ? 'New Exam' : 'بدء اختبار جديد'}</button>
         </div>
       `;
     }
 
     function startExam() {
-      const pool = examState.type === 'domain'
-        ? SCENARIO_BANK.filter(s => s.domainId === examState.domainId)
-        : SCENARIO_BANK;
+      const pool = examState.type === 'domain' ? SCENARIO_BANK.filter(s => s.domainId === examState.domainId) : SCENARIO_BANK;
       const src = pool.length ? pool : SCENARIO_BANK;
       const qs = [];
       for (let i = 0; i < examState.count; i++) qs.push(src[i % src.length]);
@@ -1883,33 +2233,31 @@
         if (examState.answers[i] !== undefined) recordAnswer(q.id + '-' + i, q.domainId, ok);
       });
       const score = Math.round((correct / examState.questions.length) * 100);
-      const rep = { title: examState.type === 'full' ? 'محاكاة SDAIA الشاملة (' + examState.questions.length + ' سؤال)' : 'اختبار مجال ' + examState.domainId, score, correct, total: examState.questions.length };
-      userProgress.examHistory.unshift(rep);
+      examState.report = { score, correct, total: examState.questions.length };
+      userProgress.examHistory.unshift(examState.report);
       saveProgress();
-      examState.report = rep;
       examState.status = 'report';
       renderView();
     }
 
-    // -------------------------------------------------------------------------
-    // VIEW 7: GLOSSARY
-    // -------------------------------------------------------------------------
     let glossSearch = '';
     function renderGlossary() {
-      const list = GLOSSARY_TERMS.filter(t => !glossSearch || t.en.toLowerCase().includes(glossSearch.toLowerCase()) || t.ar.includes(glossSearch) || t.desc.includes(glossSearch));
+      const t = T();
+      const list = GLOSSARY_TERMS.filter(item => !glossSearch || item.en.toLowerCase().includes(glossSearch.toLowerCase()) || item.ar.includes(glossSearch) || item.descAr.includes(glossSearch) || item.descEn.toLowerCase().includes(glossSearch.toLowerCase()));
       return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">📖 قاموس المصطلحات التقنية (${userProgress.masteredTerms.length}/${GLOSSARY_TERMS.length} متقن)</h2>
-        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="ابحثي عن مصطلح بالعربية أو الإنجليزية..." style="margin-bottom: 16px;" />
+        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.glossary} (${userProgress.masteredTerms.length}/${GLOSSARY_TERMS.length})</h2>
+        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search terms...' : 'ابحثي عن مصطلح...'}" style="margin-bottom: 16px;" />
         <div class="grid-2">
-          ${list.map(t => {
-            const done = userProgress.masteredTerms.includes(t.id);
+          ${list.map(item => {
+            const done = userProgress.masteredTerms.includes(item.id);
+            const heading = languageMode === 'en' ? item.en : (languageMode === 'ar' ? item.ar : `${item.en} — ${item.ar}`);
+            const desc = languageMode === 'en' ? item.descEn : item.descAr;
             return `
               <div class="card" style="margin:0;">
-                <strong style="color: var(--primary); direction: ltr; display: block; text-align: left;">${t.en}</strong>
-                <div style="font-weight: 800; margin: 4px 0;">${t.ar} (${t.phonetic})</div>
-                <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">${t.desc}</p>
-                <button type="button" class="${done ? 'btn-primary' : 'btn-secondary'}" style="font-size: 0.78rem;" onclick="toggleTermMastered('${t.id}')">
-                  ${done ? 'متقن ✓' : 'تحديد كمتقن'}
+                <strong style="color: var(--primary); display: block; margin-bottom: 6px;">${escapeHtml(heading)}</strong>
+                <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">${escapeHtml(desc)}</p>
+                <button type="button" class="${done ? 'btn-primary' : 'btn-secondary'}" style="font-size: 0.78rem;" onclick="toggleTermMastered('${item.id}')">
+                  ${done ? (languageMode === 'en' ? 'Mastered ✓' : 'متقن ✓') : (languageMode === 'en' ? 'Mark Mastered' : 'تحديد كمتقن')}
                 </button>
               </div>
             `;
@@ -1926,30 +2274,29 @@
       renderView();
     }
 
-    // -------------------------------------------------------------------------
-    // VIEW 8: PROGRESS & BACKUP
-    // -------------------------------------------------------------------------
     function renderProgress() {
+      const t = T();
       return `
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
             <div>
-              <h2 style="font-size: 1.35rem; font-weight: 900;">📈 متابعة التقدم والحفظ التلقائي</h2>
-              <div style="font-size: 0.82rem; color: var(--muted);">الاسم المسجل: <strong>${escapeHtml(currentUser.displayName)}</strong> • اكتبي نفس الاسم عند كل دخول لاسترجاع تقدمكِ تلقائياً</div>
+              <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.progress}</h2>
+              <div style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(currentUser.displayName)} • ${studyDurationDays} ${languageMode === 'en' ? 'days' : 'أيام'}</div>
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" onclick="exportProgressJson()">تصدير نسخة احتياطية JSON</button>
-              <button type="button" class="btn-secondary" style="color: var(--danger);" onclick="resetUserProgress()">تصفير التقدم</button>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-primary" onclick="exportProgressJson()">${languageMode === 'en' ? 'Export JSON' : 'تصدير JSON'}</button>
+              <button type="button" class="btn-secondary" style="color: var(--danger);" onclick="resetUserProgress()">${languageMode === 'en' ? 'Reset' : 'تصفير'}</button>
             </div>
           </div>
 
           ${DOMAINS.map(d => {
             const done = d.lessons.filter(l => userProgress.completedLessons.includes(l.id)).length;
             const pct = Math.round((done / d.lessons.length) * 100);
+            const title = languageMode === 'en' ? d.titleEn : d.titleAr;
             return `
               <div style="margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800;">
-                  <span>${d.code}: ${d.titleAr} (${d.weight})</span>
+                  <span>${d.code}: ${escapeHtml(title)} (${d.weight})</span>
                   <span>${pct}%</span>
                 </div>
                 <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
@@ -1972,16 +2319,13 @@
       userProgress = defaultProgress();
       saveProgress();
       renderView();
-      showToast('تم تصفير التقدم.');
     }
 
-    // =========================================================================
-    // 7. BOOTSTRAP ON WINDOW LOAD
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       if (Storage.get('aiea_dark', true)) {
         document.documentElement.classList.add('dark');
       }
+      applyPageDirectionAndChrome();
       if (currentUser && currentUser.username) {
         loginSuccess(currentUser);
       }
