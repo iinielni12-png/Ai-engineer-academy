@@ -2,16 +2,17 @@
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>AI Engineer Academy | أكاديمية التحضير لشارة مهندس ذكاء اصطناعي — نورة عايض الشهراني</title>
   <style>
     :root {
-      --bg: #f0f7ff;
-      --surface: #ffffff;
-      --surface-2: #e6f2ff;
+      --bg: #eef6ff;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-2: #e3f1ff;
       --border: #bfdbfe;
-      --text: #0c2340;
-      --muted: #3b5978;
+      --text: #091d36;
+      --muted: #33557a;
       --primary: #0284c7;
       --primary-hover: #0369a1;
       --primary-soft: rgba(2, 132, 199, 0.12);
@@ -21,14 +22,14 @@
       --amber-soft: rgba(245, 158, 11, 0.18);
       --danger: #dc2626;
       --danger-soft: rgba(220, 38, 38, 0.12);
-      --shadow: 0 10px 25px -5px rgba(12, 35, 64, 0.1);
+      --shadow: 0 14px 32px -8px rgba(9, 29, 54, 0.12);
     }
 
     html.dark {
-      --bg: #040d1d;
-      --surface: #0a192f;
-      --surface-2: #112240;
-      --border: #1e3a5f;
+      --bg: #030a17;
+      --surface: rgba(9, 23, 45, 0.94);
+      --surface-2: #0f2342;
+      --border: #1d3b66;
       --text: #f0f9ff;
       --muted: #93c5fd;
       --primary: #38bdf8;
@@ -40,41 +41,63 @@
       --amber-soft: rgba(251, 191, 36, 0.22);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.16);
-      --shadow: 0 12px 30px -5px rgba(2, 8, 23, 0.6);
+      --shadow: 0 18px 40px -10px rgba(1, 5, 15, 0.72);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(29, 78, 216, 0.14), transparent 38%),
+        var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 76px;
+      padding-bottom: 84px;
     }
 
     button, input, select {
       font-family: inherit;
       color: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button {
       cursor: pointer;
       border: 1px solid transparent;
-      border-radius: 12px;
-      transition: all 0.15s ease;
+      border-radius: 14px;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     input, select {
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
       padding: 10px 14px;
       width: 100%;
       outline: none;
+      font-size: 0.9rem;
     }
 
     input:focus, select:focus {
@@ -88,63 +111,64 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid rgba(56, 189, 248, 0.35);
+      max-width: 100%;
     }
 
     .kw-mark {
       background: #fde047;
-      color: #0c2340;
+      color: #091d36;
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 800;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
     }
 
-    /* Language Segmented Switcher */
+    /* Modern Language Switcher */
     .lang-switcher {
       display: inline-flex;
       align-items: center;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 3px;
       gap: 3px;
     }
 
     .lang-pill {
-      padding: 5px 10px;
-      border-radius: 9px;
+      padding: 6px 11px;
+      border-radius: 10px;
       font-size: 0.75rem;
       font-weight: 800;
       background: transparent;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .lang-pill:hover { color: var(--text); }
     .lang-pill.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #040d1d;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
     }
     html:not(.dark) .lang-pill.active { color: #ffffff; }
 
-    /* Auth Gate */
+    /* Auth Screen */
     #auth-screen {
-      min-height: calc(100vh - 76px);
+      min-height: calc(100vh - 84px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
+      padding: 20px 16px;
     }
 
     .auth-header, .auth-footer {
-      max-width: 1120px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
     }
@@ -158,12 +182,14 @@
     }
 
     .auth-card {
-      max-width: 470px;
+      max-width: 480px;
       width: 100%;
       margin: 24px auto;
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 28px;
       box-shadow: var(--shadow);
     }
@@ -171,26 +197,27 @@
     .note-banner {
       background: var(--amber-soft);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.82rem;
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 0.83rem;
       font-weight: 800;
       margin: 16px 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 6px; }
 
     .btn-primary {
-      background: var(--primary);
-      color: #040d1d;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #041022;
       font-weight: 900;
       padding: 10px 18px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
     }
     html:not(.dark) .btn-primary { color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -199,20 +226,21 @@
       padding: 8px 14px;
       font-size: 0.82rem;
     }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
 
     .btn-accent {
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
       font-weight: 800;
       padding: 8px 14px;
       font-size: 0.82rem;
     }
 
-    /* App Layout */
+    /* Main App Layout */
     #app-screen {
       display: flex;
       flex-direction: column;
-      min-height: calc(100vh - 76px);
+      min-height: calc(100vh - 84px);
     }
 
     .topbar {
@@ -220,6 +248,8 @@
       top: 0;
       z-index: 30;
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 10px 18px;
       display: flex;
@@ -233,20 +263,21 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0c2340, #0284c7);
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #071b36, #0284c7);
       color: #e0f2fe;
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       flex-shrink: 0;
     }
 
@@ -260,14 +291,17 @@
     .layout-body {
       display: flex;
       flex: 1;
-      max-width: 1560px;
+      max-width: 1600px;
       width: 100%;
       margin: 0 auto;
+      position: relative;
     }
 
     .sidebar {
       width: 285px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-inline-start: 1px solid var(--border);
       padding: 16px;
       display: flex;
@@ -291,7 +325,12 @@
     }
 
     .nav-btn:hover { background: var(--surface-2); color: var(--text); }
-    .nav-btn.active { background: var(--primary); color: #040d1d; font-weight: 900; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #040d1d;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
     html:not(.dark) .nav-btn.active { color: #ffffff; }
 
     .main-content {
@@ -303,11 +342,13 @@
       justify-content: space-between;
     }
 
-    /* Cards & Grids */
+    /* Modern Cards & Grids */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
@@ -315,55 +356,75 @@
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
 
-    .calendar-grid {
+    /* Full Calendar Matrix */
+    .calendar-weekdays {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--primary);
     }
 
-    .cal-day-card {
+    .calendar-matrix {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cal-cell {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 12px;
+      padding: 10px;
+      min-height: 92px;
       text-align: start;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 4px;
     }
 
-    .cal-day-card:hover { border-color: var(--primary); }
-    .cal-day-card.active {
-      background: var(--primary);
-      color: #040d1d;
+    .cal-cell.empty {
+      background: transparent;
+      border-style: dashed;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .cal-cell:hover:not(.empty) {
       border-color: var(--primary);
     }
-    html:not(.dark) .cal-day-card.active { color: #ffffff; }
+
+    .cal-cell.active {
+      background: linear-gradient(145deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
 
     .hero-banner {
-      background: linear-gradient(125deg, #061224 0%, #0c2d57 55%, #0369a1 100%);
+      background: linear-gradient(130deg, #041024 0%, #0a2852 55%, #0284c7 100%);
       color: #f0f9ff;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 24px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 26px;
       padding: 24px;
       margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      box-shadow: var(--shadow);
     }
 
     .progress-track {
@@ -377,16 +438,16 @@
 
     .progress-fill {
       height: 100%;
-      background: var(--primary);
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
       transition: width 0.3s ease;
     }
 
     .en-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.7;
       margin-bottom: 10px;
     }
@@ -394,7 +455,7 @@
     .ar-box {
       background: var(--primary-soft);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 14px;
       font-size: 0.92rem;
       margin-bottom: 12px;
@@ -403,7 +464,7 @@
     .clue-box {
       background: var(--amber-soft);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 14px;
       font-size: 0.85rem;
       font-weight: 800;
@@ -414,7 +475,7 @@
       width: 100%;
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 10px;
       display: flex;
@@ -431,7 +492,7 @@
     .opt-letter {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--surface-2);
       display: flex;
       align-items: center;
@@ -441,24 +502,25 @@
       flex-shrink: 0;
     }
 
-    /* Bottom Fixed Study Timer Dock */
+    /* Bottom Fixed Timer Dock */
     #bottom-timer-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 45;
-      background: rgba(6, 18, 36, 0.95);
+      background: rgba(5, 16, 35, 0.95);
       color: #f0f9ff;
       border-top: 1.5px solid rgba(56, 189, 248, 0.45);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 -8px 24px rgba(2, 8, 23, 0.45);
+      box-shadow: 0 -10px 28px rgba(1, 5, 15, 0.5);
     }
 
     .timer-readout {
@@ -466,13 +528,14 @@
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
     }
 
     .timer-digits {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: #fbbf24;
       padding: 4px 12px;
       border-radius: 10px;
@@ -481,7 +544,7 @@
 
     .toast {
       position: fixed;
-      bottom: 72px;
+      bottom: 78px;
       inset-inline-start: 18px;
       z-index: 60;
       background: #0369a1;
@@ -491,7 +554,8 @@
       border-radius: 14px;
       font-weight: 800;
       font-size: 0.85rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      max-width: calc(100vw - 36px);
     }
 
     .modal-backdrop {
@@ -518,19 +582,35 @@
 
     @media (max-width: 960px) {
       .mobile-menu-btn { display: inline-flex; }
+      .main-content { padding: 14px; }
       .sidebar {
         position: fixed;
         top: 62px;
         inset-inline-end: 0;
-        bottom: 64px;
+        bottom: 68px;
         z-index: 40;
+        width: min(82vw, 290px);
         transform: translateX(100%);
-        transition: transform 0.2s ease;
+        transition: transform 0.22s ease;
+        overflow-y: auto;
       }
       html[dir="ltr"] .sidebar {
         transform: translateX(-100%);
       }
       .sidebar.open { transform: translateX(0); }
+    }
+
+    @media (max-width: 680px) {
+      .calendar-weekdays,
+      .calendar-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .calendar-weekdays {
+        display: none;
+      }
+      .cal-cell {
+        min-height: 78px;
+      }
     }
   </style>
 </head>
@@ -617,7 +697,7 @@
     <div class="layout-body">
       <aside id="sidebar" class="sidebar">
         <div>
-          <div style="padding: 12px; border-radius: 14px; background: var(--primary-soft); border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;">
+          <div style="padding: 12px; border-radius: 16px; background: var(--primary-soft); border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;">
             <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: var(--primary);">
               <span id="sidebar-readiness-label"></span>
               <span id="sidebar-readiness-text">0%</span>
@@ -644,11 +724,11 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3. BOTTOM STUDY TIMER DOCK (ALWAYS VISIBLE AT BOTTOM)                 -->
+  <!-- 3. BOTTOM FIXED STUDY TIMER DOCK                                      -->
   <!-- ===================================================================== -->
   <div id="bottom-timer-dock">
     <div class="timer-readout">
-      <span id="dock-timer-label">⏱️ مؤقت المذاكرة:</span>
+      <span id="dock-timer-label"></span>
       <span id="dock-timer-digits" class="timer-digits">00:00:00</span>
       <span id="dock-days-badge" class="badge" style="font-size: 0.72rem;"></span>
     </div>
@@ -737,18 +817,19 @@
           glossary: '📖 قاموس المصطلحات التقنية',
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
-        heroTag: 'تقويم وخطة دراسة مرنة حسب عدد الأيام',
+        heroTag: 'تقويم دراسي كامل متكامل بمرونة أيام الدراسة',
         heroTitle: 'استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'حدّدي مدة الدراسة بالأيام ليتعدل جدول التقويم الدراسي والمهام تلقائياً، مع متابعة المؤقت بالأسفل.',
+        heroDesc: 'زيدي أو عدّلي عدد أيام الدراسة كما تشائين ليتوسع التقويم الدراسي ويتحدث جدول المهام تلقائياً.',
         startFirstLesson: 'ابدئي الدرس الأول الآن',
         practiceScenarios: 'تدريب السيناريوهات',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
         kpiMistakes: 'قائمة مراجعة الأخطاء',
-        calendarTitle: '🗓️ التقويم الدراسي وخطة الدراسة الديناميكية',
-        durationLabel: 'كم مدة الدراسة؟ (عدد الأيام):',
-        customDaysLabel: 'أو أدخلي عدد أيام مخصص (1 - 30):',
+        calendarTitle: '🗓️ التقويم الدراسي الكامل',
+        durationLabel: 'كم مدة الدراسة؟ (اختاري أو زيدي عدد الأيام):',
+        addDaysBtn: '+ زيادة 3 أيام',
+        customDaysLabel: 'عدد أيام الدراسة (1 - 60):',
         openDayLessons: 'افتح دروس هذا اليوم ←',
         correctMsg: '🎉 إجابة صحيحة! أحسنتِ',
         wrongMsg: '❌ إجابة خاطئة — أضيفت لقائمة المراجعة',
@@ -794,18 +875,19 @@
           glossary: '📖 Technical Glossary',
           progress: '📈 Progress & Backup'
         },
-        heroTag: 'Dynamic Study Calendar & Duration Plan',
+        heroTag: 'Full Study Calendar & Expandable Duration Plan',
         heroTitle: 'Prepare for the SDAIA AI Engineer Badge Exam',
-        heroDesc: 'Choose how many study days you want to automatically adjust your study calendar and daily tasks, with the timer docked at the bottom.',
+        heroDesc: 'Increase or customize your study days anytime to expand the full study calendar and schedule automatically.',
         startFirstLesson: 'Start Lesson 1 Now',
         practiceScenarios: 'Practice Scenarios',
         kpiOverall: 'Overall Readiness',
         kpiAcc: 'Answer Accuracy',
         kpiExam: 'Average Exam Score',
         kpiMistakes: 'Mistake Review Queue',
-        calendarTitle: '🗓️ Study Calendar & Dynamic Study Plan',
-        durationLabel: 'How many study days?',
-        customDaysLabel: 'Or custom days (1 - 30):',
+        calendarTitle: '🗓️ Full Study Calendar',
+        durationLabel: 'How many study days? (Choose or add days):',
+        addDaysBtn: '+ Add 3 Days',
+        customDaysLabel: 'Study Days (1 - 60):',
         openDayLessons: 'Open Day Lessons →',
         correctMsg: '🎉 Correct Answer! Well done',
         wrongMsg: '❌ Incorrect — Added to Mistake Queue',
@@ -851,18 +933,19 @@
           glossary: '📖 قاموس المصطلحات التقنية',
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
-        heroTag: 'تقويم دراسي مرن حسب عدد الأيام • Flexible Calendar',
+        heroTag: 'تقويم دراسي متكامل وزيادة أيام الدراسة • Full Calendar',
         heroTitle: 'استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'اختاري مدة الدراسة بالأيام ليتعدل جدول التقويم الدراسي تلقائياً، والمؤقت ظاهر بالأسفل طوال الجلسة.',
+        heroDesc: 'اختاري أو زيدي عدد أيام الدراسة ليتوسع التقويم الدراسي الكامل ويتحدث جدول المهام تلقائياً.',
         startFirstLesson: 'ابدئي الدرس الأول الآن',
         practiceScenarios: 'تدريب السيناريوهات',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
         kpiMistakes: 'قائمة مراجعة الأخطاء',
-        calendarTitle: '🗓️ التقويم الدراسي وخطة الدراسة الديناميكية',
-        durationLabel: 'كم مدة الدراسة؟ (عدد الأيام):',
-        customDaysLabel: 'أو عدد أيام مخصص (1 - 30):',
+        calendarTitle: '🗓️ التقويم الدراسي الكامل',
+        durationLabel: 'كم مدة الدراسة؟ (اختاري أو زيدي عدد الأيام):',
+        addDaysBtn: '+ زيادة 3 أيام',
+        customDaysLabel: 'عدد أيام الدراسة (1 - 60):',
         openDayLessons: 'افتح دروس هذا اليوم ←',
         correctMsg: '🎉 إجابة صحيحة! أحسنتِ',
         wrongMsg: '❌ إجابة خاطئة — أضيفت لقائمة المراجعة',
@@ -884,7 +967,7 @@
     }
 
     // =========================================================================
-    // 2. CURRICULUM & DYNAMIC STUDY PLAN GENERATOR
+    // 2. CURRICULUM & FULL STUDY CALENDAR BUILDER
     // =========================================================================
     const DOMAINS = [
       {
@@ -1286,9 +1369,8 @@
     const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     function buildStudyCalendarPlan(numDays) {
-      const safeDays = Math.max(1, Math.min(30, Number(numDays) || 7));
-      // Start date: Nov 28, 2026 (matches current study context)
-      const startDate = new Date(2026, 10, 28);
+      const safeDays = Math.max(1, Math.min(60, parseInt(numDays, 10) || 7));
+      const startDate = new Date(2026, 10, 28); // Sat, Nov 28, 2026
       const plan = [];
 
       for (let i = 0; i < safeDays; i++) {
@@ -1299,49 +1381,36 @@
         const wIdx = dt.getDay();
         const mIdx = dt.getMonth();
 
-        const dateAr = `${AR_WEEKDAYS[wIdx]} ${dayNum} ${AR_MONTHS[mIdx]}`;
-        const dateEn = `${EN_WEEKDAYS[wIdx]}, ${EN_MONTHS[mIdx]} ${dayNum}`;
+        const shortDateAr = `${dayNum} ${AR_MONTHS[mIdx]}`;
+        const shortDateEn = `${EN_MONTHS[mIdx]} ${dayNum}`;
+        const fullDateAr = `${AR_WEEKDAYS[wIdx]} ${dayNum} ${AR_MONTHS[mIdx]} ${dt.getFullYear()}`;
+        const fullDateEn = `${EN_WEEKDAYS[wIdx]}, ${EN_MONTHS[mIdx]} ${dayNum}, ${dt.getFullYear()}`;
 
-        // Distribute domains across the chosen number of days
-        const isLastDay = safeDays >= 3 && i === safeDays - 1;
-        const dom = isLastDay ? DOMAINS[3] : DOMAINS[i % DOMAINS.length]; // Focus on D4 on final review day
+        // Priority distribution across all 7 domains, emphasizing Domain 4 (18.0%)
+        const dom = i % 3 === 0 ? DOMAINS[3] : DOMAINS[i % DOMAINS.length];
 
-        const titleAr = isLastDay
-          ? `اليوم ${i + 1} (مراجعة شاملة ومحاكاة): التركيز على ${dom.code} (${dom.weight})`
-          : `اليوم ${i + 1}: ${dom.code} — ${dom.titleAr} (${dom.weight})`;
+        const titleAr = `اليوم ${i + 1} (${fullDateAr}): ${dom.code} — ${dom.titleAr} (${dom.weight})`;
+        const titleEn = `Day ${i + 1} (${fullDateEn}): ${dom.code} — ${dom.titleEn} (${dom.weight})`;
 
-        const titleEn = isLastDay
-          ? `Day ${i + 1} (Final Review & Mock): Focus on ${dom.code} (${dom.weight})`
-          : `Day ${i + 1}: ${dom.code} — ${dom.titleEn} (${dom.weight})`;
+        const tasksAr = [
+          `دراسة درس ${dom.code}: ${dom.lessons[0].titleAr}`,
+          `محور التركيز: ${dom.focusAr}`,
+          'حل أسئلة التدريب وتثبيت المصطلحات والمفاتيح'
+        ];
 
-        const tasksAr = isLastDay
-          ? [
-              'مراجعة جميع الأسئلة الموجودة في قائمة الأخطاء',
-              'أداء اختبار محاكاة شامل بوضع English Mode',
-              'مراجعة سريعة لدليل مفاتيح الحل السريع'
-            ]
-          : [
-              `دراسة درس ${dom.code}: ${dom.lessons[0].titleAr}`,
-              `التركيز على: ${dom.focusAr}`,
-              'حل اختبار الفهم الفوري وتثبيت المصطلحات'
-            ];
-
-        const tasksEn = isLastDay
-          ? [
-              'Review all items in the Mistake Queue',
-              'Take a full timed mock exam in English mode',
-              'Scan the Keyword Cheat-Sheet for fast recall'
-            ]
-          : [
-              `Complete ${dom.code} lesson: ${dom.lessons[0].titleEn}`,
-              `Focus area: ${dom.focusEn}`,
-              'Complete the lesson check and review key terms'
-            ];
+        const tasksEn = [
+          `Study ${dom.code}: ${dom.lessons[0].titleEn}`,
+          `Focus topic: ${dom.focusEn}`,
+          'Complete practice questions and review key terms'
+        ];
 
         plan.push({
           dayIndex: i,
-          dateAr,
-          dateEn,
+          weekdayIndex: wIdx,
+          shortDateAr,
+          shortDateEn,
+          fullDateAr,
+          fullDateEn,
           titleAr,
           titleEn,
           dom: dom.id,
@@ -1447,7 +1516,7 @@
     ];
 
     // =========================================================================
-    // 4. APPLICATION STATE & TIMER ENGINE
+    // 4. APPLICATION STATE & ENGINE
     // =========================================================================
     let currentUser = Storage.get('aiea_active_user', null);
     let userProgress = null;
@@ -1482,13 +1551,17 @@
     }
 
     function setStudyDurationDays(val) {
-      const n = Math.max(1, Math.min(30, parseInt(val, 10) || 7));
+      const n = Math.max(1, Math.min(60, parseInt(val, 10) || 7));
       studyDurationDays = n;
       Storage.set('aiea_study_days', n);
       if (selectedDayIdx >= n) selectedDayIdx = 0;
       updateBottomDock();
       renderView();
-      showToast(languageMode === 'en' ? `Study calendar updated to ${n} days.` : `تم تعديل التقويم الدراسي إلى ${n} أيام.`);
+      showToast(languageMode === 'en' ? `Calendar updated to ${n} days.` : `تم تحديث التقويم الدراسي إلى ${n} يوماً.`);
+    }
+
+    function addStudyDays(delta) {
+      setStudyDurationDays(studyDurationDays + delta);
     }
 
     function formatHMS(sec) {
@@ -1505,7 +1578,7 @@
       document.getElementById('dock-timer-label').textContent = t.dockTimerLabel;
       document.getElementById('dock-timer-digits').textContent = formatHMS(sec);
       document.getElementById('dock-days-badge').textContent =
-        languageMode === 'en' ? `${studyDurationDays} Study Days` : `${studyDurationDays} أيام دراسة`;
+        languageMode === 'en' ? `${studyDurationDays} Calendar Days` : `تقويم ${studyDurationDays} أيام`;
       document.getElementById('dock-toggle-btn').textContent = timerRunning ? t.dockPause : t.dockStart;
       document.getElementById('dock-reset-btn').textContent = t.dockReset;
     }
@@ -1796,7 +1869,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 1: DASHBOARD + STUDY CALENDAR + DURATION SELECTOR
+    // VIEW 1: DASHBOARD + FULL STUDY CALENDAR + EXPANDABLE DAYS
     // -------------------------------------------------------------------------
     function renderDashboard() {
       const s = computeStats();
@@ -1805,11 +1878,35 @@
       const day = plan[selectedDayIdx] || plan[0];
       const dayTitle = languageMode === 'en' ? day.titleEn : day.titleAr;
       const dayTasks = languageMode === 'en' ? day.tasksEn : day.tasksAr;
-      const presets = [3, 5, 7, 10, 14];
+      const presets = [5, 7, 10, 14, 21, 30];
+      const weekdays = languageMode === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS;
+
+      // Build leading empty cells so day 1 aligns with its weekday column
+      const leadingEmpty = plan[0].weekdayIndex;
+      const cellsHtml = [];
+      for (let e = 0; e < leadingEmpty; e++) {
+        cellsHtml.push(`<div class="cal-cell empty"></div>`);
+      }
+
+      plan.forEach((item, idx) => {
+        const active = selectedDayIdx === idx;
+        const sDate = languageMode === 'en' ? item.shortDateEn : item.shortDateAr;
+        const wName = languageMode === 'en' ? EN_WEEKDAYS[item.weekdayIndex] : AR_WEEKDAYS[item.weekdayIndex];
+        cellsHtml.push(`
+          <button type="button" class="cal-cell ${active ? 'active' : ''}" onclick="selectedDayIdx=${idx}; renderView();">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 900; opacity: 0.9;">
+              <span>${languageMode === 'en' ? `D${idx + 1}` : `ي${idx + 1}`}</span>
+              <span>${wName}</span>
+            </div>
+            <div style="font-weight: 900; font-size: 0.86rem;">${escapeHtml(sDate)}</div>
+            <div style="font-size: 0.72rem; opacity: 0.9;">${item.dom.toUpperCase()} (${item.weight})</div>
+          </button>
+        `);
+      });
 
       return `
         <div class="hero-banner">
-          <div style="max-width: 680px;">
+          <div style="max-width: 720px;">
             <div style="font-size: 0.78rem; font-weight: 800; color: #7dd3fc;">${escapeHtml(currentUser.displayName)} • ${t.heroTag}</div>
             <h1 style="font-size: 1.55rem; font-weight: 900; margin: 6px 0;">${t.heroTitle}</h1>
             <p style="font-size: 0.86rem; color: #e0f2fe; margin-bottom: 14px;">${t.heroDesc}</p>
@@ -1842,10 +1939,10 @@
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
             <h3 style="font-weight: 900;">${t.calendarTitle}</h3>
-            <span class="badge">${languageMode === 'en' ? `${studyDurationDays} Days Plan` : `خطة ${studyDurationDays} أيام`}</span>
+            <span class="badge">${languageMode === 'en' ? `${studyDurationDays} Days Calendar` : `تقويم ${studyDurationDays} يوماً`}</span>
           </div>
 
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
             <div>
               <div style="font-size: 0.84rem; font-weight: 800; margin-bottom: 8px;">${t.durationLabel}</div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -1854,36 +1951,31 @@
                     ${languageMode === 'en' ? `${p}d` : `${p} أيام`}
                   </button>
                 `).join('')}
+                <button type="button" class="btn-accent" style="padding: 6px 12px; font-size: 0.8rem;" onclick="addStudyDays(3)">${t.addDaysBtn}</button>
               </div>
             </div>
 
-            <div style="min-width: 180px;">
+            <div style="min-width: 170px;">
               <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${t.customDaysLabel}</label>
-              <input type="number" min="1" max="30" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
+              <input type="number" min="1" max="60" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
             </div>
           </div>
 
-          <div class="calendar-grid">
-            ${plan.map((item, idx) => {
-              const active = selectedDayIdx === idx;
-              const dLabel = languageMode === 'en' ? item.dateEn : item.dateAr;
-              return `
-                <button type="button" class="cal-day-card ${active ? 'active' : ''}" onclick="selectedDayIdx=${idx}; renderView();">
-                  <span style="font-size: 0.72rem; font-weight: 900; opacity: 0.85;">${languageMode === 'en' ? `Day ${idx + 1}` : `اليوم ${idx + 1}`}</span>
-                  <strong style="font-size: 0.84rem;">${escapeHtml(dLabel)}</strong>
-                  <span style="font-size: 0.74rem; opacity: 0.9;">${item.dom.toUpperCase()} (${item.weight})</span>
-                </button>
-              `;
-            }).join('')}
+          <div class="calendar-weekdays">
+            ${weekdays.map(wd => `<div>${wd}</div>`).join('')}
           </div>
 
-          <div style="background: var(--surface-2); padding: 16px; border-radius: 16px;">
+          <div class="calendar-matrix">
+            ${cellsHtml.join('')}
+          </div>
+
+          <div style="background: var(--surface-2); padding: 16px; border-radius: 18px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
               <strong style="color: var(--primary);">${escapeHtml(dayTitle)}</strong>
               <button type="button" class="btn-primary" style="font-size: 0.78rem; padding: 6px 12px;" onclick="selectedDomainId='${day.dom}'; switchTab('curriculum');">${t.openDayLessons}</button>
             </div>
             ${dayTasks.map((taskText, tIdx) => {
-              const tid = `task-d${studyDurationDays}-${selectedDayIdx}-${tIdx}`;
+              const tid = `task-cal-${studyDurationDays}-${selectedDayIdx}-${tIdx}`;
               const done = userProgress.completedTasks.includes(tid);
               return `
                 <button type="button" class="option-btn ${done ? 'correct' : ''}" onclick="toggleTask('${tid}')">
@@ -2006,7 +2098,7 @@
             const active = d.id === dom.id;
             const dTitle = languageMode === 'en' ? d.titleEn : d.titleAr;
             return `
-              <button type="button" class="card" style="margin:0; text-align: start; ${active ? 'background: var(--primary); color: #040d1d; border-color: var(--primary);' : ''}" onclick="selectedDomainId='${d.id}'; renderView();">
+              <button type="button" class="card" style="margin:0; text-align: start; ${active ? 'background: linear-gradient(135deg, #0284c7, #38bdf8); color: #040d1d; border-color: var(--primary);' : ''}" onclick="selectedDomainId='${d.id}'; renderView();">
                 <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800;">
                   <span>${d.code}</span><span>${d.weight}</span>
                 </div>
