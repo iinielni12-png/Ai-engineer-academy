@@ -1249,39 +1249,32 @@
       document.getElementById('sidebar-readiness-bar').style.width = stats.overall + '%';
     }
 // =========================================================================
-// 5. UNIFIED SINGLE-VOICE AUDIO ENGINE (Improved & Reliable)
+// 5. UNIFIED SINGLE-VOICE AUDIO ENGINE (More Reliable Version)
 // =========================================================================
 let lockedArVoice = null;
 let lockedEnVoice = null;
-let voicesLoaded = false;
 
 function loadVoices() {
 if (!('speechSynthesis' in window)) return;
 const voices = window.speechSynthesis.getVoices();
-if (!voices || voices.length === 0) return;
+if (!voices.length) return;
 
-if (!lockedArVoice) {
-lockedArVoice = voices.find(v =>
-v.lang && v.lang.toLowerCase().startsWith('ar') &&
-(/google|salma|laila|arabic|premium|neural/i.test(v.name))
-) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) || null;
-}
-if (!lockedEnVoice) {
-lockedEnVoice = voices.find(v =>
-v.lang && v.lang.toLowerCase().startsWith('en') &&
-(/google|samantha|aria|neural|premium|english/i.test(v.name))
-) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
-}
-voicesLoaded = true;
+// أفضل صوت عربي متاح
+lockedArVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) || null;
+
+// أفضل صوت إنجليزي متاح
+lockedEnVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
 }
 
 if ('speechSynthesis' in window) {
 loadVoices();
+if (window.speechSynthesis.onvoiceschanged !== undefined) {
 window.speechSynthesis.onvoiceschanged = loadVoices;
-// Extra attempts for browsers that load voices late
-setTimeout(loadVoices, 150);
-setTimeout(loadVoices, 600);
-setTimeout(loadVoices, 1500);
+}
+// محاولات إضافية لتحميل الأصوات
+setTimeout(loadVoices, 100);
+setTimeout(loadVoices, 500);
+setTimeout(loadVoices, 1000);
 }
 
 function speakUnified(text, lang, title) {
@@ -1291,26 +1284,19 @@ if (titleEl) titleEl.textContent = title || 'المدرب الصوتي المو�
 if (box) box.classList.remove('hidden');
 
 if (!('speechSynthesis' in window)) {
-setTimeout(() => { if (box) box.classList.add('hidden'); }, 2000);
+alert('المتصفح لا يدعم تشغيل الصوت');
+if (box) box.classList.add('hidden');
 return;
 }
 
-loadVoices();
-
-const startSpeaking = () => {
-try {
-// Cancel any current speech and give the browser a moment
+// إيقاف أي كلام سابق
 window.speechSynthesis.cancel();
-if (window.speechSynthesis.paused) {
-window.speechSynthesis.resume();
-}
 
 setTimeout(() => {
-try {
 const utter = new SpeechSynthesisUtterance(text);
 utter.lang = lang || 'ar-SA';
-utter.rate = 1.0; // سرعة طبيعية (لا بطيء ولا سريع)
-utter.pitch = 1.0; // نبرة طبيعية
+utter.rate = 1.0;
+utter.pitch = 1.0;
 utter.volume = 1.0;
 
 const isArabic = (lang || 'ar-SA').toLowerCase().startsWith('ar');
@@ -1319,48 +1305,24 @@ utter.voice = lockedArVoice;
 } else if (!isArabic && lockedEnVoice) {
 utter.voice = lockedEnVoice;
 }
+// إذا ما لقى صوت محدد، يترك المتصفح يختار الصوت الافتراضي للغة
 
 utter.onend = () => {
 if (box) box.classList.add('hidden');
 };
-utter.onerror = (event) => {
-console.warn('Speech synthesis error:', event.error);
-if (box) setTimeout(() => box.classList.add('hidden'), 1500);
+
+utter.onerror = (e) => {
+console.error('خطأ في الصوت:', e);
+if (box) box.classList.add('hidden');
 };
 
 window.speechSynthesis.speak(utter);
-} catch (err) {
-console.error(err);
-if (box) setTimeout(() => box.classList.add('hidden'), 1500);
-}
-}, 80); // تأخير صغير بعد cancel لتجنب مشاكل كروم
-} catch (e) {
-console.error(e);
-if (box) setTimeout(() => box.classList.add('hidden'), 1500);
-}
-};
-
-// If voices are ready, speak immediately; otherwise wait briefly
-if (voicesLoaded || window.speechSynthesis.getVoices().length > 0) {
-startSpeaking();
-} else {
-let attempts = 0;
-const waiter = setInterval(() => {
-loadVoices();
-attempts++;
-if (voicesLoaded || window.speechSynthesis.getVoices().length > 0 || attempts > 20) {
-clearInterval(waiter);
-startSpeaking();
-}
 }, 100);
-}
 }
 
 function stopSpeech() {
 if ('speechSynthesis' in window) {
-try {
 window.speechSynthesis.cancel();
-} catch (e) {}
 }
 const box = document.getElementById('floating-audio');
 if (box) box.classList.add('hidden');
