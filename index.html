@@ -317,7 +317,7 @@
     }
 
     .sidebar {
-      width: 290px;
+      width: 295px;
       background: var(--surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -335,7 +335,7 @@
       padding: 11px 14px;
       background: transparent;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -723,7 +723,7 @@
         inset-inline-end: 0;
         bottom: 68px;
         z-index: 42;
-        width: min(82vw, 290px);
+        width: min(82vw, 295px);
         transform: translateX(100%);
         visibility: hidden;
         pointer-events: none;
@@ -951,18 +951,20 @@
         savedLabel: 'محفوظ',
         nav: {
           dashboard: '📊 لوحة التحكم والتقويم الدراسي',
+          aifundamentals: '🧠 أساسيات الذكاء للمبتدئين',
           curriculum: '📚 المنهج التعليمي (7 مجالات)',
           scenarios: '🎯 تدريب السيناريوهات الواقعية',
           keywords: '🔑 دليل مفاتيح الحل السريع',
           deployment: '🚀 ماستر كلاس النشر و MLOps',
           exams: '🏆 محاكي الاختبارات الحضورية (140 سؤال)',
           glossary: '📖 قاموس المصطلحات التقنية',
+          finalreview: '✅ قائمة المراجعة النهائية',
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'اختبار حضوري مراقب • 140 سؤالاً في 3.5 ساعات (بدون ذكاء اصطناعي)',
         heroTitle: 'الاستعداد الذهني والعملي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'سيناريوهات واقعية مستوحاة من تجارب المختبرين مع تقويم دراسي مرن يتحدث تلقائياً.',
-        startFirstLesson: 'بدء الدرس الأول الآن',
+        heroDesc: 'سيناريوهات واقعية مستوحاة من تجارب المختبرين مع أساسيات مبسطة للمبتدئين وقائمة مراجعة نهائية.',
+        startFirstLesson: 'ابدأ بأساسيات المبتدئين الآن',
         practiceScenarios: 'تدريب السيناريوهات الواقعية',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
@@ -1012,18 +1014,20 @@
         savedLabel: 'Saved',
         nav: {
           dashboard: '📊 Dashboard & Study Calendar',
+          aifundamentals: '🧠 AI Basics for Beginners',
           curriculum: '📚 Curriculum (7 Domains)',
           scenarios: '🎯 Real-World Scenario Drill',
           keywords: '🔑 Keyword Cheat-Sheet',
           deployment: '🚀 Deployment & MLOps Masterclass',
           exams: '🏆 Proctored Exam Simulator (140 Qs)',
           glossary: '📖 Technical Glossary',
+          finalreview: '✅ Final Review Checklist',
           progress: '📈 Progress & Backup'
         },
         heroTag: 'In-Person Proctored Exam • 140 Questions in 3.5 Hours (No AI Tools)',
         heroTitle: 'Prepare for the SDAIA AI Engineer Badge Exam',
-        heroDesc: 'Real-world exam scenarios inspired by past test-takers with an expandable study calendar.',
-        startFirstLesson: 'Start Lesson 1 Now',
+        heroDesc: 'Real-world exam scenarios inspired by past test-takers with beginner fundamentals and a final checklist.',
+        startFirstLesson: 'Start AI Basics Now',
         practiceScenarios: 'Real-World Scenarios',
         kpiOverall: 'Overall Readiness',
         kpiAcc: 'Answer Accuracy',
@@ -1073,18 +1077,20 @@
         savedLabel: 'محفوظ',
         nav: {
           dashboard: '📊 لوحة التحكم والتقويم الدراسي',
+          aifundamentals: '🧠 أساسيات الذكاء للمبتدئين',
           curriculum: '📚 المنهج التعليمي (7 مجالات)',
           scenarios: '🎯 تدريب السيناريوهات الواقعية',
           keywords: '🔑 دليل مفاتيح الحل السريع',
           deployment: '🚀 ماستر كلاس النشر و MLOps',
           exams: '🏆 محاكي الاختبارات (140 سؤال)',
           glossary: '📖 قاموس المصطلحات التقنية',
+          finalreview: '✅ قائمة المراجعة النهائية',
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'اختبار حضوري مراقب • 140 سؤالاً في 3.5 ساعات (بدون ذكاء اصطناعي)',
         heroTitle: 'الاستعداد لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'سيناريوهات واقعية مبنية على تجارب المختبرين مع تقويم دراسي مرن يتحدث تلقائياً.',
-        startFirstLesson: 'بدء الدرس الأول الآن',
+        heroDesc: 'سيناريوهات واقعية مبنية على تجارب المختبرين مع أساسيات للمبتدئين وقائمة مراجعة نهائية.',
+        startFirstLesson: 'ابدأ بأساسيات المبتدئين الآن',
         practiceScenarios: 'تدريب السيناريوهات الواقعية',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
@@ -1118,7 +1124,116 @@
     }
 
     // =========================================================================
-    // 2. HIGH-YIELD CURRICULUM (EXAM-AUTHOR DESIGNED ACROSS ALL 7 DOMAINS)
+    // 2. BEGINNER AI FUNDAMENTALS & FINAL REVIEW CHECKLIST DATA
+    // =========================================================================
+    const BEGINNER_AI_BASICS = [
+      {
+        id: 'b1',
+        tagAr: 'تأسيس سريع • تعلم الآلة',
+        tagEn: 'Foundations • ML Paradigms',
+        titleAr: 'Supervised مقابل Unsupervised مقابل Reinforcement Learning',
+        titleEn: 'Supervised vs. Unsupervised vs. Reinforcement Learning',
+        simpleAr: 'Supervised: نتعلم من أمثلة محلولة مسبقاً (مُعلّمة). Unsupervised: نكتشف أنماطاً أو مجموعات بدون إجابات جاهزة. RL: يتعلم عبر التجربة والمكافأة أو العقوبة.',
+        simpleEn: 'Supervised learns from labeled examples; Unsupervised discovers hidden structure/clusters without labels; RL learns via trial, rewards, and penalties.',
+        analogyAr: 'Supervised = حل مسائل محلولة في كتاب. Unsupervised = فرز ألعاب متشابهة في صناديق بدون ملصقات. RL = تدريب كلب بمكافأة عند الجلوس الصحيح.',
+        analogyEn: 'Supervised = solved workbook examples. Unsupervised = sorting mixed items into groups without labels. RL = reward-based trial and error.',
+        clueAr: 'labeled data / predict known target = Supervised | clusters / anomalies without labels = Unsupervised | reward / environment / agent = RL.'
+      },
+      {
+        id: 'b2',
+        tagAr: 'تأسيس سريع • أنواع المخرجات',
+        tagEn: 'Foundations • Task Types',
+        titleAr: 'Classification (تصنيف) مقابل Regression (انحدار)',
+        titleEn: 'Classification vs. Regression',
+        simpleAr: 'Classification تتوقع فئة أو اختياراً محدداً (احتيال أو سليم، عاجل أو عادي). Regression تتوقع رقماً مستمراً (سعر منزل، عدد ساعات، قيمة مبيعات).',
+        simpleEn: 'Classification predicts discrete categories/classes (fraud vs legitimate); Regression predicts continuous numerical values (house price, demand).',
+        analogyAr: 'Classification مثل قول "نعم أو لا" أو اختيار لون القميص. Regression مثل قياس الطول أو الوزن بالمتر والكيلوجرام.',
+        analogyEn: 'Classification is picking a category/label; Regression is predicting a continuous number like price or temperature.',
+        clueAr: 'category / class / yes-no = Classification | continuous number / price / amount = Regression.'
+      },
+      {
+        id: 'b3',
+        tagAr: 'تأسيس سريع • تقسيم البيانات',
+        tagEn: 'Foundations • Data Splits',
+        titleAr: 'Train / Validation / Test ولماذا لا نختبر على بيانات التدريب؟',
+        titleEn: 'Train, Validation & Test Sets Explained Simply',
+        simpleAr: 'Train لتعليم النموذج، Validation لمقارنة الإعدادات وضبط المعاملات دون غش، و Test كاختبار نهائي لم يُلمس أبداً لقياس الأداء الحقيقي.',
+        simpleEn: 'Train fits the model, Validation tunes hyperparameters/model choices, and Test evaluates final unseen generalization once at the end.',
+        analogyAr: 'Train = المذاكرة اليومية. Validation = اختبارات تجريبية لتعديل طريقة المذاكرة. Test = الاختبار النهائي الرسمي.',
+        analogyEn: 'Train = daily study. Validation = practice mocks to refine approach. Test = final proctored exam.',
+        clueAr: 'tune hyperparameters = Validation set | final unbiased score = unseen Test set.'
+      },
+      {
+        id: 'b4',
+        tagAr: 'تأسيس سريع • دقة النموذج',
+        tagEn: 'Foundations • Confusion Matrix',
+        titleAr: 'Precision مقابل Recall ومتى نفضل كل منهما؟',
+        titleEn: 'Precision vs. Recall: When Each Matters Most',
+        simpleAr: 'Precision (الدقة الإيجابية): عندما نقول "نعم"، كم مرة نكون صادقين؟ Recall (الاستدعاء): من كل الحالات "نعم" الحقيقية، كم واحدة أمسكناها؟',
+        simpleEn: 'Precision measures how many predicted positives are actually true (TP/(TP+FP)); Recall measures how many actual positives were caught (TP/(TP+FN)).',
+        analogyAr: 'في كشف سرطان خطير: تفويت مريض (FN) كارثة، لذا نرفع Recall. في إرسال رسائل ترويجية مكلفة: إزعاج غير المهتمين (FP) مكلف، لذا نرفع Precision.',
+        analogyEn: 'Missing a serious disease (FN) is costly, so prioritize Recall; sending costly spam to non-buyers (FP) hurts Precision.',
+        clueAr: 'missing true cases / false negatives costly = Recall | false alarms / false positives costly = Precision.'
+      },
+      {
+        id: 'b5',
+        tagAr: 'تأسيس سريع • الذكاء التوليدي و RAG',
+        tagEn: 'Foundations • Embeddings & RAG',
+        titleAr: 'ما هي Embeddings وكيف يعمل البحث المتجهي (Vector Search)؟',
+        titleEn: 'Embeddings & Vector Similarity in Plain Terms',
+        simpleAr: 'Embedding يحول النص أو الصورة إلى قائمة أرقام (متجه) تمثل المعنى؛ الكلمات المتشابهة في المعنى تقترب أرقامها حتى لو اختلفت كلماتها.',
+        simpleEn: 'Embeddings map text or media into numerical vectors capturing semantic meaning so similar concepts sit close together in vector space.',
+        analogyAr: 'بدلاً من البحث بالحرف الواحد، يضع التضمين كل فكرة في إحداثيات حسب معناها، فتجد "تكلفة الاشتراك" قريبة من "رسوم الباقة الشهرية".',
+        analogyEn: 'Instead of exact keyword matching, embeddings place related meanings near each other (e.g., "subscription fee" near "monthly plan cost").',
+        clueAr: 'semantic meaning / similarity search = Embeddings + Vector DB | exact IDs/codes = add BM25 keyword search.'
+      },
+      {
+        id: 'b6',
+        tagAr: 'تأسيس سريع • النماذج اللغوية',
+        tagEn: 'Foundations • Tokens & Context Window',
+        titleAr: 'ما هو Token وما هي Context Window؟',
+        titleEn: 'Tokens & Context Window Made Clear',
+        simpleAr: 'Token هو وحدة النص التي يتعامل معها النموذج (كلمة أو جزء كلمة؛ في الإنجليزية 100 token ≈ 75 كلمة). Context Window هو أقصى حجم يستوعبه النموذج في المرة الواحدة (مدخلات + مخرجات).',
+        simpleEn: 'A token is a subword/word chunk processed by the LLM (~0.75 words in English), and the Context Window is the max combined input + output token budget.',
+        analogyAr: 'Context Window يشبه طاولة مكتب محدودة المساحة: كلما كدست أوراقاً كثيرة زادت التكلفة وربما ضاعت ورقة في المنتصف.',
+        analogyEn: 'Context Window is like desk space: stuffing too many documents raises token cost and can cause "lost in the middle" misses.',
+        clueAr: 'pricing & context limits are measured in = Tokens (input + output).'
+      }
+    ];
+
+    const FINAL_REVIEW_CHECKLIST = [
+      {
+        catAr: '1. فهم طبيعة الاختبار والوقت (140 سؤالاً في 3.5 ساعات)',
+        catEn: '1. Exam Format & Time Management (140 Qs in 3.5 hrs)',
+        items: [
+          { id: 'fr-1', ar: 'أقرأ الموقف العملي كاملاً وأحدد المطلوب أولاً (هل يسأل عن السبب، أم الحل الأسرع، أم الأقل تكلفة، أم الأعلى أماناً؟).', en: 'Read the full scenario and identify the exact objective first (root cause, lowest latency, lowest cost, or highest security).' },
+          { id: 'fr-2', ar: 'أستخدم أداة "شطب" لاستبعاد الخيارات المستحيلة أو المتناقضة مع معطيات السيناريو لتضييق الخيارات بسرعة.', en: 'Use the Strike option to eliminate implausible or contradictory distractors quickly.' },
+          { id: 'fr-3', ar: 'أوزع وقتي بذكاء بحيث لا أتوقف طويلاً عند سؤال واحد، وأراجع الأسئلة المؤجلة قبل التسليم.', en: 'Pace time steadily across questions without getting stuck on a single item.' },
+          { id: 'fr-4', ar: 'أستعد للاختبار الحضوري المراقب بالاعتماد على الفهم والربط الذهني دون أي أدوات ذكاء اصطناعي.', en: 'Rely on conceptual reasoning and exam clues for an in-person proctored exam with zero AI tools.' }
+        ]
+      },
+      {
+        catAr: '2. المراجعة الذهنية السريعة لأكثر فخاخ الاختبار تكراراً',
+        catEn: '2. High-Frequency Exam Traps Check',
+        items: [
+          { id: 'fr-5', ar: 'البيانات غير المتوازنة (مثل 0.5% احتيال): أختار PR-AUC أو F1-Score ولا أنخدع بـ Accuracy المرتفعة.', en: 'Imbalanced classes (e.g., 0.5% fraud): pick PR-AUC or F1-Score, never naive Accuracy.' },
+          { id: 'fr-6', ar: 'تسرب البيانات: أي تجهيز أو تحجيم أو موازنة يحدث بعد تقسيم البيانات وعلى بيانات التدريب فقط.', en: 'Data Leakage: fit preprocessing/scaling/imbalance steps only after splitting and only on training data.' },
+          { id: 'fr-7', ar: 'النشر والمراقبة: أفرق بين Shadow (صفر تأثير على المستخدم)، Canary (نسبة تدريجية)، Blue-Green (تبديل سريع)، وData Drift مقابل Concept Drift.', en: 'Deployment & Drift: distinguish Shadow (zero user impact), Canary (gradual ramp), Blue-Green (fast switch), and Data vs Concept Drift.' },
+          { id: 'fr-8', ar: 'الأمن والحوكمة والنماذج التوليدية: أتذكر RAG للمعلومات المتجددة والمصادر، QLoRA للذاكرة المحدودة، وGuardrails + PII Redaction للأمان.', en: 'GenAI & Security: recall RAG for fresh cited knowledge, QLoRA for tight VRAM, and Guardrails + PII redaction for safety.' }
+        ]
+      },
+      {
+        catAr: '3. جاهزية ليلة الاختبار ويوم الاختبار',
+        catEn: '3. Exam Eve & Exam Day Readiness',
+        items: [
+          { id: 'fr-9', ar: 'راجعت قائمة الأخطاء (Mistake Queue) والمصطلحات التي لم أتقنها بعد.', en: 'Reviewed my Mistake Queue and remaining unmastered glossary terms.' },
+          { id: 'fr-10', ar: 'جهزت هويتي الرسمية وبيانات الدخول وموعد الاختبار وموقعه مسبقاً لتجنب أي توتر صباحي.', en: 'Prepared ID, exam credentials, and venue/time details ahead of time to stay calm.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. HIGH-YIELD CURRICULUM (EXAM-AUTHOR DESIGNED ACROSS ALL 7 DOMAINS)
     // =========================================================================
     const DOMAINS = [
       {
@@ -1838,7 +1953,7 @@
               'ضمان عدم تراجع الجودة بعد تعديل الـ Prompt = Golden Dataset + LLM-as-a-Judge.'
             ],
             takeawaysEn: [
-              'Diagnosing RAG bottlenecks = Distributed Span Tracing.',
+              'Diagnosing RAG bottlenecks = Distributed Tracing.',
               'Preventing prompt regressions = Golden Dataset + LLM-as-a-Judge.'
             ],
             quiz: {
@@ -2131,7 +2246,7 @@
               keywords: ['Before investing', 'validate business value'],
               instantClue: 'validate business value first = Define Business KPIs & build a simple baseline.',
               options: [
-                { en: 'Define clear Business KPIs and build a fast, simple baseline to measure ROI.', ar: 'تحديد مؤشرات أداء الأعمال بوضوح وبناء خط أساس بسيط وسريع لقياس العائد.' },
+                { en: 'Define clear Business KPIs and build a fast, simple baseline to measure ROI.', ar: 'تحديد مؤشرات الأعمال بوضوح وبناء خط أساس بسيط وسريع لقياس العائد.' },
                 { en: 'Purchase a cluster of 64 H100 GPUs immediately.', ar: 'شراء 64 معالج H100 فوراً.' },
                 { en: 'Skip stakeholder alignment and start coding.', ar: 'تجاوز الاتفاق مع أصحاب المصلحة والبدء بالبرمجة.' },
                 { en: 'Optimize hyperparameters before collecting data.', ar: 'ضبط المعاملات الفائقة قبل جمع البيانات.' }
@@ -2205,7 +2320,7 @@
     }
 
     // =========================================================================
-    // 3. REAL-WORLD SCENARIO BANK (INSPIRED BY PAST TEST-TAKERS' EXPERIENCES)
+    // 4. REAL-WORLD SCENARIO BANK (INSPIRED BY PAST TEST-TAKERS' EXPERIENCES)
     // =========================================================================
     const ALL_LESSON_QUIZZES = DOMAINS.flatMap(d => d.lessons.map(l => ({
       ...l.quiz,
@@ -2417,7 +2532,7 @@
     ];
 
     // =========================================================================
-    // 4. APPLICATION STATE & ENGINE
+    // 5. APPLICATION STATE & ENGINE
     // =========================================================================
     let currentUser = Storage.get('aiea_active_user', null);
     let userProgress = null;
@@ -2440,6 +2555,7 @@
       return {
         completedLessons: [],
         completedTasks: [],
+        checkedFinalItems: [],
         answeredQuestions: {},
         mistakeQueue: [],
         masteredTerms: [],
@@ -2558,7 +2674,7 @@
       document.getElementById('btn-copy-invite').textContent = t.copyBtn;
 
       const navContainer = document.getElementById('sidebar-nav');
-      const tabKeys = ['dashboard', 'curriculum', 'scenarios', 'keywords', 'deployment', 'exams', 'glossary', 'progress'];
+      const tabKeys = ['dashboard', 'aifundamentals', 'curriculum', 'scenarios', 'keywords', 'deployment', 'exams', 'glossary', 'finalreview', 'progress'];
       navContainer.innerHTML = tabKeys.map(k => `
         <button type="button" class="nav-btn ${activeTab === k ? 'active' : ''}" data-tab="${k}" onclick="switchTab('${k}')">
           ${t.nav[k]}
@@ -2603,6 +2719,7 @@
       currentUser = userObj;
       Storage.set('aiea_active_user', userObj);
       userProgress = Object.assign(defaultProgress(), Storage.get('aiea_prog_' + userObj.username, {}));
+      if (!Array.isArray(userProgress.checkedFinalItems)) userProgress.checkedFinalItems = [];
       closeMobileSidebar();
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
@@ -2686,7 +2803,14 @@
       const avgExam = userProgress.examHistory.length > 0
         ? Math.round(userProgress.examHistory.reduce((s, e) => s + e.score, 0) / userProgress.examHistory.length)
         : 0;
-      const overall = Math.round(((doneLessons / totalLessons) * 0.5 + (userProgress.masteredTerms.length / GLOSSARY_TERMS.length) * 0.2 + Math.min(1, totalAns / 15) * 0.3) * 100);
+      const totalFinalItems = FINAL_REVIEW_CHECKLIST.reduce((s, g) => s + g.items.length, 0);
+      const checkedFinal = (userProgress.checkedFinalItems || []).length;
+      const overall = Math.round((
+        (doneLessons / totalLessons) * 0.4 +
+        (userProgress.masteredTerms.length / GLOSSARY_TERMS.length) * 0.15 +
+        Math.min(1, totalAns / 15) * 0.25 +
+        (checkedFinal / totalFinalItems) * 0.2
+      ) * 100);
       return { totalLessons, doneLessons, totalAns, correctAns, accuracy, avgExam, overall };
     }
 
@@ -2794,13 +2918,123 @@
     function renderView() {
       const container = document.getElementById('view-container');
       if (activeTab === 'dashboard') container.innerHTML = renderDashboard();
+      else if (activeTab === 'aifundamentals') container.innerHTML = renderAiFundamentals();
       else if (activeTab === 'curriculum') container.innerHTML = renderCurriculum();
       else if (activeTab === 'scenarios') container.innerHTML = renderScenarios();
       else if (activeTab === 'keywords') container.innerHTML = renderKeywords();
       else if (activeTab === 'deployment') container.innerHTML = renderDeployment();
       else if (activeTab === 'exams') container.innerHTML = renderExams();
       else if (activeTab === 'glossary') container.innerHTML = renderGlossary();
+      else if (activeTab === 'finalreview') container.innerHTML = renderFinalReview();
       else if (activeTab === 'progress') container.innerHTML = renderProgress();
+    }
+
+    // -------------------------------------------------------------------------
+    // NEW VIEW: AI FUNDAMENTALS FOR BEGINNERS
+    // -------------------------------------------------------------------------
+    function renderAiFundamentals() {
+      const t = T();
+      return `
+        <div style="max-width: 960px; margin: 0 auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <div>
+              <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.aifundamentals}</h2>
+              <p style="font-size: 0.85rem; color: var(--muted);">
+                ${languageMode === 'en'
+                  ? 'Short, clear concepts with everyday analogies and exam clues to lock in the essentials before tackling multi-step scenarios.'
+                  : 'شرح مختصر وواضح يثبّت المعلومة عبر تشبيه يومي ومفتاح حل سريع قبل الدخول في السيناريوهات المركّبة.'}
+              </p>
+            </div>
+            <button type="button" class="btn-primary" onclick="switchTab('scenarios');">
+              ${languageMode === 'en' ? 'Test on Real Scenarios →' : 'اختبر نفسك في السيناريوهات ←'}
+            </button>
+          </div>
+
+          <div class="grid-2">
+            ${BEGINNER_AI_BASICS.map((b, idx) => {
+              const title = languageMode === 'en' ? b.titleEn : (languageMode === 'ar' ? b.titleAr : `${b.titleAr} (${b.titleEn})`);
+              const tag = languageMode === 'en' ? b.tagEn : b.tagAr;
+              const summary = languageMode === 'en' ? b.simpleEn : b.simpleAr;
+              const analogy = languageMode === 'en' ? b.analogyEn : b.analogyAr;
+              return `
+                <div class="card" style="margin: 0; display: flex; flex-direction: column; justify-content: space-between;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                      <span class="badge">${escapeHtml(tag)}</span>
+                      <span style="font-size: 0.78rem; font-weight: 900; color: var(--muted);">#${idx + 1}</span>
+                    </div>
+                    <h3 style="font-size: 1.02rem; font-weight: 900; color: var(--primary); margin-bottom: 8px;">${escapeHtml(title)}</h3>
+                    <p style="font-size: 0.88rem; margin-bottom: 10px;">${escapeHtml(summary)}</p>
+                    <div class="detail-list-item" style="margin-bottom: 10px; font-size: 0.84rem;">
+                      <strong>💡 ${languageMode === 'en' ? 'Analogy:' : 'تشبيه يثبّت الفكرة:'}</strong> ${escapeHtml(analogy)}
+                    </div>
+                  </div>
+                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(b.clueAr)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // NEW VIEW: FINAL REVIEW CHECKLIST
+    // -------------------------------------------------------------------------
+    function toggleFinalReviewItem(itemId) {
+      if (!Array.isArray(userProgress.checkedFinalItems)) userProgress.checkedFinalItems = [];
+      const idx = userProgress.checkedFinalItems.indexOf(itemId);
+      if (idx >= 0) userProgress.checkedFinalItems.splice(idx, 1);
+      else userProgress.checkedFinalItems.push(itemId);
+      saveProgress();
+      renderView();
+    }
+
+    function renderFinalReview() {
+      const t = T();
+      const checked = Array.isArray(userProgress.checkedFinalItems) ? userProgress.checkedFinalItems : [];
+      const totalItems = FINAL_REVIEW_CHECKLIST.reduce((s, g) => s + g.items.length, 0);
+      const pct = totalItems > 0 ? Math.round((checked.length / totalItems) * 100) : 0;
+
+      return `
+        <div style="max-width: 920px; margin: 0 auto;">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.finalreview}</h2>
+                <p style="font-size: 0.84rem; color: var(--muted);">
+                  ${languageMode === 'en'
+                    ? 'Final pre-exam verification checklist covering scenario pacing, common traps, and exam-day readiness.'
+                    : 'قائمة تحقق نهائية قبل الاختبار تغطي قراءة السيناريوهات، أبرز فخاخ الاختبار، واستعداد يوم الاختبار.'}
+                </p>
+              </div>
+              <span class="badge">${checked.length} / ${totalItems} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+
+          ${FINAL_REVIEW_CHECKLIST.map(group => {
+            const groupTitle = languageMode === 'en' ? group.catEn : group.catAr;
+            return `
+              <div class="card">
+                <h3 style="font-size: 1.02rem; font-weight: 900; color: var(--primary); margin-bottom: 12px;">${escapeHtml(groupTitle)}</h3>
+                ${group.items.map(item => {
+                  const isChecked = checked.includes(item.id);
+                  const text = languageMode === 'en' ? item.en : (languageMode === 'ar' ? item.ar : `${item.ar} — ${item.en}`);
+                  return `
+                    <button type="button" class="option-btn ${isChecked ? 'correct' : ''}" style="width: 100%; margin-bottom: 9px;" onclick="toggleFinalReviewItem('${item.id}')">
+                      <span style="font-size: 1rem; line-height: 1.4;">${isChecked ? '✅' : '⬜'}</span>
+                      <span style="font-size: 0.88rem; ${isChecked ? 'text-decoration: line-through; opacity: 0.78;' : ''}">${escapeHtml(text)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
     }
 
     // -------------------------------------------------------------------------
@@ -2845,7 +3079,7 @@
             <h1 style="font-size: 1.55rem; font-weight: 900; margin: 6px 0;">${t.heroTitle}</h1>
             <p style="font-size: 0.88rem; color: #ccfbf1; margin-bottom: 14px;">${t.heroDesc}</p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" onclick="selectedDomainId='d1'; selectedLessonId='d1-l1'; switchTab('curriculum');">${t.startFirstLesson}</button>
+              <button type="button" class="btn-primary" onclick="switchTab('aifundamentals');">${t.startFirstLesson}</button>
               <button type="button" class="btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border: none;" onclick="switchTab('scenarios');">${t.practiceScenarios}</button>
             </div>
           </div>
@@ -3300,7 +3534,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 4..8: KEYWORDS, DEPLOYMENT, EXAMS, GLOSSARY, PROGRESS
+    // VIEW 4..10: KEYWORDS, DEPLOYMENT, EXAMS, GLOSSARY, PROGRESS
     // -------------------------------------------------------------------------
     let kwSearch = '';
     function renderKeywords() {
