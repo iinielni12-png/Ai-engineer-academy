@@ -690,7 +690,7 @@
         <button type="button" id="btn-kw-mode" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="toggleKeywordMode()"></button>
         <button type="button" id="btn-share-top" class="btn-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="openShareModal()"></button>
         <button type="button" id="app-theme-btn" class="btn-secondary" style="padding: 7px 10px;" onclick="toggleTheme()">🌓</button>
-        <button type="button" id="btn-change-name" class="btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
+        <button type="button" id="btn-logout" class="btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
       </div>
     </header>
 
@@ -793,17 +793,17 @@
         themeBtn: 'المظهر 🌓',
         authBadge: '✨ دخول مباشر بالاسم فقط',
         authTitle: 'أكاديمية التحضير لشارة مهندس ذكاء اصطناعي',
-        authDesc: 'اكتبي اسمكِ فقط وابدئي المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
-        authNote: '💡 <strong>ملاحظة لحفظ تقدمكِ:</strong> اكتبي اسمكِ بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع دروسكِ المكتملة ودرجاتكِ تلقائياً.',
-        authNameLabel: 'الاسم (اكتبي اسمكِ للبدء وحفظ التقدم)',
+        authDesc: 'اكتب اسمك فقط وابدأ المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
+        authNote: '💡 <strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات تلقائياً.',
+        authNameLabel: 'الاسم (اكتب اسمك للبدء وحفظ التقدم)',
         authNamePlaceholder: 'مثال: نورة الشهراني',
         authSubmit: 'دخول إلى الأكاديمية ←',
-        authNameError: 'يرجى كتابة اسمكِ (حرفين على الأقل) للبدء وحفظ التقدم.',
+        authNameError: 'يرجى كتابة الاسم (حرفين على الأقل) للبدء وحفظ التقدم.',
         langPrefix: 'اللغة:',
         kwOn: '🔑 مفاتيح الحل: مفعّل',
         kwOff: '🔑 مفاتيح الحل: إيقاف',
         shareBtn: '📤 مشاركة',
-        changeNameBtn: 'تغيير الاسم',
+        logoutBtn: 'تسجيل الخروج',
         menuBtn: '☰ القائمة',
         readinessLabel: 'الجاهزية للاختبار',
         savedLabel: 'محفوظ',
@@ -818,25 +818,25 @@
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'تقويم دراسي كامل متكامل بمرونة أيام الدراسة',
-        heroTitle: 'استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'زيدي أو عدّلي عدد أيام الدراسة كما تشائين ليتوسع التقويم الدراسي ويتحدث جدول المهام تلقائياً.',
-        startFirstLesson: 'ابدئي الدرس الأول الآن',
+        heroTitle: 'الاستعداد لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
+        heroDesc: 'يمكن زيادة أو تعديل عدد أيام الدراسة ليتوسع التقويم الدراسي ويتحدث جدول المهام تلقائياً.',
+        startFirstLesson: 'بدء الدرس الأول الآن',
         practiceScenarios: 'تدريب السيناريوهات',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
         kpiMistakes: 'قائمة مراجعة الأخطاء',
         calendarTitle: '🗓️ التقويم الدراسي الكامل',
-        durationLabel: 'كم مدة الدراسة؟ (اختاري أو زيدي عدد الأيام):',
+        durationLabel: 'كم مدة الدراسة؟ (اختيار أو زيادة عدد الأيام):',
         addDaysBtn: '+ زيادة 3 أيام',
         customDaysLabel: 'عدد أيام الدراسة (1 - 60):',
-        openDayLessons: 'افتح دروس هذا اليوم ←',
-        correctMsg: '🎉 إجابة صحيحة! أحسنتِ',
+        openDayLessons: 'فتح دروس هذا اليوم ←',
+        correctMsg: '🎉 إجابة صحيحة!',
         wrongMsg: '❌ إجابة خاطئة — أضيفت لقائمة المراجعة',
         confirmBtn: 'تأكيد الإجابة',
         nextScenario: 'السيناريو التالي ←',
         shareTitle: 'مشاركة المنصة مع الأصدقاء',
-        shareDesc: 'شاركي رابط المنصة مع زميلاتكِ مع حفظ حقوق الإعداد باسم نورة عايض الشهراني.',
+        shareDesc: 'مشاركة رابط المنصة مع حفظ حقوق الإعداد باسم نورة عايض الشهراني.',
         waBtn: 'مشاركة عبر واتساب',
         copyBtn: 'نسخ رسالة الدعوة',
         dockTimerLabel: '⏱️ مؤقت المذاكرة:',
@@ -852,16 +852,16 @@
         authBadge: '✨ Instant Name-Only Access',
         authTitle: 'SDAIA AI Engineer Badge Academy',
         authDesc: 'Enter your name only and start studying and taking practice exams right away with no sign-up or password.',
-        authNote: '💡 <strong>Progress Saving Note:</strong> Enter your name the exact same way on every visit (e.g., <strong>Norah Alshahrani</strong>) so your completed lessons and scores are restored automatically.',
+        authNote: '💡 <strong>Progress Saving Note:</strong> Enter your name the exact same way on every visit (e.g., <strong>Norah Alshahrani</strong>) so completed lessons and scores are restored automatically.',
         authNameLabel: 'Your Name (Enter your name to start & save progress)',
         authNamePlaceholder: 'e.g., Norah Alshahrani',
         authSubmit: 'Enter Academy →',
-        authNameError: 'Please enter your name (at least 2 characters) to continue.',
+        authNameError: 'Please enter a name (at least 2 characters) to continue.',
         langPrefix: 'Lang:',
         kwOn: '🔑 Key Clues: ON',
         kwOff: '🔑 Key Clues: OFF',
         shareBtn: '📤 Share',
-        changeNameBtn: 'Change Name',
+        logoutBtn: 'Sign Out',
         menuBtn: '☰ Menu',
         readinessLabel: 'Exam Readiness',
         savedLabel: 'Saved',
@@ -877,7 +877,7 @@
         },
         heroTag: 'Full Study Calendar & Expandable Duration Plan',
         heroTitle: 'Prepare for the SDAIA AI Engineer Badge Exam',
-        heroDesc: 'Increase or customize your study days anytime to expand the full study calendar and schedule automatically.',
+        heroDesc: 'Increase or customize study days anytime to expand the full study calendar and schedule automatically.',
         startFirstLesson: 'Start Lesson 1 Now',
         practiceScenarios: 'Practice Scenarios',
         kpiOverall: 'Overall Readiness',
@@ -889,12 +889,12 @@
         addDaysBtn: '+ Add 3 Days',
         customDaysLabel: 'Study Days (1 - 60):',
         openDayLessons: 'Open Day Lessons →',
-        correctMsg: '🎉 Correct Answer! Well done',
+        correctMsg: '🎉 Correct Answer!',
         wrongMsg: '❌ Incorrect — Added to Mistake Queue',
         confirmBtn: 'Submit Answer',
         nextScenario: 'Next Scenario →',
         shareTitle: 'Share Academy with Friends',
-        shareDesc: 'Share the academy link with colleagues while preserving authorship credit to Norah Ayedh Alshahrani.',
+        shareDesc: 'Share the academy link while preserving authorship credit to Norah Ayedh Alshahrani.',
         waBtn: 'Share on WhatsApp',
         copyBtn: 'Copy Invite Message',
         dockTimerLabel: '⏱️ Study Timer:',
@@ -909,17 +909,17 @@
         themeBtn: 'المظهر 🌓',
         authBadge: '✨ دخول مباشر بالاسم فقط • Name-Only Login',
         authTitle: 'أكاديمية التحضير لشارة مهندس ذكاء اصطناعي',
-        authDesc: 'اكتبي اسمكِ فقط وابدئي المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
-        authNote: '💡 <strong>ملاحظة لحفظ تقدمكِ:</strong> اكتبي اسمكِ بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع دروسكِ المكتملة ودرجاتكِ تلقائياً.',
-        authNameLabel: 'الاسم / Name (اكتبي اسمكِ للبدء وحفظ التقدم)',
+        authDesc: 'اكتب اسمك فقط وابدأ المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
+        authNote: '💡 <strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات تلقائياً.',
+        authNameLabel: 'الاسم / Name (اكتب اسمك للبدء وحفظ التقدم)',
         authNamePlaceholder: 'مثال: نورة الشهراني',
         authSubmit: 'دخول إلى الأكاديمية / Enter →',
-        authNameError: 'يرجى كتابة اسمكِ (حرفين على الأقل) للبدء وحفظ التقدم.',
+        authNameError: 'يرجى كتابة الاسم (حرفين على الأقل) للبدء وحفظ التقدم.',
         langPrefix: 'اللغة:',
         kwOn: '🔑 مفاتيح الحل: مفعّل',
         kwOff: '🔑 مفاتيح الحل: إيقاف',
         shareBtn: '📤 مشاركة',
-        changeNameBtn: 'تغيير الاسم',
+        logoutBtn: 'تسجيل الخروج',
         menuBtn: '☰ القائمة',
         readinessLabel: 'الجاهزية للاختبار',
         savedLabel: 'محفوظ',
@@ -934,25 +934,25 @@
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'تقويم دراسي متكامل وزيادة أيام الدراسة • Full Calendar',
-        heroTitle: 'استعدي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'اختاري أو زيدي عدد أيام الدراسة ليتوسع التقويم الدراسي الكامل ويتحدث جدول المهام تلقائياً.',
-        startFirstLesson: 'ابدئي الدرس الأول الآن',
+        heroTitle: 'الاستعداد لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
+        heroDesc: 'اختيار أو زيادة عدد أيام الدراسة لتوسيع التقويم الدراسي الكامل وتحديث جدول المهام تلقائياً.',
+        startFirstLesson: 'بدء الدرس الأول الآن',
         practiceScenarios: 'تدريب السيناريوهات',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
         kpiMistakes: 'قائمة مراجعة الأخطاء',
         calendarTitle: '🗓️ التقويم الدراسي الكامل',
-        durationLabel: 'كم مدة الدراسة؟ (اختاري أو زيدي عدد الأيام):',
+        durationLabel: 'كم مدة الدراسة؟ (اختيار أو زيادة عدد الأيام):',
         addDaysBtn: '+ زيادة 3 أيام',
         customDaysLabel: 'عدد أيام الدراسة (1 - 60):',
-        openDayLessons: 'افتح دروس هذا اليوم ←',
-        correctMsg: '🎉 إجابة صحيحة! أحسنتِ',
+        openDayLessons: 'فتح دروس هذا اليوم ←',
+        correctMsg: '🎉 إجابة صحيحة!',
         wrongMsg: '❌ إجابة خاطئة — أضيفت لقائمة المراجعة',
         confirmBtn: 'تأكيد الإجابة',
         nextScenario: 'السيناريو التالي ←',
         shareTitle: 'مشاركة المنصة مع الأصدقاء',
-        shareDesc: 'شاركي رابط المنصة مع زميلاتكِ مع حفظ حقوق الإعداد باسم نورة عايض الشهراني.',
+        shareDesc: 'مشاركة رابط المنصة مع حفظ حقوق الإعداد باسم نورة عايض الشهراني.',
         waBtn: 'مشاركة عبر واتساب',
         copyBtn: 'نسخ رسالة الدعوة',
         dockTimerLabel: '⏱️ مؤقت المذاكرة:',
@@ -982,15 +982,15 @@
             titleAr: 'تجهيز البيانات ومنع تسربها (Data Leakage & Imbalanced Data)',
             titleEn: 'Data Splitting, Leakage Prevention & Imbalanced Metrics',
             durationAr: '25 دقيقة', durationEn: '25 min',
-            analogyAr: 'تخيلي طالبة رأت أسئلة الاختبار الحقيقي قبل الامتحان؛ ستأخذ 100% في البروفة لكنها تفشل في الأسئلة الجديدة. هذا هو تسرب البيانات (Data Leakage).',
-            analogyEn: 'Imagine a student who saw the real exam questions beforehand: she scores 100% in practice but fails on unseen questions. That is Data Leakage.',
+            analogyAr: 'اختبار تدريبي يتضمن أسئلة الاختبار النهائي مسبقاً يعطي درجة عالية في البروفة لكنه يفشل في الأسئلة الجديدة؛ هذا هو تسرب البيانات (Data Leakage).',
+            analogyEn: 'Seeing final exam questions during practice inflates rehearsal scores while failing on unseen test items. That is Data Leakage.',
             problemAr: 'تطبيق التحجيم (StandardScaler) أو تعويض القيم المفقودة على كامل البيانات قبل تقسيمها يجعل معلومات مجموعة الاختبار تتسرب إلى التدريب، مما يعطي نتائج وهمية.',
             problemEn: 'Fitting scalers or imputers on the entire dataset before splitting leaks test-set statistics into training, inflating validation scores.',
             stepsAr: [
-              '1. قسّمي البيانات أولاً (Train / Validation / Test Split) باستخدام Stratified Split للبيانات غير المتوازنة.',
-              '2. درّبي أدوات التحويل (fit) على بيانات التدريب (Train) فقط.',
-              '3. طبّقي التحويل (transform) على بيانات التحقق والاختبار دون إعادة fit.',
-              '4. استخدمي مقياس PR-AUC أو Recall عند ندرة الحالات الإيجابية (مثل 1% احتيال).'
+              '1. تقسيم البيانات أولاً (Train / Validation / Test Split) باستخدام Stratified Split للبيانات غير المتوازنة.',
+              '2. تدريب أدوات التحويل (fit) على بيانات التدريب (Train) فقط.',
+              '3. تطبيق التحويل (transform) على بيانات التحقق والاختبار دون إعادة fit.',
+              '4. استخدام مقياس PR-AUC أو Recall عند ندرة الحالات الإيجابية (مثل 1% احتيال).'
             ],
             stepsEn: [
               '1. Split data first (Train / Validation / Test) using Stratified Split for imbalanced targets.',
@@ -1002,7 +1002,7 @@
             workplaceEn: 'In a fraud detection system with 0.5% fraud rate, the team used a Scikit-Learn Pipeline so preprocessing stayed isolated inside each CV fold.',
             takeawaysAr: [
               'التقسيم (Split) يسبق دائماً أي معالجة (fit_transform on Train only).',
-              'البيانات غير المتوازنة = ابتعدي عن Accuracy واختاري PR-AUC أو F1-Score.'
+              'البيانات غير المتوازنة = تجنب Accuracy واختيار PR-AUC أو F1-Score.'
             ],
             takeawaysEn: [
               'Always split before fitting any preprocessing transformer.',
@@ -1039,15 +1039,15 @@
             titleAr: 'الأنظمة التوليدية وتقنية RAG وتقليل الهلوسة',
             titleEn: 'Generative AI, RAG Architecture & Hallucination Mitigation',
             durationAr: '30 دقيقة', durationEn: '30 min',
-            analogyAr: 'RAG يشبه اختبار الكتاب المفتوح (Open-Book Exam): النموذج يبحث في مستنداتك الرسمية أولاً ثم يكتب الإجابة الموثقة بالمصدر.',
+            analogyAr: 'RAG يشبه اختبار الكتاب المفتوح (Open-Book Exam): يبحث النموذج في المستندات الرسمية أولاً ثم يكتب الإجابة الموثقة بالمصدر.',
             analogyEn: 'RAG is like an open-book exam: the model retrieves relevant company documents first and answers grounded in those sources.',
-            problemAr: 'النماذج اللغوية الكبيرة (LLMs) لا تعرف بيانات شركتك الخاصة وتختلق إجابات غير صحيحة (Hallucinations).',
+            problemAr: 'النماذج اللغوية الكبيرة (LLMs) لا تعرف بيانات الشركة الخاصة وتختلق إجابات غير صحيحة (Hallucinations).',
             problemEn: 'Base LLMs lack private, up-to-date enterprise facts and can hallucinate when forced to answer from memory.',
             stepsAr: [
               '1. تقسيم المستندات (Chunking) إلى فقرات متماسكة.',
               '2. تحويل الفقرات إلى متجهات رقمية (Embeddings) وحفظها في Vector Database.',
-              '3. عند سؤال المستخدم، نبحث عن أقرب الفقرات (Hybrid Search + Reranking).',
-              '4. نمرر الفقرات للنموذج مع أمر صارم بالإجابة من السياق فقط (Groundedness).'
+              '3. عند الاستعلام، البحث عن أقرب الفقرات (Hybrid Search + Reranking).',
+              '4. تمرير الفقرات للنموذج مع إلزام الإجابة من السياق فقط (Groundedness).'
             ],
             stepsEn: [
               '1. Chunk documents into coherent passages.',
@@ -1096,7 +1096,7 @@
             titleAr: 'بناء واجهات API غير متزامنة و Structured Outputs',
             titleEn: 'Async FastAPI, Structured JSON Outputs & Circuit Breakers',
             durationAr: '20 دقيقة', durationEn: '20 min',
-            analogyAr: 'المعالجة غير المتزامنة (Async) تشبه جهاز نداء المطعم: الخادم لا يتجمد أثناء انتظار رد النموذج بل يخدم طلبات أخرى.',
+            analogyAr: 'المعالجة غير المتزامنة (Async) تشبه جهاز نداء المطعم: لا يتجمد الخادم أثناء انتظار رد النموذج بل يخدم طلبات أخرى.',
             analogyEn: 'Async I/O works like a restaurant pager: the server does not block while waiting on model inference and keeps serving other requests.',
             problemAr: 'استدعاء نماذج الذكاء الاصطناعي يستغرق ثواني؛ الطلبات المتزامنة (Sync) تجمّد الخادم، والنص الحر يكسر التكامل مع الأنظمة.',
             problemEn: 'LLM calls take seconds; blocking threads hurts concurrency, and unstructured free text breaks downstream JSON parsers.',
@@ -1151,9 +1151,9 @@
             titleAr: 'استراتيجيات النشر الآمن ومراقبة الانحراف (Drift)',
             titleEn: 'Shadow, Canary, Blue-Green Deployment & Data/Concept Drift',
             durationAr: '35 دقيقة', durationEn: '35 min',
-            analogyAr: 'Shadow Deployment يشبه طياراً متدرباً يجلس في مقعد المراقبة: يرى نفس الأجهزة ويقرر في صمت دون أن يلمس مقود الطائرة!',
+            analogyAr: 'Shadow Deployment يشبه طياراً متدرباً يجلس في مقعد المراقبة: يرى نفس الأجهزة ويقرر في صمت دون التأثير على قيادة الطائرة.',
             analogyEn: 'Shadow Deployment is like a trainee pilot observing live instruments silently without touching the controls.',
-            problemAr: 'نشر نموذج جديد مباشرة لجميع المستخدمين قد يسبب كوارث إذا كان أداؤه ضعيفاً في الواقع، كما تتدهور النماذج بمرور الوقت بسبب تغير البيانات.',
+            problemAr: 'نشر نموذج جديد مباشرة لجميع المستخدمين قد يسبب مخاطر إذا كان أداؤه ضعيفاً في الواقع، كما تتدهور النماذج بمرور الوقت بسبب تغير البيانات.',
             problemEn: 'Direct full cutover risks user impact on flawed models, while shifting data degrades live accuracy over time.',
             stepsAr: [
               '1. Shadow Deployment: نسخ حركة المرور الحية للنموذج الجديد في الخلفية بدون أي تأثير على المستخدم.',
@@ -1208,8 +1208,8 @@
             titleAr: 'تحسين زمن الاستجابة وضغط النماذج (Quantization & Caching)',
             titleEn: 'Latency vs Throughput, Quantization & Semantic Caching',
             durationAr: '25 دقيقة', durationEn: '25 min',
-            analogyAr: 'Quantization يشبه ضغط صورة عالية الدقة بصيغة WebP: تحافظ على نفس الشكل تقريباً لكن بحجم ربع الذاكرة وسرعة تحميل مضاعفة!',
-            analogyEn: 'Quantization is like compressing a high-res image into a smaller format: similar visual quality with much lower memory and faster delivery.',
+            analogyAr: 'Quantization يشبه ضغط ملف كبير بصيغة مضغوطة تحافظ على الجوهر مع تقليل حجم الذاكرة وتسريع النقل.',
+            analogyEn: 'Quantization is like compressing a large payload into a smaller format: similar quality with much lower memory and faster delivery.',
             problemAr: 'النماذج الكبيرة تستهلك ذاكرة GPU ضخمة وتسبب تأخيراً (High Latency) وارتفاعاً في التكلفة التشغيلية.',
             problemEn: 'Large models consume heavy GPU VRAM and increase inference latency and compute cost.',
             stepsAr: [
@@ -1263,7 +1263,7 @@
             titleAr: 'حماية البيانات الشخصية (PII) والتصدي لهجمات Prompt Injection',
             titleEn: 'PII Redaction, Prompt Injection Guardrails & Fairness',
             durationAr: '25 دقيقة', durationEn: '25 min',
-            analogyAr: 'Guardrails تشبه الحواجز الجانبية على الطريق السريع: تمنع السيارة من الانحراف حتى لو حاول السائق أو الرياح دفعها خارج المسار.',
+            analogyAr: 'Guardrails تشبه الحواجز الجانبية على الطريق السريع: تمنع الانحراف عن المسار الآمن حتى عند وجود محاولات تجاوز.',
             analogyEn: 'Guardrails act like highway guardrails, keeping model inputs and outputs within safe boundaries.',
             problemAr: 'قد يحاول المستخدمون خداع النموذج عبر Prompt Injection لكشف بيانات سرية، أو قد تتسرب بيانات العملاء الحساسة (PII) إلى سجلات النماذج.',
             problemEn: 'Untrusted inputs may attempt Prompt Injection, and sensitive PII can leak into prompts or logs.',
@@ -1318,7 +1318,7 @@
             titleAr: 'ربط مقاييس الذكاء الاصطناعي بعائد الأعمال (Business KPIs & ROI)',
             titleEn: 'Aligning Technical Metrics with Business KPIs & TCO',
             durationAr: '15 دقيقة', durationEn: '15 min',
-            analogyAr: 'لا تشترِ شاحنة عملاقة لنقل طرد صغير! ابدأ دائماً بأبسط حل يحقق هدف العمل بأقل تكلفة إجمالية (TCO).',
+            analogyAr: 'البدء بأبسط حل يحقق مؤشر الأعمال بأقل تكلفة إجمالية (TCO) أفضل من التوسع المعقد قبل إثبات الأثر.',
             analogyEn: 'Start with the simplest solution that achieves the business KPI at the lowest Total Cost of Ownership (TCO).',
             problemAr: 'فشل مشاريع الذكاء الاصطناعي رغم دقة النماذج العالية لأنها لا تحل مشكلة تجارية واضحة أو أن تكلفتها التشغيلية تفوق العائد.',
             problemEn: 'AI projects fail when technical metrics are disconnected from business KPIs and operational costs.',
@@ -1335,8 +1335,8 @@
             workplaceAr: 'إثبات جدوى أتمتة فرز التذاكر بتقليل وقت الاستجابة وتوفير التكاليف.',
             workplaceEn: 'Ticket triage automation proves ROI by reducing handle time and infrastructure cost.',
             takeawaysAr: [
-              'ابدئي دائماً بأبسط حل يحقق مؤشر الأعمال (KPI).',
-              'اربطي كل مقياس تقني بأثر تجاري واضح.'
+              'البدء دائماً بأبسط حل يحقق مؤشر الأعمال (KPI).',
+              'ربط كل مقياس تقني بأثر تجاري واضح.'
             ],
             takeawaysEn: [
               'Start with a simple baseline tied to Business KPIs.',
@@ -1370,7 +1370,7 @@
 
     function buildStudyCalendarPlan(numDays) {
       const safeDays = Math.max(1, Math.min(60, parseInt(numDays, 10) || 7));
-      const startDate = new Date(2026, 10, 28); // Sat, Nov 28, 2026
+      const startDate = new Date(2026, 10, 28);
       const plan = [];
 
       for (let i = 0; i < safeDays; i++) {
@@ -1386,7 +1386,6 @@
         const fullDateAr = `${AR_WEEKDAYS[wIdx]} ${dayNum} ${AR_MONTHS[mIdx]} ${dt.getFullYear()}`;
         const fullDateEn = `${EN_WEEKDAYS[wIdx]}, ${EN_MONTHS[mIdx]} ${dayNum}, ${dt.getFullYear()}`;
 
-        // Priority distribution across all 7 domains, emphasizing Domain 4 (18.0%)
         const dom = i % 3 === 0 ? DOMAINS[3] : DOMAINS[i % DOMAINS.length];
 
         const titleAr = `اليوم ${i + 1} (${fullDateAr}): ${dom.code} — ${dom.titleAr} (${dom.weight})`;
@@ -1464,7 +1463,7 @@
 
     const KEYWORD_CHEAT_SHEET = [
       { id: 'k1', domain: 'Domain 1 (17.3%)', kw: 'before splitting / fit on entire dataset', ar: 'تطبيق المعالجة أو التحجيم على كامل البيانات قبل التقسيم', ansAr: 'Data Leakage (تسرب البيانات) ➔ يجب التقسيم أولاً.', ansEn: 'Data Leakage ➔ Split before fitting transformers.' },
-      { id: 'k2', domain: 'Domain 1 (17.3%)', kw: '0.5% fraud / rare class / imbalanced', ar: 'بيانات غير متوازنة (فئة نادرة مثل الاحتيال)', ansAr: 'استخدمي PR-AUC أو F1-Score وتجنبي Accuracy.', ansEn: 'Use PR-AUC or F1-Score instead of Accuracy.' },
+      { id: 'k2', domain: 'Domain 1 (17.3%)', kw: '0.5% fraud / rare class / imbalanced', ar: 'بيانات غير متوازنة (فئة نادرة مثل الاحتيال)', ansAr: 'استخدام PR-AUC أو F1-Score وتجنب Accuracy.', ansEn: 'Use PR-AUC or F1-Score instead of Accuracy.' },
       { id: 'k3', domain: 'Domain 2 (16.7%)', kw: 'updated weekly / citations / company docs', ar: 'معلومات متجددة أو مستندات خاصة مع طلب ذكر المصدر', ansAr: 'RAG (التوليد المعزز بالاسترجاع) + Vector DB.', ansEn: 'RAG with Vector DB & grounded citations.' },
       { id: 'k4', domain: 'Domain 2 (16.7%)', kw: 'buried in the middle / top-20 chunks', ar: 'ضياع المعلومة في منتصف الفقرات المسترجعة', ansAr: 'Cross-Encoder Reranking + تقليل عدد الفقرات (Top-K).', ansEn: 'Cross-Encoder Reranking + smaller Top-K.' },
       { id: 'k5', domain: 'Domain 3 (14.0%)', kw: 'break JSON parser / strict format', ar: 'كسر محلل JSON أو الحاجة لتنسيق مخرجات صارم', ansAr: 'Structured Outputs / JSON Schema Validation.', ansEn: 'Structured Outputs / JSON Schema validation.' },
@@ -1632,7 +1631,7 @@
       document.getElementById('lang-label-prefix').textContent = t.langPrefix;
       document.getElementById('btn-share-top').textContent = t.shareBtn;
       document.getElementById('app-theme-btn').textContent = t.themeBtn;
-      document.getElementById('btn-change-name').textContent = t.changeNameBtn;
+      document.getElementById('btn-logout').textContent = t.logoutBtn;
       document.getElementById('sidebar-readiness-label').textContent = t.readinessLabel;
       document.getElementById('sidebar-copyright').textContent = t.copyright;
       document.getElementById('main-footer-text').textContent = t.copyright;
@@ -1692,7 +1691,7 @@
       document.getElementById('app-screen').classList.remove('hidden');
       applyPageDirectionAndChrome();
       renderView();
-      showToast(languageMode === 'en' ? ('Welcome, ' + userObj.displayName + '!') : ('أهلاً بكِ يا ' + userObj.displayName + '!'));
+      showToast(languageMode === 'en' ? ('Welcome, ' + userObj.displayName + '!') : ('أهلاً بك ' + userObj.displayName + '!'));
     }
 
     function logoutUser() {
@@ -1705,6 +1704,7 @@
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('auth-name-input').value = prev;
       applyPageDirectionAndChrome();
+      showToast(languageMode === 'en' ? 'Signed out.' : 'تم تسجيل الخروج.');
     }
 
     function saveProgress() {
@@ -1881,7 +1881,6 @@
       const presets = [5, 7, 10, 14, 21, 30];
       const weekdays = languageMode === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS;
 
-      // Build leading empty cells so day 1 aligns with its weekday column
       const leadingEmpty = plan[0].weekdayIndex;
       const cellsHtml = [];
       for (let e = 0; e < leadingEmpty; e++) {
@@ -2119,7 +2118,7 @@
                   <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary);">${i + 1} • ${dur}</div>
                   <div style="font-weight: 900; font-size: 1rem;">${escapeHtml(lTitle)}</div>
                 </div>
-                <button type="button" class="btn-primary" onclick="selectedLessonId='${l.id}'; lessonChoice=null; lessonSubmitted=false; renderView();">${languageMode === 'en' ? 'Open Lesson →' : 'افتح الدرس ←'}</button>
+                <button type="button" class="btn-primary" onclick="selectedLessonId='${l.id}'; lessonChoice=null; lessonSubmitted=false; renderView();">${languageMode === 'en' ? 'Open Lesson →' : 'فتح الدرس ←'}</button>
               </div>
             `;
           }).join('')}
@@ -2208,7 +2207,7 @@
       const list = KEYWORD_CHEAT_SHEET.filter(k => !kwSearch || k.kw.toLowerCase().includes(kwSearch.toLowerCase()) || k.ar.includes(kwSearch) || k.ansAr.includes(kwSearch) || k.ansEn.toLowerCase().includes(kwSearch.toLowerCase()));
       return `
         <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.keywords}</h2>
-        <input type="text" value="${escapeHtml(kwSearch)}" oninput="kwSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search keywords...' : 'ابحثي عن كلمة مفتاحية...'}" style="margin-bottom: 16px;" />
+        <input type="text" value="${escapeHtml(kwSearch)}" oninput="kwSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search keywords...' : 'البحث عن كلمة مفتاحية...'}" style="margin-bottom: 16px;" />
         <div class="grid-2">
           ${list.map(k => {
             const ansText = languageMode === 'en' ? k.ansEn : (languageMode === 'ar' ? k.ansAr : `${k.ansAr} | ${k.ansEn}`);
@@ -2338,7 +2337,7 @@
       const list = GLOSSARY_TERMS.filter(item => !glossSearch || item.en.toLowerCase().includes(glossSearch.toLowerCase()) || item.ar.includes(glossSearch) || item.descAr.includes(glossSearch) || item.descEn.toLowerCase().includes(glossSearch.toLowerCase()));
       return `
         <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.glossary} (${userProgress.masteredTerms.length}/${GLOSSARY_TERMS.length})</h2>
-        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search terms...' : 'ابحثي عن مصطلح...'}" style="margin-bottom: 16px;" />
+        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search terms...' : 'البحث عن مصطلح...'}" style="margin-bottom: 16px;" />
         <div class="grid-2">
           ${list.map(item => {
             const done = userProgress.masteredTerms.includes(item.id);
