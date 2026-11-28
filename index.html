@@ -883,6 +883,26 @@
     .lx-svg { width: 100%; max-width: 420px; display: block; margin: 8px auto 14px; }
     .lx-mn { background: var(--success-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; font-weight: 800; font-size: .88rem; }
     .lx-trap { background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 14px; padding: 10px 14px; margin-top: 10px; font-weight: 800; font-size: .88rem; }
+    /* ===== Palette v2: sky & blue, soft and calm ===== */
+    :root {
+      --bg: #f1f8fe; --surface: #ffffff; --surface-2: #e7f2fb; --border: #c4dbee;
+      --text: #16324b; --muted: #526f8a;
+      --primary: #2b7bb9; --primary-hover: #1f659d; --primary-soft: rgba(43, 123, 185, 0.12);
+      --baby-blue: #7fc4ee; --baby-blue-bright: #d4ebfa; --sky-mid: #a6d3ef; --sky-soft: rgba(127, 196, 238, 0.26);
+      --calm-blue: #4f9fd4; --calm-blue-soft: rgba(79, 159, 212, 0.13);
+      --success: #1f7f8e; --success-soft: rgba(127, 196, 238, 0.28);
+      --shadow: 0 10px 26px -12px rgba(31, 101, 157, 0.18);
+    }
+    html.dark {
+      --bg: #0e1a26; --surface: #152636; --surface-2: #1c3247; --border: #2c4a64;
+      --text: #e7f2fb; --muted: #9bb8d0;
+      --primary: #7fc4ee; --primary-hover: #a6d3ef; --primary-soft: rgba(127, 196, 238, 0.16);
+      --baby-blue: #7fc4ee; --baby-blue-bright: #a6d3ef; --sky-mid: #5f9cc4; --sky-soft: rgba(127, 196, 238, 0.14);
+      --calm-blue: #6fb2e0; --calm-blue-soft: rgba(111, 178, 224, 0.15);
+      --success: #7fc4ee; --success-soft: rgba(127, 196, 238, 0.18);
+      --shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+    body { background: radial-gradient(circle at 12% 6%, var(--sky-soft), transparent 38%), radial-gradient(circle at 90% 10%, var(--calm-blue-soft), transparent 40%), var(--bg); }
   </style>
 </head>
 <body>
@@ -2230,7 +2250,9 @@
 
     function buildStudyCalendarPlan(numDays) {
       const safeDays = Math.max(1, Math.min(60, parseInt(numDays, 10) || 7));
-      const startDate = new Date(2026, 10, 28);
+      const sp = String(studyStartDate).split('-').map(Number);
+      let startDate = new Date(sp[0], (sp[1] || 1) - 1, sp[2] || 1);
+      if (isNaN(startDate.getTime())) startDate = new Date(2026, 10, 28);
       const plan = [];
 
       for (let i = 0; i < safeDays; i++) {
@@ -2426,6 +2448,7 @@
     let selectedDomainId = 'd1';
     let selectedLessonId = null;
     let studyDurationDays = Storage.get('aiea_study_days', 7);
+    let studyStartDate = Storage.get('aiea_start_date', '2026-11-28');
     let selectedDayIdx = 0;
     let scenarioIdx = 0;
     let scenarioFilter = 'ALL';
@@ -2537,6 +2560,21 @@
 
     function isOptionEliminated(qKey, optIdx) {
       return Array.isArray(eliminatedOptions[qKey]) && eliminatedOptions[qKey].includes(optIdx);
+    }
+
+    function setStudyStartDate(val) {
+      if (!val) return;
+      studyStartDate = val;
+      Storage.set('aiea_start_date', val);
+      selectedDayIdx = 0;
+      renderView();
+      showToast(languageMode === 'en' ? 'Start date updated.' : 'تم تحديث يوم بداية الدراسة.');
+    }
+
+    function setStartToday() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      setStudyStartDate(`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);
     }
 
     function setStudyDurationDays(val) {
@@ -3357,6 +3395,13 @@
             <div style="min-width: 170px;">
               <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${t.customDaysLabel}</label>
               <input type="number" min="1" max="60" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
+            </div>
+            <div style="min-width: 200px;">
+              <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${languageMode === 'en' ? 'Study start date:' : 'اليوم اللي تبدئين منه:'}</label>
+              <div style="display: flex; gap: 6px;">
+                <input type="date" value="${studyStartDate}" onchange="setStudyStartDate(this.value)" />
+                <button type="button" class="btn-accent" style="white-space: nowrap; padding: 6px 12px;" onclick="setStartToday()">${languageMode === 'en' ? 'Today' : 'اليوم'}</button>
+              </div>
             </div>
           </div>
 
