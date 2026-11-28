@@ -872,14 +872,48 @@
       .cal-cell { min-height: 78px; }
     }
   
-    /* ===== Mobile safe-area & dynamic viewport ===== */
-    html, body { height: 100%; }
-    body { min-height: 100vh; min-height: 100dvh; padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-    #auth-screen, #app-screen { min-height: calc(100vh - 84px); min-height: calc(100dvh - 84px); }
-    .topbar { top: env(safe-area-inset-top, 0px); }
-    #bottom-timer-dock { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: calc(18px + env(safe-area-inset-left, 0px)); padding-right: calc(18px + env(safe-area-inset-right, 0px)); }
-    .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
-    @media (max-width: 960px) { .sidebar { top: calc(62px + env(safe-area-inset-top, 0px)); bottom: calc(64px + env(safe-area-inset-bottom, 0px)); } }
+    /* ===== Mobile safe-area & dynamic viewport (enhanced) ===== */
+    html, body { 
+      height: 100%; 
+      min-height: 100dvh; 
+    }
+    body { 
+      min-height: 100vh; 
+      min-height: 100dvh; 
+      padding-top: env(safe-area-inset-top, 0px); 
+      padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); 
+      padding-left: env(safe-area-inset-left, 0px); 
+      padding-right: env(safe-area-inset-right, 0px); 
+    }
+    #auth-screen, #app-screen { 
+      min-height: calc(100vh - 90px); 
+      min-height: calc(100dvh - 90px); 
+    }
+    .topbar { 
+      top: env(safe-area-inset-top, 0px); 
+      padding-top: calc(10px + env(safe-area-inset-top, 0px)); 
+      padding-left: calc(18px + env(safe-area-inset-left, 0px)); 
+      padding-right: calc(18px + env(safe-area-inset-right, 0px)); 
+    }
+    #bottom-timer-dock { 
+      bottom: 0; 
+      padding-top: 10px; 
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); 
+      padding-left: calc(18px + env(safe-area-inset-left, 0px)); 
+      padding-right: calc(18px + env(safe-area-inset-right, 0px)); 
+    }
+    .toast { 
+      bottom: calc(80px + env(safe-area-inset-bottom, 0px)); 
+    }
+    @media (max-width: 960px) { 
+      .sidebar { 
+        top: calc(70px + env(safe-area-inset-top, 0px)); 
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px)); 
+      } 
+    }
+    .main-content { 
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); 
+    }
     .lx-svg { width: 100%; max-width: 420px; display: block; margin: 8px auto 14px; }
     .lx-mn { background: var(--success-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; font-weight: 800; font-size: .88rem; }
     .lx-trap { background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 14px; padding: 10px 14px; margin-top: 10px; font-weight: 800; font-size: .88rem; }
@@ -4275,4 +4309,4 @@
     });
   </script>
 </body>
-</html>  
+</html>
