@@ -872,48 +872,78 @@
       .cal-cell { min-height: 78px; }
     }
   
-    /* ===== Mobile safe-area & dynamic viewport (enhanced) ===== */
-    html, body { 
-      height: 100%; 
-      min-height: 100dvh; 
+    /* ===== Mobile safe-area & fixed top/bottom (integrated) ===== */
+    html, body {
+      height: 100%;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
     }
-    body { 
-      min-height: 100vh; 
-      min-height: 100dvh; 
-      padding-top: env(safe-area-inset-top, 0px); 
-      padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); 
-      padding-left: env(safe-area-inset-left, 0px); 
-      padding-right: env(safe-area-inset-right, 0px); 
+    body {
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
     }
-    #auth-screen, #app-screen { 
-      min-height: calc(100vh - 90px); 
-      min-height: calc(100dvh - 90px); 
+
+    /* Fixed top bar as part of the page */
+    .topbar {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      padding-bottom: 10px;
+      padding-left: calc(18px + env(safe-area-inset-left, 0px));
+      padding-right: calc(18px + env(safe-area-inset-right, 0px));
+      box-sizing: border-box;
     }
-    .topbar { 
-      top: env(safe-area-inset-top, 0px); 
-      padding-top: calc(10px + env(safe-area-inset-top, 0px)); 
-      padding-left: calc(18px + env(safe-area-inset-left, 0px)); 
-      padding-right: calc(18px + env(safe-area-inset-right, 0px)); 
+
+    /* Fixed bottom dock as part of the page */
+    #bottom-timer-dock {
+      position: fixed !important;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      padding-top: 10px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(18px + env(safe-area-inset-left, 0px));
+      padding-right: calc(18px + env(safe-area-inset-right, 0px));
+      box-sizing: border-box;
     }
-    #bottom-timer-dock { 
-      bottom: 0; 
-      padding-top: 10px; 
-      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); 
-      padding-left: calc(18px + env(safe-area-inset-left, 0px)); 
-      padding-right: calc(18px + env(safe-area-inset-right, 0px)); 
+
+    /* Main content scrolls between fixed top & bottom */
+    #app-screen {
+      padding-top: calc(70px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      min-height: 100dvh;
+      box-sizing: border-box;
     }
-    .toast { 
-      bottom: calc(80px + env(safe-area-inset-bottom, 0px)); 
+    #auth-screen {
+      padding-top: calc(20px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      min-height: 100dvh;
+      box-sizing: border-box;
     }
-    @media (max-width: 960px) { 
-      .sidebar { 
-        top: calc(70px + env(safe-area-inset-top, 0px)); 
-        bottom: calc(70px + env(safe-area-inset-bottom, 0px)); 
-      } 
+
+    .main-content {
+      padding-bottom: 20px;
     }
-    .main-content { 
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); 
+
+    .toast {
+      bottom: calc(90px + env(safe-area-inset-bottom, 0px));
     }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        top: calc(70px + env(safe-area-inset-top, 0px));
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     .lx-svg { width: 100%; max-width: 420px; display: block; margin: 8px auto 14px; }
     .lx-mn { background: var(--success-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; font-weight: 800; font-size: .88rem; }
     .lx-trap { background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 14px; padding: 10px 14px; margin-top: 10px; font-weight: 800; font-size: .88rem; }
@@ -4309,4 +4339,4 @@
     });
   </script>
 </body>
-</html>
+</html> 
