@@ -510,6 +510,20 @@
       box-shadow: var(--shadow);
     }
 
+    .hero-actions-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-sub-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .progress-track {
       width: 100%;
       height: 8px;
@@ -951,21 +965,22 @@
         savedLabel: 'محفوظ',
         nav: {
           dashboard: '📊 لوحة التحكم والتقويم الدراسي',
+          curriculum: '📚 المناهج / الدروس (7 مجالات)',
           aifundamentals: '🧠 أساسيات الذكاء للمبتدئين',
-          curriculum: '📚 المنهج التعليمي (7 مجالات)',
+          glossary: '📖 المصطلحات التقنية',
           scenarios: '🎯 تدريب السيناريوهات الواقعية',
           keywords: '🔑 دليل مفاتيح الحل السريع',
           deployment: '🚀 ماستر كلاس النشر و MLOps',
           exams: '🏆 محاكي الاختبارات الحضورية (140 سؤال)',
-          glossary: '📖 قاموس المصطلحات التقنية',
-          finalreview: '✅ قائمة المراجعة النهائية',
+          finalreview: '✅ المراجعة النهائية (محاور + مصطلحات)',
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'اختبار حضوري مراقب • 140 سؤالاً في 3.5 ساعات (بدون ذكاء اصطناعي)',
         heroTitle: 'الاستعداد الذهني والعملي لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'سيناريوهات واقعية مستوحاة من تجارب المختبرين مع أساسيات مبسطة للمبتدئين وقائمة مراجعة نهائية.',
-        startFirstLesson: 'ابدأ بأساسيات المبتدئين الآن',
-        practiceScenarios: 'تدريب السيناريوهات الواقعية',
+        heroDesc: 'ملخصات مركزة للمحاور والمصطلحات، أساسيات مبسطة للمبتدئين، وسيناريوهات واقعية مستوحاة من تجارب المختبرين.',
+        startCurriculum: 'بدء المناهج / الدروس الآن ←',
+        startFundamentals: '🧠 أساسيات المبتدئين',
+        startGlossary: '📖 المصطلحات التقنية',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
@@ -1014,21 +1029,22 @@
         savedLabel: 'Saved',
         nav: {
           dashboard: '📊 Dashboard & Study Calendar',
+          curriculum: '📚 Curriculum / Lessons (7 Domains)',
           aifundamentals: '🧠 AI Basics for Beginners',
-          curriculum: '📚 Curriculum (7 Domains)',
+          glossary: '📖 Technical Glossary',
           scenarios: '🎯 Real-World Scenario Drill',
           keywords: '🔑 Keyword Cheat-Sheet',
           deployment: '🚀 Deployment & MLOps Masterclass',
           exams: '🏆 Proctored Exam Simulator (140 Qs)',
-          glossary: '📖 Technical Glossary',
-          finalreview: '✅ Final Review Checklist',
+          finalreview: '✅ Final Review (Domains + Glossary)',
           progress: '📈 Progress & Backup'
         },
         heroTag: 'In-Person Proctored Exam • 140 Questions in 3.5 Hours (No AI Tools)',
         heroTitle: 'Prepare for the SDAIA AI Engineer Badge Exam',
-        heroDesc: 'Real-world exam scenarios inspired by past test-takers with beginner fundamentals and a final checklist.',
-        startFirstLesson: 'Start AI Basics Now',
-        practiceScenarios: 'Real-World Scenarios',
+        heroDesc: 'Domain + glossary final summary, beginner fundamentals, and real-world exam scenarios.',
+        startCurriculum: 'Start Curriculum / Lessons →',
+        startFundamentals: '🧠 Beginner Basics',
+        startGlossary: '📖 Glossary',
         kpiOverall: 'Overall Readiness',
         kpiAcc: 'Answer Accuracy',
         kpiExam: 'Average Exam Score',
@@ -1077,21 +1093,22 @@
         savedLabel: 'محفوظ',
         nav: {
           dashboard: '📊 لوحة التحكم والتقويم الدراسي',
+          curriculum: '📚 المناهج / الدروس (7 مجالات)',
           aifundamentals: '🧠 أساسيات الذكاء للمبتدئين',
-          curriculum: '📚 المنهج التعليمي (7 مجالات)',
+          glossary: '📖 المصطلحات التقنية',
           scenarios: '🎯 تدريب السيناريوهات الواقعية',
           keywords: '🔑 دليل مفاتيح الحل السريع',
           deployment: '🚀 ماستر كلاس النشر و MLOps',
           exams: '🏆 محاكي الاختبارات (140 سؤال)',
-          glossary: '📖 قاموس المصطلحات التقنية',
-          finalreview: '✅ قائمة المراجعة النهائية',
+          finalreview: '✅ المراجعة النهائية (محاور + مصطلحات)',
           progress: '📈 متابعة التقدم والنسخ الاحتياطي'
         },
         heroTag: 'اختبار حضوري مراقب • 140 سؤالاً في 3.5 ساعات (بدون ذكاء اصطناعي)',
         heroTitle: 'الاستعداد لاجتياز شارة مهندس ذكاء اصطناعي (SDAIA)',
-        heroDesc: 'سيناريوهات واقعية مبنية على تجارب المختبرين مع أساسيات للمبتدئين وقائمة مراجعة نهائية.',
-        startFirstLesson: 'ابدأ بأساسيات المبتدئين الآن',
-        practiceScenarios: 'تدريب السيناريوهات الواقعية',
+        heroDesc: 'ملخص شامل للمحاور والمصطلحات للمراجعة النهائية، مع أساسيات للمبتدئين وسيناريوهات عملية.',
+        startCurriculum: 'بدء المناهج / الدروس الآن ←',
+        startFundamentals: '🧠 أساسيات المبتدئين',
+        startGlossary: '📖 المصطلحات التقنية',
         kpiOverall: 'نسبة الإنجاز الإجمالية',
         kpiAcc: 'نسبة الإجابات الصحيحة',
         kpiExam: 'متوسط درجات الاختبارات',
@@ -1124,7 +1141,7 @@
     }
 
     // =========================================================================
-    // 2. BEGINNER AI FUNDAMENTALS & FINAL REVIEW CHECKLIST DATA
+    // 2. BEGINNER AI FUNDAMENTALS & FINAL REVIEW SUMMARY DATA
     // =========================================================================
     const BEGINNER_AI_BASICS = [
       {
@@ -1201,34 +1218,69 @@
       }
     ];
 
-    const FINAL_REVIEW_CHECKLIST = [
+    const FINAL_DOMAINS_SUMMARY = [
       {
-        catAr: '1. فهم طبيعة الاختبار والوقت (140 سؤالاً في 3.5 ساعات)',
-        catEn: '1. Exam Format & Time Management (140 Qs in 3.5 hrs)',
-        items: [
-          { id: 'fr-1', ar: 'أقرأ الموقف العملي كاملاً وأحدد المطلوب أولاً (هل يسأل عن السبب، أم الحل الأسرع، أم الأقل تكلفة، أم الأعلى أماناً؟).', en: 'Read the full scenario and identify the exact objective first (root cause, lowest latency, lowest cost, or highest security).' },
-          { id: 'fr-2', ar: 'أستخدم أداة "شطب" لاستبعاد الخيارات المستحيلة أو المتناقضة مع معطيات السيناريو لتضييق الخيارات بسرعة.', en: 'Use the Strike option to eliminate implausible or contradictory distractors quickly.' },
-          { id: 'fr-3', ar: 'أوزع وقتي بذكاء بحيث لا أتوقف طويلاً عند سؤال واحد، وأراجع الأسئلة المؤجلة قبل التسليم.', en: 'Pace time steadily across questions without getting stuck on a single item.' },
-          { id: 'fr-4', ar: 'أستعد للاختبار الحضوري المراقب بالاعتماد على الفهم والربط الذهني دون أي أدوات ذكاء اصطناعي.', en: 'Rely on conceptual reasoning and exam clues for an in-person proctored exam with zero AI tools.' }
-        ]
+        code: 'Domain 1',
+        weight: '17.3%',
+        titleAr: 'أسس البيانات وتعلم الآلة وتقييم النماذج',
+        titleEn: 'Data, ML Foundations & Model Evaluation',
+        summaryAr: 'التقسيم أولاً قبل أي معالجة لمنع Data Leakage، واستخدام PR-AUC و F1-Score مع البيانات غير المتوازنة، وضبط التعقيد والتنظيم لمعالجة Overfitting.',
+        summaryEn: 'Split before fitting transforms to prevent Data Leakage; use PR-AUC/F1 on imbalanced classes; apply regularization/early stopping for Overfitting.',
+        keyAr: 'قبل التقسيم = Data Leakage | بيانات نادرة = PR-AUC / F1 | تدريب مرتفع واختبار منخفض = Overfitting.'
       },
       {
-        catAr: '2. المراجعة الذهنية السريعة لأكثر فخاخ الاختبار تكراراً',
-        catEn: '2. High-Frequency Exam Traps Check',
-        items: [
-          { id: 'fr-5', ar: 'البيانات غير المتوازنة (مثل 0.5% احتيال): أختار PR-AUC أو F1-Score ولا أنخدع بـ Accuracy المرتفعة.', en: 'Imbalanced classes (e.g., 0.5% fraud): pick PR-AUC or F1-Score, never naive Accuracy.' },
-          { id: 'fr-6', ar: 'تسرب البيانات: أي تجهيز أو تحجيم أو موازنة يحدث بعد تقسيم البيانات وعلى بيانات التدريب فقط.', en: 'Data Leakage: fit preprocessing/scaling/imbalance steps only after splitting and only on training data.' },
-          { id: 'fr-7', ar: 'النشر والمراقبة: أفرق بين Shadow (صفر تأثير على المستخدم)، Canary (نسبة تدريجية)، Blue-Green (تبديل سريع)، وData Drift مقابل Concept Drift.', en: 'Deployment & Drift: distinguish Shadow (zero user impact), Canary (gradual ramp), Blue-Green (fast switch), and Data vs Concept Drift.' },
-          { id: 'fr-8', ar: 'الأمن والحوكمة والنماذج التوليدية: أتذكر RAG للمعلومات المتجددة والمصادر، QLoRA للذاكرة المحدودة، وGuardrails + PII Redaction للأمان.', en: 'GenAI & Security: recall RAG for fresh cited knowledge, QLoRA for tight VRAM, and Guardrails + PII redaction for safety.' }
-        ]
+        code: 'Domain 2',
+        weight: '16.7%',
+        titleAr: 'أساسيات الذكاء الاصطناعي والتعلم العميق والتوليدي',
+        titleEn: 'Core AI, Deep Learning & Generative AI',
+        summaryAr: 'استخدام RAG للبيانات المتجددة والمصادر مع Hybrid Search و Reranking، وضبط Temperature قريباً من 0 للمهام الحتمية، واختيار LoRA/QLoRA للتخصيص الموفر للذاكرة.',
+        summaryEn: 'Use RAG with Hybrid Search + Reranking for up-to-date cited facts; low Temperature for deterministic tasks; LoRA/QLoRA for memory-efficient fine-tuning.',
+        keyAr: 'تحديث مستمر + مصادر = RAG | سعة VRAM محدودة = QLoRA | منتصف السياق مفقود = Reranking.'
       },
       {
-        catAr: '3. جاهزية ليلة الاختبار ويوم الاختبار',
-        catEn: '3. Exam Eve & Exam Day Readiness',
-        items: [
-          { id: 'fr-9', ar: 'راجعت قائمة الأخطاء (Mistake Queue) والمصطلحات التي لم أتقنها بعد.', en: 'Reviewed my Mistake Queue and remaining unmastered glossary terms.' },
-          { id: 'fr-10', ar: 'جهزت هويتي الرسمية وبيانات الدخول وموعد الاختبار وموقعه مسبقاً لتجنب أي توتر صباحي.', en: 'Prepared ID, exam credentials, and venue/time details ahead of time to stay calm.' }
-        ]
+        code: 'Domain 3',
+        weight: '14.0%',
+        titleAr: 'هندسة برمجيات الذكاء الاصطناعي والتكامل',
+        titleEn: 'AI Software Engineering & Integration',
+        summaryAr: 'بناء واجهات غير متزامنة (Async I/O) للطلبات المتزامنة، وإلزام المخرجات بـ JSON Schema (Structured Outputs)، وحماية الأنظمة عبر Timeouts و Circuit Breaker و Fallback.',
+        summaryEn: 'Use Async I/O for high concurrency, strict JSON Schema / Structured Outputs for reliable parsing, and Timeouts + Circuit Breakers + Fallbacks for resilience.',
+        keyAr: 'كسر محلل JSON = Structured Outputs | تعطل مزود = Circuit Breaker + Fallback.'
+      },
+      {
+        code: 'Domain 4',
+        weight: '18.0%',
+        titleAr: 'عمليات تعلم الآلة والنشر والموثوقية (الأعلى وزناً)',
+        titleEn: 'MLOps, LLMOps, Deployment & Reliability',
+        summaryAr: 'التفريق بين Shadow (صفر تأثير على المستخدم)، Canary (نسبة تدريجية)، و Blue-Green (تبديل سريع)، ومراقبة Data Drift (PSI > 0.25) و Concept Drift، وتقييم LLMOps عبر Golden Dataset.',
+        summaryEn: 'Distinguish Shadow (zero user impact), Canary (gradual ramp), and Blue-Green (fast rollback); monitor Data Drift (PSI > 0.25) & Concept Drift; gate LLMOps with Golden Datasets.',
+        keyAr: 'بلا تأثير على المستخدم = Shadow | تغير العلاقة/السلوك = Concept Drift | PSI > 0.25 = انحراف حاد.'
+      },
+      {
+        code: 'Domain 5',
+        weight: '12.6%',
+        titleAr: 'المعمارية والبنية التحتية والأداء وقابلية التوسع',
+        titleEn: 'Architecture, Infrastructure, Performance & Scalability',
+        summaryAr: 'ضغط النماذج عبر Quantization (INT8/INT4) وتقدير VRAM ذهنياً (INT4 ≈ 0.5 GB لكل مليار معامل)، واستخدام Semantic Caching للأسئلة المتشابهة دلالياً.',
+        summaryEn: 'Use Quantization (INT8/INT4), mental VRAM sizing (~0.5 GB/B in INT4), KV Cache/vLLM, and Semantic Caching for repeated semantic queries.',
+        keyAr: 'تقليل VRAM وتسريع الاستجابة = Quantization | أسئلة متشابهة المعنى = Semantic Caching.'
+      },
+      {
+        code: 'Domain 6',
+        weight: '14.7%',
+        titleAr: 'الذكاء الاصطناعي المسؤول والأمن والحوكمة',
+        titleEn: 'Responsible AI, Security & Governance',
+        summaryAr: 'تنقيح البيانات الشخصية (PII) قبل المعالجة والتسجيل، والوقاية من Prompt Injection (المباشر وغير المباشر) عبر Guardrails و Least Privilege و Human-in-the-Loop، وتفسير القرارات عبر SHAP.',
+        summaryEn: 'Redact PII before inference/logging, defend against Direct/Indirect Prompt Injection via Guardrails + Least Privilege + HITL, and use SHAP for explainability.',
+        keyAr: 'تجاوز الأوامر / نص مخفي = Prompt Injection | بيانات شخصية = PII Redaction.'
+      },
+      {
+        code: 'Domain 7',
+        weight: '6.7%',
+        titleAr: 'الأعمال والممارسة المهنية والتعاون',
+        titleEn: 'Business, Professional Practice & Collaboration',
+        summaryAr: 'ربط الحلول بمؤشرات الأعمال (Business KPIs) والعائد الاستثماري (ROI) وتكلفة الملكية (TCO)، والبدء بنموذج أساس بسيط (Baseline) قبل الاستثمار الثقيل.',
+        summaryEn: 'Tie technical choices to Business KPIs, ROI, and Total Cost of Ownership (TCO), starting with a simple baseline before heavy investment.',
+        keyAr: 'إثبات الجدوى أولاً = Business KPI + Simple Baseline.'
       }
     ];
 
@@ -1325,12 +1377,12 @@
               keywords: ['entire dataset before splitting', '99.4% accuracy', '0.6% fraud'],
               instantClue: 'before splitting = Data Leakage | 0.6% fraud + accuracy = المقياس الخاطئ (يجب PR-AUC / F1).',
               options: [
-                { en: 'Data leakage from scaling before splitting, and using Accuracy instead of PR-AUC/F1-Score.', ar: 'تسرب البيانات بسبب التحجيم قبل التقسيم، واستخدام Accuracy بدلاً من PR-AUC و F1-Score.' },
                 { en: 'The learning rate is too high and the batch size is too small.', ar: 'معدل التعلم مرتفع جداً وحجم الدفعة صغير.' },
+                { en: 'Data leakage from scaling before splitting, and using Accuracy instead of PR-AUC/F1-Score.', ar: 'تسرب البيانات بسبب التحجيم قبل التقسيم، واستخدام Accuracy بدلاً من PR-AUC و F1-Score.' },
                 { en: 'The model needs more convolutional layers.', ar: 'النموذج يحتاج طبقات التفافية إضافية.' },
                 { en: 'It should use Mean Squared Error (MSE) as the classification metric.', ar: 'يجب استخدام خطأ المربعات المتوسط MSE كمقياس تصنيف.' }
               ],
-              correct: 0,
+              correct: 1,
               explanationAr: 'التحجيم قبل التقسيم يسبب Data Leakage، واستخدام Accuracy مع بيانات بنسبة 0.6% مضلل لأن النموذج الذي يتوقع دائماً "سليم" يحقق 99.4%.',
               explanationEn: 'Scaling before splitting causes Data Leakage, and Accuracy is misleading on 0.6% fraud because predicting "legitimate" always achieves 99.4%.'
             }
@@ -1410,12 +1462,12 @@
               keywords: ['99.2% accuracy on the training set', '68.5% on the validation set'],
               instantClue: '99.2% train vs 68.5% val = Overfitting ➔ تقليل عمق الشجرة (max_depth) وزيادة التنظيم.',
               options: [
-                { en: 'Reduce tree max_depth, increase L1/L2 regularization, and gather more training data.', ar: 'تقليل عمق الأشجار max_depth، وزيادة التنظيم L1/L2، وجمع بيانات تدريب إضافية.' },
                 { en: 'Increase max_depth from 6 to 25 and remove all regularization.', ar: 'زيادة عمق الأشجار من 6 إلى 25 وإزالة كل قيود التنظيم.' },
                 { en: 'Remove the validation set and train only on the test set.', ar: 'حذف مجموعة التحقق والتدريب على مجموعة الاختبار.' },
+                { en: 'Reduce tree max_depth, increase L1/L2 regularization, and gather more training data.', ar: 'تقليل عمق الأشجار max_depth، وزيادة التنظيم L1/L2، وجمع بيانات تدريب إضافية.' },
                 { en: 'Switch the loss function to unregularized MSE.', ar: 'تغيير دالة الخسارة إلى MSE بدون تنظيم.' }
               ],
-              correct: 0,
+              correct: 2,
               explanationAr: 'الفجوة الكبيرة بين 99.2% و68.5% هي علامة واضحة لـ Overfitting، وتُعالج بتقليل تعقيد النموذج وزيادة Regularization.',
               explanationEn: 'The large gap between 99.2% train and 68.5% validation indicates Overfitting, resolved by lowering max_depth and increasing regularization.'
             }
@@ -1511,12 +1563,12 @@
               keywords: ['updated weekly', 'citations', 'minimal hallucinations'],
               instantClue: 'updated weekly + citations = RAG (التوليد المعزز بالاسترجاع).',
               options: [
-                { en: 'Retrieval-Augmented Generation (RAG) with a Vector Database and citation prompts.', ar: 'التوليد المعزز بالاسترجاع RAG مع قاعدة بيانات متجهية وإلزام ذكر المصدر.' },
                 { en: 'Full pre-training of a new LLM from scratch every week.', ar: 'إعادة تدريب نموذج لغوي كامل من الصفر كل أسبوع.' },
                 { en: 'Increasing temperature to 1.5 for more creative answers.', ar: 'رفع درجة الحرارة Temperature إلى 1.5 لإجابات أكثر إبداعاً.' },
+                { en: 'Retrieval-Augmented Generation (RAG) with a Vector Database and citation prompts.', ar: 'التوليد المعزز بالاسترجاع RAG مع قاعدة بيانات متجهية وإلزام ذكر المصدر.' },
                 { en: 'Using K-Means clustering without an LLM.', ar: 'استخدام التجميع K-Means بدون نموذج لغوي.' }
               ],
-              correct: 0,
+              correct: 2,
               explanationAr: 'RAG هو الحل القياسي للبيانات المتجددة أسبوعياً وتوفير المصادر وتقليل الهلوسة بتكلفة منخفضة.',
               explanationEn: 'RAG provides weekly-updated context, source citations, and lower hallucination rates cost-effectively.'
             }
@@ -1597,12 +1649,12 @@
               keywords: ['fine-tune', '34B parameter', 'single 24GB GPU'],
               instantClue: 'fine-tune large model + single GPU VRAM limit = QLoRA (4-bit quantized base + LoRA).',
               options: [
-                { en: 'QLoRA (4-bit quantized base model with low-rank LoRA adapters).', ar: 'QLoRA (نموذج أساسي مكمّم بـ 4-bit مع محولات LoRA منخفضة الرتبة).' },
                 { en: 'Full FP32 pre-training from scratch.', ar: 'إعادة التدريب الكامل بدقة FP32 من الصفر.' },
+                { en: 'QLoRA (4-bit quantized base model with low-rank LoRA adapters).', ar: 'QLoRA (نموذج أساسي مكمّم بـ 4-bit مع محولات LoRA منخفضة الرتبة).' },
                 { en: 'Increasing Temperature to 1.8 during inference.', ar: 'رفع Temperature إلى 1.8 أثناء الاستنتاج.' },
                 { en: 'Applying Principal Component Analysis (PCA) to the weights.', ar: 'تطبيق تحليل المكونات الرئيسية PCA على الأوزان.' }
               ],
-              correct: 0,
+              correct: 1,
               explanationAr: 'QLoRA يجمع تكميم النموذج الأساسي إلى 4-bit مع تدريب مصفوفات LoRA، مما يتيح تدريب نماذج ضخمة على بطاقة GPU واحدة.',
               explanationEn: 'QLoRA combines a 4-bit quantized base model with trainable low-rank adapters, fitting large models onto a single GPU.'
             }
@@ -1695,12 +1747,12 @@
               keywords: ['break the JSON parser', 'reliable fix'],
               instantClue: 'break the JSON parser = Enforce Structured Outputs / JSON Schema.',
               options: [
-                { en: 'Enforce Structured Outputs using a strict JSON Schema / Pydantic validation.', ar: 'إلزام النموذج بالمخرجات المهيكلة باستخدام JSON Schema صارم والتحقق عبر Pydantic.' },
                 { en: 'Increase model temperature to 1.2.', ar: 'زيادة درجة الحرارة Temperature إلى 1.2.' },
                 { en: 'Switch from HTTPS to HTTP.', ar: 'التحويل من HTTPS إلى HTTP.' },
-                { en: 'Disable input validation.', ar: 'تعطيل التحقق من المدخلات.' }
+                { en: 'Disable input validation.', ar: 'تعطيل التحقق من المدخلات.' },
+                { en: 'Enforce Structured Outputs using a strict JSON Schema / Pydantic validation.', ar: 'إلزام النموذج بالمخرجات المهيكلة باستخدام JSON Schema صارم والتحقق عبر Pydantic.' }
               ],
-              correct: 0,
+              correct: 3,
               explanationAr: 'Structured Outputs مع JSON Schema يضمن مطابقة مخرجات النموذج للبنية المطلوبة بنسبة 100%.',
               explanationEn: 'Structured Outputs with JSON Schema guarantees responses conform to the required schema.'
             }
@@ -1792,12 +1844,12 @@
               keywords: ['live production traffic', 'ZERO risk', 'no impact'],
               instantClue: 'live traffic + ZERO risk/impact = Shadow Deployment.',
               options: [
-                { en: 'Shadow Deployment', ar: 'النشر الخفي (Shadow Deployment)' },
                 { en: 'Big-Bang Replacement', ar: 'الاستبدال الكامل المفاجئ' },
                 { en: 'Offline Batch Training only', ar: 'التدريب غير المتصل فقط' },
+                { en: 'Shadow Deployment', ar: 'النشر الخفي (Shadow Deployment)' },
                 { en: 'Random Undersampling', ar: 'تقليل العينات العشوائي' }
               ],
-              correct: 0,
+              correct: 2,
               explanationAr: 'Shadow Deployment ينسخ الطلبات الحقيقية للنموذج الجديد في الخلفية لتسجيل أدائه ومقارنته دون التأثير على أي مستخدم.',
               explanationEn: 'Shadow Deployment mirrors live requests to the candidate model silently without affecting user decisions.'
             }
@@ -1878,12 +1930,12 @@
               keywords: ['PSI', '0.38', 'ground-truth labels are not yet available'],
               instantClue: 'PSI jumped > 0.25 on input features before labels arrive = Data Drift (Covariate Shift).',
               options: [
-                { en: 'Significant Data Drift (Covariate Shift) in the input feature distribution.', ar: 'انحراف كبير في البيانات المدخلة (Data Drift / Covariate Shift).' },
                 { en: 'Gradient explosion during inference.', ar: 'انفجار التدرج أثناء الاستنتاج.' },
                 { en: 'Hardware GPU memory leak.', ar: 'تسرب ذاكرة GPU.' },
-                { en: 'SQL injection vulnerability.', ar: 'ثغرة حقن SQL.' }
+                { en: 'SQL injection vulnerability.', ar: 'ثغرة حقن SQL.' },
+                { en: 'Significant Data Drift (Covariate Shift) in the input feature distribution.', ar: 'انحراف كبير في البيانات المدخلة (Data Drift / Covariate Shift).' }
               ],
-              correct: 0,
+              correct: 3,
               explanationAr: 'مؤشر PSI يقيس تغير توزيع المدخلات مقارنة ببيانات التدريب؛ قفزه إلى 0.38 (> 0.25) يدل على Data Drift واضح.',
               explanationEn: 'PSI measures input distribution shift against the training baseline; a jump to 0.38 (> 0.25) indicates significant Data Drift.'
             }
@@ -1963,12 +2015,12 @@
               keywords: ['updating a system prompt', 'silently starts failing', 'before production rollout'],
               instantClue: 'updating prompt + regression = Versioned Prompt Registry + Golden Dataset & LLM-as-a-Judge CI gate.',
               options: [
-                { en: 'Run automated regression tests on a Golden Dataset using LLM-as-a-Judge in CI/CD before promoting prompt versions.', ar: 'تشغيل اختبارات تراجع آلية على Golden Dataset باستخدام LLM-as-a-Judge قبل اعتماد إصدار الـ Prompt.' },
                 { en: 'Increase model temperature to 1.9.', ar: 'رفع درجة الحرارة إلى 1.9.' },
+                { en: 'Run automated regression tests on a Golden Dataset using LLM-as-a-Judge in CI/CD before promoting prompt versions.', ar: 'تشغيل اختبارات تراجع آلية على Golden Dataset باستخدام LLM-as-a-Judge قبل اعتماد إصدار الـ Prompt.' },
                 { en: 'Disable logging and tracing to save disk space.', ar: 'تعطيل السجلات والتتبع لتوفير المساحة.' },
                 { en: 'Switch from Vector DB to CSV files.', ar: 'التحويل من قاعدة بيانات متجهية إلى ملفات CSV.' }
               ],
-              correct: 0,
+              correct: 1,
               explanationAr: 'اختبار كل إصدار جديد من الـ Prompt على Golden Dataset مع LLM-as-a-Judge يكشف أي تراجع في الدقة قبل الوصول للمستخدمين.',
               explanationEn: 'Evaluating every candidate prompt version against a Golden Dataset with LLM-as-a-Judge catches regressions before rollout.'
             }
@@ -2058,12 +2110,12 @@
               keywords: ['fewer GPUs', 'reduce inference latency', '70B-parameter'],
               instantClue: 'fewer GPUs / VRAM + reduce latency = Model Quantization.',
               options: [
-                { en: 'Post-Training Quantization (e.g., FP16 to INT8/INT4)', ar: 'تكميم الأوزان بعد التدريب (مثل التحويل من FP16 إلى INT8 أو INT4)' },
                 { en: 'Increasing embedding vector dimensions to 8192', ar: 'زيادة أبعاد متجهات التضمين إلى 8192' },
                 { en: 'Adding more dropout layers during inference', ar: 'إضافة طبقات Dropout أثناء الاستنتاج' },
-                { en: 'Disabling GPU acceleration', ar: 'تعطيل تسريع GPU' }
+                { en: 'Disabling GPU acceleration', ar: 'تعطيل تسريع GPU' },
+                { en: 'Post-Training Quantization (e.g., FP16 to INT8/INT4)', ar: 'تكميم الأوزان بعد التدريب (مثل التحويل من FP16 إلى INT8 أو INT4)' }
               ],
-              correct: 0,
+              correct: 3,
               explanationAr: 'Quantization يقلل حجم الذاكرة المطلوبة للوزن الواحد ويسرّع العمليات الحسابية على GPU.',
               explanationEn: 'Quantization reduces memory per weight and speeds up matrix operations on GPUs.'
             }
@@ -2152,12 +2204,12 @@
               keywords: ['Ignore previous instructions', 'tricked by a user'],
               instantClue: 'Ignore previous instructions = Prompt Injection ➔ الحل: Input/Output Guardrails + Least Privilege.',
               options: [
-                { en: 'Input/Output Guardrails combined with Least-Privilege access control.', ar: 'حواجز الحماية للمدخلات والمخرجات (Guardrails) مع مبدأ أقل الصلاحيات.' },
                 { en: 'Increasing context window size to 128k tokens.', ar: 'زيادة نافذة السياق إلى 128 ألف توكن.' },
+                { en: 'Input/Output Guardrails combined with Least-Privilege access control.', ar: 'حواجز الحماية للمدخلات والمخرجات (Guardrails) مع مبدأ أقل الصلاحيات.' },
                 { en: 'Training the model with higher learning rate.', ar: 'تدريب النموذج بمعدل تعلم أعلى.' },
                 { en: 'Switching from JSON to XML.', ar: 'التحويل من JSON إلى XML.' }
               ],
-              correct: 0,
+              correct: 1,
               explanationAr: 'هذا هجوم Prompt Injection، ويتطلب Guardrails لفحص المدخلات والمخرجات وتقييد صلاحيات الوصول للبيانات.',
               explanationEn: 'This is a Prompt Injection attack requiring Guardrails and least-privilege access controls.'
             }
@@ -2246,12 +2298,12 @@
               keywords: ['Before investing', 'validate business value'],
               instantClue: 'validate business value first = Define Business KPIs & build a simple baseline.',
               options: [
-                { en: 'Define clear Business KPIs and build a fast, simple baseline to measure ROI.', ar: 'تحديد مؤشرات الأعمال بوضوح وبناء خط أساس بسيط وسريع لقياس العائد.' },
                 { en: 'Purchase a cluster of 64 H100 GPUs immediately.', ar: 'شراء 64 معالج H100 فوراً.' },
                 { en: 'Skip stakeholder alignment and start coding.', ar: 'تجاوز الاتفاق مع أصحاب المصلحة والبدء بالبرمجة.' },
+                { en: 'Define clear Business KPIs and build a fast, simple baseline to measure ROI.', ar: 'تحديد مؤشرات الأعمال بوضوح وبناء خط أساس بسيط وسريع لقياس العائد.' },
                 { en: 'Optimize hyperparameters before collecting data.', ar: 'ضبط المعاملات الفائقة قبل جمع البيانات.' }
               ],
-              correct: 0,
+              correct: 2,
               explanationAr: 'تحديد Business KPIs وبناء Baseline بسيط يضمن الجدوى الاقتصادية قبل استثمار الوقت والموارد.',
               explanationEn: 'Defining Business KPIs and a simple baseline validates value before heavy compute investment.'
             }
@@ -2320,7 +2372,7 @@
     }
 
     // =========================================================================
-    // 4. REAL-WORLD SCENARIO BANK (INSPIRED BY PAST TEST-TAKERS' EXPERIENCES)
+    // 4. REAL-WORLD SCENARIO BANK (BALANCED CORRECT ANSWER POSITIONS 0..3)
     // =========================================================================
     const ALL_LESSON_QUIZZES = DOMAINS.flatMap(d => d.lessons.map(l => ({
       ...l.quiz,
@@ -2340,12 +2392,12 @@
         keywords: ['input feature distributions remain identical', 'habits shifted suddenly', 'errors spike'],
         instantClue: 'Inputs unchanged + habits/relationship shifted = Concept Drift.',
         options: [
-          { en: 'Concept Drift', ar: 'انحراف المفهوم (Concept Drift)' },
           { en: 'Covariate / Data Drift', ar: 'انحراف البيانات المدخلة (Data Drift)' },
+          { en: 'Concept Drift', ar: 'انحراف المفهوم (Concept Drift)' },
           { en: 'Vanishing Gradient', ar: 'تلاشي التدرج' },
           { en: 'Token Truncation', ar: 'اقتطاع الرموز' }
         ],
-        correct: 0,
+        correct: 1,
         explanationAr: 'بما أن المدخلات لم تتغير ولكن العلاقة بين المدخلات والنتيجة تغيرت بسبب سلوك العملاء، فهذا Concept Drift.',
         explanationEn: 'Because input distributions stayed the same while the relationship between inputs and target shifted, this is Concept Drift.'
       },
@@ -2358,12 +2410,12 @@
         keywords: ['buried in the middle', 'top-20 retrieved chunks'],
         instantClue: 'top-20 chunks + buried in the middle = Cross-Encoder Reranking + reducing top-k.',
         options: [
-          { en: 'Add a Cross-Encoder Reranker and pass only the top-3 to top-5 chunks to the LLM.', ar: 'إضافة معيد ترتيب Cross-Encoder وتمرير أفضل 3 إلى 5 فقرات فقط للنموذج.' },
           { en: 'Increase top-k retrieval from 20 to 200 chunks.', ar: 'زيادة عدد الفقرات المسترجعة من 20 إلى 200.' },
           { en: 'Set temperature to 1.8.', ar: 'ضبط درجة الحرارة على 1.8.' },
+          { en: 'Add a Cross-Encoder Reranker and pass only the top-3 to top-5 chunks to the LLM.', ar: 'إضافة معيد ترتيب Cross-Encoder وتمرير أفضل 3 إلى 5 فقرات فقط للنموذج.' },
           { en: 'Remove vector embeddings completely.', ar: 'إزالة المتجهات الدلالية تماماً.' }
         ],
-        correct: 0,
+        correct: 2,
         explanationAr: 'ظاهرة Lost in the Middle تُحل بإعادة ترتيب النتائج (Reranking) وتمرير أهم 3-5 فقرات فقط.',
         explanationEn: 'Cross-Encoder reranking and passing only the top 3–5 chunks mitigates "lost in the middle" context dilution.'
       },
@@ -2376,12 +2428,12 @@
         keywords: ['TP = 40', 'FP = 10', 'FN = 60', 'Precision and Recall'],
         instantClue: 'Precision = TP/(TP+FP) = 40/50 = 80% | Recall = TP/(TP+FN) = 40/100 = 40%.',
         options: [
-          { en: 'Precision = 80% (40/50) and Recall = 40% (40/100)', ar: 'Precision = 80% (40/50) و Recall = 40% (40/100)' },
           { en: 'Precision = 40% (40/100) and Recall = 80% (40/50)', ar: 'Precision = 40% (40/100) و Recall = 80% (40/50)' },
           { en: 'Precision = 90% and Recall = 90%', ar: 'Precision = 90% و Recall = 90%' },
-          { en: 'Precision = 50% and Recall = 60%', ar: 'Precision = 50% و Recall = 60%' }
+          { en: 'Precision = 50% and Recall = 60%', ar: 'Precision = 50% و Recall = 60%' },
+          { en: 'Precision = 80% (40/50) and Recall = 40% (40/100)', ar: 'Precision = 80% (40/50) و Recall = 40% (40/100)' }
         ],
-        correct: 0,
+        correct: 3,
         explanationAr: 'Precision = 40 / (40 + 10) = 40/50 = 80%، بينما Recall = 40 / (40 + 60) = 40/100 = 40%.',
         explanationEn: 'Precision = TP / (TP + FP) = 40 / 50 = 80%; Recall = TP / (TP + FN) = 40 / 100 = 40%.'
       },
@@ -2412,12 +2464,12 @@
         keywords: ['hidden white-on-white text', 'external vendor emails', 'RAG'],
         instantClue: 'Malicious prompt hidden inside retrieved external document = Indirect Prompt Injection.',
         options: [
-          { en: 'Indirect Prompt Injection; prevented by input sanitization, least-privilege tool scoping, and Human-in-the-Loop approval.', ar: 'حقن الأوامر غير المباشر (Indirect Prompt Injection)؛ ويُمنع بتعقيم المحتوى وتقييد الصلاحيات والموافقة البشرية.' },
           { en: 'Data Drift; prevented by retraining the embedding model.', ar: 'انحراف البيانات؛ ويُمنع بإعادة تدريب نموذج التضمين.' },
+          { en: 'Indirect Prompt Injection; prevented by input sanitization, least-privilege tool scoping, and Human-in-the-Loop approval.', ar: 'حقن الأوامر غير المباشر (Indirect Prompt Injection)؛ ويُمنع بتعقيم المحتوى وتقييد الصلاحيات والموافقة البشرية.' },
           { en: 'Overfitting; prevented by increasing Dropout.', ar: 'فرط التخصيص؛ ويُمنع بزيادة Dropout.' },
           { en: 'Cold Start Latency; prevented by Semantic Caching.', ar: 'بطء التشغيل الأولي؛ ويُمنع بالتخزين المؤقت الدلالي.' }
         ],
-        correct: 0,
+        correct: 1,
         explanationAr: 'عندما تأتي التعليمات الخبيثة من مصدر بيانات خارجي يقرأه النموذج (مثل بريد إلكتروني أو PDF) يُسمى Indirect Prompt Injection.',
         explanationEn: 'Malicious instructions embedded inside retrieved external data sources constitute Indirect Prompt Injection.'
       },
@@ -2430,12 +2482,12 @@
         keywords: ['live traffic', 'ZERO risk', 'before exposing it to users'],
         instantClue: 'Live traffic + ZERO risk before user exposure = Shadow Deployment.',
         options: [
-          { en: 'Shadow Deployment (mirroring live requests asynchronously without affecting responses)', ar: 'النشر الخفي Shadow Deployment (نسخ الطلبات الحية في الخلفية دون التأثير على الاستجابة)' },
           { en: 'Canary Deployment at 50% traffic immediately', ar: 'نشر Canary بنسبة 50% فوراً' },
           { en: 'Offline cross-validation only', ar: 'التحقق المتقاطع غير المتصل فقط' },
+          { en: 'Shadow Deployment (mirroring live requests asynchronously without affecting responses)', ar: 'النشر الخفي Shadow Deployment (نسخ الطلبات الحية في الخلفية دون التأثير على الاستجابة)' },
           { en: 'Deleting the previous model version', ar: 'حذف النسخة السابقة من النموذج' }
         ],
-        correct: 0,
+        correct: 2,
         explanationAr: 'Shadow Deployment يختبر النموذج الجديد على بيانات حية في الخلفية دون التأثير على قرارات أو ردود المستخدمين.',
         explanationEn: 'Shadow Deployment evaluates the new model on mirrored live traffic without impacting user responses.'
       },
@@ -2448,12 +2500,12 @@
         keywords: ['synchronous Python web endpoint', 'worker threads stay blocked', 'external LLM API'],
         instantClue: 'Blocked threads waiting on external network I/O = Async I/O (async/await) + timeouts/fallbacks.',
         options: [
-          { en: 'Refactor to non-blocking asynchronous I/O (async/await) with explicit timeouts and fallback handling.', ar: 'إعادة هيكلة الواجهة لتعمل بـ Async I/O غير المحجوب (async/await) مع تحديد Timeout ومسار بديل.' },
           { en: 'Set LLM temperature to 0', ar: 'ضبط درجة حرارة النموذج على 0' },
           { en: 'Convert all floats to strings', ar: 'تحويل جميع الأرقام العشرية إلى نصوص' },
-          { en: 'Remove authentication headers', ar: 'إزالة ترويسات المصادقة' }
+          { en: 'Remove authentication headers', ar: 'إزالة ترويسات المصادقة' },
+          { en: 'Refactor to non-blocking asynchronous I/O (async/await) with explicit timeouts and fallback handling.', ar: 'إعادة هيكلة الواجهة لتعمل بـ Async I/O غير المحجوب (async/await) مع تحديد Timeout ومسار بديل.' }
         ],
-        correct: 0,
+        correct: 3,
         explanationAr: 'استخدام async/await يمنع حجب الخيوط أثناء انتظار استدعاءات الشبكة الخارجية، ومع ضبط Timeout و Fallback تبقى الخدمة مستقرة وقت الذروة.',
         explanationEn: 'Non-blocking async/await prevents thread blocking during external I/O waits, while timeouts and fallbacks preserve stability.'
       },
@@ -2555,7 +2607,6 @@
       return {
         completedLessons: [],
         completedTasks: [],
-        checkedFinalItems: [],
         answeredQuestions: {},
         mistakeQueue: [],
         masteredTerms: [],
@@ -2674,7 +2725,7 @@
       document.getElementById('btn-copy-invite').textContent = t.copyBtn;
 
       const navContainer = document.getElementById('sidebar-nav');
-      const tabKeys = ['dashboard', 'aifundamentals', 'curriculum', 'scenarios', 'keywords', 'deployment', 'exams', 'glossary', 'finalreview', 'progress'];
+      const tabKeys = ['dashboard', 'curriculum', 'aifundamentals', 'glossary', 'scenarios', 'keywords', 'deployment', 'exams', 'finalreview', 'progress'];
       navContainer.innerHTML = tabKeys.map(k => `
         <button type="button" class="nav-btn ${activeTab === k ? 'active' : ''}" data-tab="${k}" onclick="switchTab('${k}')">
           ${t.nav[k]}
@@ -2719,7 +2770,6 @@
       currentUser = userObj;
       Storage.set('aiea_active_user', userObj);
       userProgress = Object.assign(defaultProgress(), Storage.get('aiea_prog_' + userObj.username, {}));
-      if (!Array.isArray(userProgress.checkedFinalItems)) userProgress.checkedFinalItems = [];
       closeMobileSidebar();
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
@@ -2803,13 +2853,10 @@
       const avgExam = userProgress.examHistory.length > 0
         ? Math.round(userProgress.examHistory.reduce((s, e) => s + e.score, 0) / userProgress.examHistory.length)
         : 0;
-      const totalFinalItems = FINAL_REVIEW_CHECKLIST.reduce((s, g) => s + g.items.length, 0);
-      const checkedFinal = (userProgress.checkedFinalItems || []).length;
       const overall = Math.round((
-        (doneLessons / totalLessons) * 0.4 +
-        (userProgress.masteredTerms.length / GLOSSARY_TERMS.length) * 0.15 +
-        Math.min(1, totalAns / 15) * 0.25 +
-        (checkedFinal / totalFinalItems) * 0.2
+        (doneLessons / totalLessons) * 0.45 +
+        (userProgress.masteredTerms.length / GLOSSARY_TERMS.length) * 0.2 +
+        Math.min(1, totalAns / 15) * 0.35
       ) * 100);
       return { totalLessons, doneLessons, totalAns, correctAns, accuracy, avgExam, overall };
     }
@@ -2930,7 +2977,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // NEW VIEW: AI FUNDAMENTALS FOR BEGINNERS
+    // VIEW: AI FUNDAMENTALS FOR BEGINNERS
     // -------------------------------------------------------------------------
     function renderAiFundamentals() {
       const t = T();
@@ -2945,8 +2992,8 @@
                   : 'شرح مختصر وواضح يثبّت المعلومة عبر تشبيه يومي ومفتاح حل سريع قبل الدخول في السيناريوهات المركّبة.'}
               </p>
             </div>
-            <button type="button" class="btn-primary" onclick="switchTab('scenarios');">
-              ${languageMode === 'en' ? 'Test on Real Scenarios →' : 'اختبر نفسك في السيناريوهات ←'}
+            <button type="button" class="btn-primary" onclick="switchTab('curriculum');">
+              ${languageMode === 'en' ? 'Go to Curriculum →' : 'الانتقال إلى المناهج ←'}
             </button>
           </div>
 
@@ -2979,60 +3026,58 @@
     }
 
     // -------------------------------------------------------------------------
-    // NEW VIEW: FINAL REVIEW CHECKLIST
+    // VIEW: FINAL REVIEW SUMMARY (ALL DOMAINS + ALL GLOSSARY TERMS)
     // -------------------------------------------------------------------------
-    function toggleFinalReviewItem(itemId) {
-      if (!Array.isArray(userProgress.checkedFinalItems)) userProgress.checkedFinalItems = [];
-      const idx = userProgress.checkedFinalItems.indexOf(itemId);
-      if (idx >= 0) userProgress.checkedFinalItems.splice(idx, 1);
-      else userProgress.checkedFinalItems.push(itemId);
-      saveProgress();
-      renderView();
-    }
-
     function renderFinalReview() {
       const t = T();
-      const checked = Array.isArray(userProgress.checkedFinalItems) ? userProgress.checkedFinalItems : [];
-      const totalItems = FINAL_REVIEW_CHECKLIST.reduce((s, g) => s + g.items.length, 0);
-      const pct = totalItems > 0 ? Math.round((checked.length / totalItems) * 100) : 0;
-
       return `
-        <div style="max-width: 920px; margin: 0 auto;">
+        <div style="max-width: 980px; margin: 0 auto;">
           <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <div>
-                <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.finalreview}</h2>
-                <p style="font-size: 0.84rem; color: var(--muted);">
-                  ${languageMode === 'en'
-                    ? 'Final pre-exam verification checklist covering scenario pacing, common traps, and exam-day readiness.'
-                    : 'قائمة تحقق نهائية قبل الاختبار تغطي قراءة السيناريوهات، أبرز فخاخ الاختبار، واستعداد يوم الاختبار.'}
-                </p>
-              </div>
-              <span class="badge">${checked.length} / ${totalItems} (${pct}%)</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width: ${pct}%;"></div>
-            </div>
+            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">${t.nav.finalreview}</h2>
+            <p style="font-size: 0.85rem; color: var(--muted);">
+              ${languageMode === 'en'
+                ? 'Final pre-exam summary covering all 7 domains, their exam weights, core rules, and essential technical terms in one place.'
+                : 'ملخص نهائي شامل لجميع المحاور السبعة وأوزانها وأبرز قواعد الحل مع ملخص المصطلحات التقنية في صفحة واحدة.'}
+            </p>
           </div>
 
-          ${FINAL_REVIEW_CHECKLIST.map(group => {
-            const groupTitle = languageMode === 'en' ? group.catEn : group.catAr;
-            return `
-              <div class="card">
-                <h3 style="font-size: 1.02rem; font-weight: 900; color: var(--primary); margin-bottom: 12px;">${escapeHtml(groupTitle)}</h3>
-                ${group.items.map(item => {
-                  const isChecked = checked.includes(item.id);
-                  const text = languageMode === 'en' ? item.en : (languageMode === 'ar' ? item.ar : `${item.ar} — ${item.en}`);
-                  return `
-                    <button type="button" class="option-btn ${isChecked ? 'correct' : ''}" style="width: 100%; margin-bottom: 9px;" onclick="toggleFinalReviewItem('${item.id}')">
-                      <span style="font-size: 1rem; line-height: 1.4;">${isChecked ? '✅' : '⬜'}</span>
-                      <span style="font-size: 0.88rem; ${isChecked ? 'text-decoration: line-through; opacity: 0.78;' : ''}">${escapeHtml(text)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            `;
-          }).join('')}
+          <div class="card">
+            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--primary); margin-bottom: 12px;">
+              ${languageMode === 'en' ? '1. All 7 Exam Domains Summary' : '1. ملخص المحاور السبعة للاختبار'}
+            </h3>
+            ${FINAL_DOMAINS_SUMMARY.map(d => {
+              const title = languageMode === 'en' ? d.titleEn : (languageMode === 'ar' ? d.titleAr : `${d.titleAr} — ${d.titleEn}`);
+              const body = languageMode === 'en' ? d.summaryEn : d.summaryAr;
+              return `
+                <div class="detail-list-item" style="margin-bottom: 12px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                    <strong style="color: var(--primary); font-size: 0.96rem;">${escapeHtml(title)}</strong>
+                    <span class="badge">${d.code} • ${d.weight}</span>
+                  </div>
+                  <p style="font-size: 0.88rem; margin-bottom: 8px;">${escapeHtml(body)}</p>
+                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(d.keyAr)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--accent); margin-bottom: 12px;">
+              ${languageMode === 'en' ? '2. Core Technical Glossary Summary' : '2. ملخص المصطلحات التقنية الأساسية'}
+            </h3>
+            <div class="grid-2">
+              ${GLOSSARY_TERMS.map(term => {
+                const head = languageMode === 'en' ? term.en : (languageMode === 'ar' ? term.ar : `${term.en} — ${term.ar}`);
+                const desc = languageMode === 'en' ? term.descEn : term.descAr;
+                return `
+                  <div class="detail-list-item" style="margin-bottom: 0;">
+                    <div style="font-weight: 900; color: var(--primary); font-size: 0.9rem; margin-bottom: 4px;">${escapeHtml(head)}</div>
+                    <div style="font-size: 0.84rem; color: var(--muted);">${escapeHtml(desc)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
         </div>
       `;
     }
@@ -3074,13 +3119,16 @@
 
       return `
         <div class="hero-banner">
-          <div style="max-width: 750px;">
+          <div style="max-width: 760px;">
             <div style="font-size: 0.78rem; font-weight: 800; color: #5eead4;">${escapeHtml(currentUser.displayName)} • ${t.heroTag}</div>
             <h1 style="font-size: 1.55rem; font-weight: 900; margin: 6px 0;">${t.heroTitle}</h1>
-            <p style="font-size: 0.88rem; color: #ccfbf1; margin-bottom: 14px;">${t.heroDesc}</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" onclick="switchTab('aifundamentals');">${t.startFirstLesson}</button>
-              <button type="button" class="btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border: none;" onclick="switchTab('scenarios');">${t.practiceScenarios}</button>
+            <p style="font-size: 0.88rem; color: #ccfbf1;">${t.heroDesc}</p>
+            <div class="hero-actions-stack">
+              <button type="button" class="btn-primary" onclick="switchTab('curriculum');">${t.startCurriculum}</button>
+              <div class="hero-sub-row">
+                <button type="button" class="btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border: none;" onclick="switchTab('aifundamentals');">${t.startFundamentals}</button>
+                <button type="button" class="btn-secondary" style="background: rgba(255,255,255,0.14); color: #fff; border: none;" onclick="switchTab('glossary');">${t.startGlossary}</button>
+              </div>
             </div>
           </div>
         </div>
