@@ -1250,59 +1250,146 @@
     }
 
     // =========================================================================
-    // 5. UNIFIED SINGLE-VOICE AUDIO ENGINE
+    // 5. RELIABLE UNIFIED AUDIO ENGINE (ARABIC + ENGLISH)
     // =========================================================================
     let lockedArVoice = null;
     let lockedEnVoice = null;
+    let activeSpeechId = 0;
+    let speechChunks = [];
+    let speechChunkIndex = 0;
+    let activeUtterance = null;
 
     function pickVoices() {
       if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
+      const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return;
-      if (!lockedArVoice) {
-        lockedArVoice = voices.find(v => v.lang.toLowerCase().startsWith('ar') && (v.name.includes('Google') || v.name.includes('Salma') || v.name.includes('Laila')))
-          || voices.find(v => v.lang.toLowerCase().startsWith('ar')) || null;
-      }
-      if (!lockedEnVoice) {
-        lockedEnVoice = voices.find(v => v.lang.toLowerCase().startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Aria')))
-          || voices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
-      }
+
+      // Prefer a Saudi Arabic voice when the device provides one; otherwise use
+      // the best Arabic voice installed on the user's browser/device.
+      lockedArVoice = voices.find(v => /^ar-SA/i.test(v.lang) && /google/i.test(v.name))
+        || voices.find(v => /^ar-SA/i.test(v.lang))
+        || voices.find(v => /^ar/i.test(v.lang) && /google/i.test(v.name))
+        || voices.find(v => /^ar/i.test(v.lang)) || null;
+      lockedEnVoice = voices.find(v => /^en-US/i.test(v.lang) && /google|samantha|aria/i.test(v.name))
+        || voices.find(v => /^en-US/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang)) || null;
     }
 
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = pickVoices;
+      window.speechSynthesis.addEventListener
+        ? window.speechSynthesis.addEventListener('voiceschanged', pickVoices)
+        : (window.speechSynthesis.onvoiceschanged = pickVoices);
       pickVoices();
+    }
+
+    // Split long lessons into short sentence groups. This avoids a common
+    // browser/mobile issue where a single long utterance stops part-way through.
+    function splitSpeechText(value, maxLength = 180) {
+      const text = String(value || '').replace(/\s+/g, ' ').trim();
+      if (!text) return [];
+      const sentences = text.match(/[^.!?؟。]+[.!?؟。]*/g) || [text];
+      const chunks = [];
+      let part = '';
+      sentences.forEach(sentence => {
+        sentence = sentence.trim();
+        if (!sentence) return;
+        if ((part + ' ' + sentence).trim().length <= maxLength) {
+          part = (part + ' ' + sentence).trim();
+        } else {
+          if (part) chunks.push(part);
+          while (sentence.length > maxLength) {
+            let cut = sentence.lastIndexOf(' ', maxLength);
+            if (cut < 40) cut = maxLength;
+            chunks.push(sentence.slice(0, cut).trim());
+            sentence = sentence.slice(cut).trim();
+          }
+          part = sentence;
+        }
+      });
+      if (part) chunks.push(part);
+      return chunks;
+    }
+
+    function speakNextChunk(speechId, language, box) {
+      if (speechId !== activeSpeechId) return;
+      if (speechChunkIndex >= speechChunks.length) {
+        activeUtterance = null;
+        box.classList.add('hidden');
+        return;
+      }
+
+      pickVoices();
+      const utterance = new SpeechSynthesisUtterance(speechChunks[speechChunkIndex]);
+      activeUtterance = utterance; // Keep a strong reference on mobile browsers.
+      utterance.lang = language;
+      utterance.rate = 0.96;  // Natural, conversational pace (not rushed or drawn out).
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      if (language.toLowerCase().startsWith('ar') && lockedArVoice) utterance.voice = lockedArVoice;
+      if (language.toLowerCase().startsWith('en') && lockedEnVoice) utterance.voice = lockedEnVoice;
+
+      utterance.onend = () => {
+        if (speechId !== activeSpeechId) return;
+        speechChunkIndex++;
+        speakNextChunk(speechId, language, box);
+      };
+      utterance.onerror = (event) => {
+        if (speechId !== activeSpeechId || event.error === 'canceled' || event.error === 'interrupted') return;
+        activeUtterance = null;
+        box.classList.add('hidden');
+        if (typeof showToast === 'function') {
+          showToast('تعذر تشغيل الصوت. جرّبي فتح الصفحة في Chrome والتأكد من رفع صوت الجهاز.');
+        }
+      };
+      window.speechSynthesis.speak(utterance);
     }
 
     function speakUnified(text, lang, title) {
       const box = document.getElementById('floating-audio');
       const titleEl = document.getElementById('floating-audio-title');
+      if (!box || !titleEl) return;
       titleEl.textContent = title || 'المدرب الصوتي الموحد';
+
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        box.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('المتصفح لا يدعم القراءة الصوتية. افتحي المنصة في Chrome أو Safari.');
+        return;
+      }
+
+      const chunks = splitSpeechText(text);
+      if (!chunks.length) return;
+      activeSpeechId++;
+      const thisSpeechId = activeSpeechId;
+      speechChunks = chunks;
+      speechChunkIndex = 0;
+      activeUtterance = null;
       box.classList.remove('hidden');
 
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          pickVoices();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = lang || 'ar-SA';
-          utter.rate = 0.95;
-          if ((lang || 'ar-SA').startsWith('ar') && lockedArVoice) utter.voice = lockedArVoice;
-          if ((lang || 'ar-SA').startsWith('en') && lockedEnVoice) utter.voice = lockedEnVoice;
-          utter.onend = () => box.classList.add('hidden');
-          utter.onerror = () => setTimeout(() => box.classList.add('hidden'), 3000);
-          window.speechSynthesis.speak(utter);
-          return;
-        } catch (e) { /* Fallback below */ }
+      try {
+        window.speechSynthesis.cancel();
+        // Resume engines that were left paused by the browser, then start speech.
+        window.speechSynthesis.resume();
+        pickVoices();
+        speakNextChunk(thisSpeechId, lang || 'ar-SA', box);
+      } catch (error) {
+        box.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('لم يتمكن المتصفح من تشغيل الصوت. حدّثي الصفحة ثم حاولي مجدداً.');
       }
-      setTimeout(() => box.classList.add('hidden'), 3500);
     }
 
     function stopSpeech() {
+      activeSpeechId++;
+      speechChunks = [];
+      speechChunkIndex = 0;
+      activeUtterance = null;
       if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.resume();
+        } catch (e) {}
       }
-      document.getElementById('floating-audio').classList.add('hidden');
+      const box = document.getElementById('floating-audio');
+      if (box) box.classList.add('hidden');
     }
 
     // =========================================================================
@@ -1809,286 +1896,4 @@
               </button>
             ` : `
               <div class="ar-box" style="margin-top: 12px;">
-                <strong>${scChoice === sc.correct ? '🎉 إجابة صحيحة! أحسنتِ' : '❌ إجابة خاطئة — أضيفت لقائمة المراجعة'}</strong>
-                <p style="margin: 6px 0 10px;">${sc.explanation}</p>
-                <button type="button" class="btn-accent" onclick="scenarioIdx++; scChoice=null; scSubmitted=false; renderView();">السيناريو التالي ←</button>
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 4: KEYWORD CHEAT-SHEET
-    // -------------------------------------------------------------------------
-    let kwSearch = '';
-    function renderKeywords() {
-      const list = KEYWORD_CHEAT_SHEET.filter(k => !kwSearch || k.kw.toLowerCase().includes(kwSearch.toLowerCase()) || k.ar.includes(kwSearch) || k.ans.includes(kwSearch));
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">🔑 دليل مفاتيح الحل السريع (حل السؤال الإنجليزي في 5 ثوانٍ)</h2>
-        <input type="text" value="${escapeHtml(kwSearch)}" oninput="kwSearch=this.value; renderView();" placeholder="ابحثي عن كلمة مفتاحية مثل Shadow أو Leakage أو Quantization..." style="margin-bottom: 16px;" />
-        <div class="grid-2">
-          ${list.map(k => `
-            <div class="card" style="margin:0;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span class="badge">${k.domain}</span>
-                <button type="button" class="btn-secondary" style="padding: 4px 8px; font-size: 0.72rem;" onclick="speakUnified(${JSON.stringify(k.ar + '. الإجابة المباشرة هي: ' + k.ans)}, 'ar-SA', 'مفتاح الحل')">🔊 اسمع</button>
-              </div>
-              <div class="clue-box" style="direction: ltr; text-align: left; font-family: monospace; margin-bottom: 8px;">🔑 ${k.kw}</div>
-              <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 6px;">${k.ar}</div>
-              <div style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">➔ ${k.ans}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 5: DEPLOYMENT MASTERCLASS
-    // -------------------------------------------------------------------------
-    function renderDeployment() {
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 14px;">🚀 ماستر كلاس النشر و MLOps / LLMOps (18.0%)</h2>
-        <div class="grid-2">
-          ${DEPLOYMENT_TOPICS.map(t => `
-            <div class="card" style="margin:0;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <strong style="color: var(--primary); direction: ltr;">${t.title}</strong>
-                <button type="button" class="btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="speakUnified(${JSON.stringify(t.audio)}, 'ar-SA', ${JSON.stringify(t.title)})">🔊 استمع</button>
-              </div>
-              <p style="font-size: 0.88rem;">${t.desc}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 6: EXAM SIMULATOR
-    // -------------------------------------------------------------------------
-    function renderExams() {
-      if (examState.status === 'setup') {
-        return `
-          <div class="card" style="max-width: 720px; margin: 0 auto;">
-            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">🏆 محاكي الاختبارات الشامل (140 سؤالاً / 3.5 ساعات)</h2>
-            <div class="grid-2" style="margin-bottom: 14px;">
-              <button type="button" class="card" style="margin:0; text-align: right; ${examState.type === 'full' ? 'border-color: var(--primary); background: var(--primary-soft);' : ''}" onclick="examState.type='full'; examState.count=140; examState.mins=210; renderView();">
-                <strong>الاختبار الشامل الرسمي</strong>
-                <div style="font-size: 0.8rem; color: var(--muted);">140 سؤالاً موزوناً — 210 دقيقة</div>
-              </button>
-              <button type="button" class="card" style="margin:0; text-align: right; ${examState.type === 'domain' ? 'border-color: var(--accent); background: var(--accent-soft);' : ''}" onclick="examState.type='domain'; examState.count=15; examState.mins=25; renderView();">
-                <strong>اختبار مجال محدد</strong>
-                <div style="font-size: 0.8rem; color: var(--muted);">15 – 20 سؤالاً مركّزاً</div>
-              </button>
-            </div>
-
-            ${examState.type === 'domain' ? `
-              <div class="form-group">
-                <label>اختاري المجال:</label>
-                <select onchange="examState.domainId=this.value;">
-                  ${DOMAINS.map(d => `<option value="${d.id}" ${examState.domainId === d.id ? 'selected' : ''}>${d.code}: ${d.titleAr}</option>`).join('')}
-                </select>
-              </div>
-            ` : ''}
-
-            <div class="grid-2" style="margin-bottom: 16px;">
-              <div class="form-group" style="margin:0;">
-                <label>عدد الأسئلة (قابل للتعديل):</label>
-                <input type="number" min="5" max="200" value="${examState.count}" onchange="examState.count=Math.max(5, Number(this.value));" />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label>مدة الاختبار بالدقائق:</label>
-                <input type="number" min="5" max="300" value="${examState.mins}" onchange="examState.mins=Math.max(5, Number(this.value));" />
-              </div>
-            </div>
-
-            <button type="button" class="btn-primary" style="width: 100%;" onclick="startExam()">بدء الاختبار الآن</button>
-          </div>
-        `;
-      }
-
-      if (examState.status === 'running') {
-        const q = examState.questions[examState.idx];
-        const m = Math.floor(examState.secLeft / 60);
-        const s = examState.secLeft % 60;
-        return `
-          <div style="max-width: 900px; margin: 0 auto;">
-            <div class="card" style="background: #0f172a; color: #fff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <strong>سؤال ${examState.idx + 1} / ${examState.questions.length} • الوقت المتبقي: ${m}:${String(s).padStart(2, '0')}</strong>
-              <button type="button" class="btn-primary" onclick="finishExam()">تسليم الاختبار وعرض التقرير</button>
-            </div>
-
-            <div class="card">
-              <div class="en-box">${highlightKeywords(q.questionEn, q.keywords)}</div>
-              ${!englishMode ? `<div class="ar-box">${q.questionAr}</div>` : ''}
-              ${q.options.map((opt, idx) => `
-                <button type="button" class="option-btn ${examState.answers[examState.idx] === idx ? 'selected' : ''}" onclick="examState.answers[examState.idx]=${idx}; renderView();">
-                  <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                  <div style="flex: 1;">
-                    <div style="direction: ltr; text-align: left; font-weight: 700;">${opt.en}</div>
-                    ${!englishMode ? `<div style="font-size: 0.82rem; color: var(--muted);">${opt.ar}</div>` : ''}
-                  </div>
-                </button>
-              `).join('')}
-
-              <div style="display: flex; justify-content: space-between; margin-top: 12px;">
-                <button type="button" class="btn-secondary" ${examState.idx === 0 ? 'disabled' : ''} onclick="examState.idx--; renderView();">→ السابق</button>
-                <button type="button" class="btn-accent" ${examState.idx >= examState.questions.length - 1 ? 'disabled' : ''} onclick="examState.idx++; renderView();">التالي ←</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="card" style="max-width: 720px; margin: 0 auto; text-align: center;">
-          <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);">${examState.report.score}%</div>
-          <h3 style="font-weight: 900; margin: 8px 0;">${examState.report.title}</h3>
-          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
-            أجبتِ بشكل صحيح على ${examState.report.correct} من أصل ${examState.report.total} سؤالاً.
-          </p>
-          <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary); margin-bottom: 16px;">${COPYRIGHT_TEXT}</div>
-          <button type="button" class="btn-primary" onclick="examState.status='setup'; renderView();">بدء اختبار جديد</button>
-        </div>
-      `;
-    }
-
-    function startExam() {
-      const pool = examState.type === 'domain'
-        ? SCENARIO_BANK.filter(s => s.domainId === examState.domainId)
-        : SCENARIO_BANK;
-      const src = pool.length ? pool : SCENARIO_BANK;
-      const qs = [];
-      for (let i = 0; i < examState.count; i++) qs.push(src[i % src.length]);
-      examState.questions = qs;
-      examState.answers = {};
-      examState.idx = 0;
-      examState.secLeft = examState.mins * 60;
-      examState.status = 'running';
-      if (examState.timer) clearInterval(examState.timer);
-      examState.timer = setInterval(() => {
-        if (examState.secLeft <= 1) finishExam();
-        else { examState.secLeft--; renderView(); }
-      }, 1000);
-      renderView();
-    }
-
-    function finishExam() {
-      if (examState.timer) clearInterval(examState.timer);
-      let correct = 0;
-      examState.questions.forEach((q, i) => {
-        const ok = examState.answers[i] === q.correct;
-        if (ok) correct++;
-        if (examState.answers[i] !== undefined) recordAnswer(q.id + '-' + i, q.domainId, ok);
-      });
-      const score = Math.round((correct / examState.questions.length) * 100);
-      const rep = { title: examState.type === 'full' ? 'محاكاة SDAIA الشاملة (' + examState.questions.length + ' سؤال)' : 'اختبار مجال ' + examState.domainId, score, correct, total: examState.questions.length };
-      userProgress.examHistory.unshift(rep);
-      saveProgress();
-      examState.report = rep;
-      examState.status = 'report';
-      renderView();
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 7: GLOSSARY
-    // -------------------------------------------------------------------------
-    let glossSearch = '';
-    function renderGlossary() {
-      const list = GLOSSARY_TERMS.filter(t => !glossSearch || t.en.toLowerCase().includes(glossSearch.toLowerCase()) || t.ar.includes(glossSearch) || t.desc.includes(glossSearch));
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">📖 قاموس المصطلحات التقنية (${userProgress.masteredTerms.length}/${GLOSSARY_TERMS.length} متقن)</h2>
-        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="ابحثي عن مصطلح بالعربية أو الإنجليزية..." style="margin-bottom: 16px;" />
-        <div class="grid-2">
-          ${list.map(t => {
-            const done = userProgress.masteredTerms.includes(t.id);
-            return `
-              <div class="card" style="margin:0;">
-                <div style="display: flex; justify-content: space-between; align-items: center; direction: ltr;">
-                  <strong style="color: var(--accent);">${t.en}</strong>
-                  <button type="button" class="btn-secondary" style="padding: 4px 8px; font-size: 0.72rem;" onclick="speakUnified(${JSON.stringify(t.en)}, 'en-US', ${JSON.stringify(t.en)})">🔊 نطق</button>
-                </div>
-                <div style="font-weight: 800; margin: 4px 0;">${t.ar} (${t.phonetic})</div>
-                <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">${t.desc}</p>
-                <button type="button" class="${done ? 'btn-primary' : 'btn-secondary'}" style="font-size: 0.78rem;" onclick="toggleTermMastered('${t.id}')">
-                  ${done ? 'متقن ✓' : 'تحديد كمتقن'}
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function toggleTermMastered(id) {
-      const idx = userProgress.masteredTerms.indexOf(id);
-      if (idx >= 0) userProgress.masteredTerms.splice(idx, 1);
-      else userProgress.masteredTerms.push(id);
-      saveProgress();
-      renderView();
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 8: PROGRESS & BACKUP
-    // -------------------------------------------------------------------------
-    function renderProgress() {
-      return `
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <div>
-              <h2 style="font-size: 1.35rem; font-weight: 900;">📈 متابعة التقدم والحفظ التلقائي</h2>
-              <div style="font-size: 0.82rem; color: var(--muted);">الحساب النشط: <strong>${escapeHtml(currentUser.displayName)}</strong> • يتم حفظ تقدمكِ تلقائياً بعد كل خطوة</div>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" onclick="exportProgressJson()">تصدير نسخة احتياطية JSON</button>
-              <button type="button" class="btn-secondary" style="color: var(--danger);" onclick="resetUserProgress()">تصفير التقدم</button>
-            </div>
-          </div>
-
-          ${DOMAINS.map(d => {
-            const done = d.lessons.filter(l => userProgress.completedLessons.includes(l.id)).length;
-            const pct = Math.round((done / d.lessons.length) * 100);
-            return `
-              <div style="margin-bottom: 12px;">
-                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800;">
-                  <span>${d.code}: ${d.titleAr} (${d.weight})</span>
-                  <span>${pct}%</span>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function exportProgressJson() {
-      const blob = new Blob([JSON.stringify(userProgress, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'AI-Engineer-Academy-' + currentUser.username + '.json';
-      a.click();
-    }
-
-    function resetUserProgress() {
-      userProgress = defaultProgress();
-      saveProgress();
-      renderView();
-      showToast('تم تصفير التقدم.');
-    }
-
-    // =========================================================================
-    // 8. BOOTSTRAP ON WINDOW LOAD
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      if (Storage.get('aiea_dark', true)) {
-        document.documentElement.classList.add('dark');
-      }
-      if (currentUser && currentUser.username) {
-        loginSuccess(currentUser);
-      }
-    });
-  </script>
-</body>
-</html>
+         
