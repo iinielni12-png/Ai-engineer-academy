@@ -2448,7 +2448,13 @@
     let selectedDomainId = 'd1';
     let selectedLessonId = null;
     let studyDurationDays = Storage.get('aiea_study_days', 7);
-    let studyStartDate = Storage.get('aiea_start_date', '2026-11-28');
+    function fmtDate(d) {
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+    function todayStr() { return fmtDate(new Date()); }
+    // البداية تلقائية حسب تاريخ الجهاز ما لم يحدد المستخدم تاريخاً بنفسه
+    let studyStartDate = Storage.get('aiea_start_date', null) || todayStr();
     let selectedDayIdx = 0;
     let scenarioIdx = 0;
     let scenarioFilter = 'ALL';
@@ -2572,9 +2578,31 @@
     }
 
     function setStartToday() {
-      const d = new Date();
-      const p = n => String(n).padStart(2, '0');
-      setStudyStartDate(`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`);
+      Storage.remove('aiea_start_date');
+      studyStartDate = todayStr();
+      selectedDayIdx = 0;
+      renderView();
+      showToast(languageMode === 'en' ? 'Start date set to automatic (today).' : 'البداية الآن تلقائية حسب تاريخ جهازك.');
+    }
+
+    function endDateStr() {
+      const sp = String(studyStartDate).split('-').map(Number);
+      const d = new Date(sp[0], (sp[1] || 1) - 1, (sp[2] || 1) + studyDurationDays - 1);
+      return fmtDate(d);
+    }
+
+    function setStudyEndDate(val) {
+      if (!val) return;
+      const a = String(studyStartDate).split('-').map(Number);
+      const b = String(val).split('-').map(Number);
+      const diff = Math.round((new Date(b[0], b[1] - 1, b[2]) - new Date(a[0], a[1] - 1, a[2])) / 86400000) + 1;
+      if (diff < 1) {
+        renderView();
+        showToast(languageMode === 'en' ? 'End date must be on or after the start date.' : 'يجب أن يكون يوم النهاية بعد يوم البداية أو نفسه.');
+        return;
+      }
+      if (diff > 60) showToast(languageMode === 'en' ? 'Maximum is 60 days; end date adjusted.' : 'الحد الأقصى 60 يوماً، تم ضبط يوم النهاية.');
+      setStudyDurationDays(Math.min(60, diff));
     }
 
     function setStudyDurationDays(val) {
@@ -3400,7 +3428,7 @@
               <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${languageMode === 'en' ? 'Study start date:' : 'اليوم اللي تبدئين منه:'}</label>
               <div style="display: flex; gap: 6px;">
                 <input type="date" value="${studyStartDate}" onchange="setStudyStartDate(this.value)" />
-                <button type="button" class="btn-accent" style="white-space: nowrap; padding: 6px 12px;" onclick="setStartToday()">${languageMode === 'en' ? 'Today' : 'اليوم'}</button>
+                <button type="button" class="btn-accent" style="white-space: nowrap; padding: 6px 12px;" onclick="setStartToday()">${languageMode === 'en' ? 'Auto (today)' : 'تلقائي (اليوم)'}</button></div><div style="margin-top: 8px;"><label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${languageMode === 'en' ? 'Study end date:' : 'اليوم اللي تنتهين فيه:'}</label><input type="date" min="${studyStartDate}" value="${endDateStr()}" onchange="setStudyEndDate(this.value)" /></div><div>
               </div>
             </div>
           </div>
@@ -3526,6 +3554,12 @@
       });
       return s + '</svg>';
     }
+    let genShowOrig = false, genLastLesson = null;
+    function cutTxt(s, n) {
+      s = String(s || '');
+      if (s.length <= n) return s;
+      return s.slice(0, n).replace(/\s+\S*$/, '') + '…';
+    }
     function bi(o) {
       if (!o) return '';
       if (languageMode === 'en') return `<div>${escapeHtml(o.en)}</div>`;
@@ -3534,6 +3568,7 @@
     }
     function renderGenLesson(dom, lesson) {
       const t = T(), en = languageMode === 'en', ar = languageMode === 'ar';
+      if (genLastLesson !== lesson.id) { genLastLesson = lesson.id; genShowOrig = false; }
       const flat = getAllLessonsFlat();
       const flatPos = flat.findIndex(x => x.lesson.id === lesson.id) + 1;
       const isDone = userProgress.completedLessons.includes(lesson.id);
@@ -3571,20 +3606,19 @@
           <span class="badge">${en ? `Lesson ${flatPos} of ${flat.length}` : `الدرس ${flatPos} من ${flat.length}`}</span></div>
           <h2 style="font-size:1.3rem;font-weight:900;margin-top:10px;">${escapeHtml(title)}</h2></div>
 
-        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:10px;"><span class="lesson-section-num">1</span>${en ? 'Original Explanation' : 'الشرح الأصلي'}</h3>
-          ${lesson.rows.map(r => {
+        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:8px;">${en ? '⚡ The Gist' : '⚡ الخلاصة بسرعة'}</h3>
+          ${lesson.mn ? `<div class="lx-mn" style="margin:0 0 10px;">💡 ${en ? 'Memory trick:' : 'حيلة للتذكر:'} ${bi(lesson.mn)}</div>` : ''}
+          ${lesson.simple.map((s, i) => `<div style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--border);"><span class="lesson-section-num" style="flex-shrink:0;width:24px;height:24px;font-size:.76rem;margin:0;">${i + 1}</span><div style="font-size:.88rem;line-height:1.7;"><strong style="color:var(--primary);unicode-bidi:plaintext;">${escapeHtml(s.k)}</strong> — ${escapeHtml(cutTxt(s.v, 80))}</div></div>`).join('')}
+          ${lesson.trap ? `<div class="lx-trap">⚠️ ${en ? 'Exam trap:' : 'فخ الاختبار:'} ${bi(lesson.trap)}</div>` : ''}</div>
+
+        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:4px;">${en ? '🖼️ Quick Diagram' : '🖼️ رسم يثبّت الفكرة'}</h3>${genSvg(lesson.labels)}</div>
+
+        <div class="card"><button type="button" class="btn-secondary" style="width:100%;" onclick="genShowOrig=!genShowOrig; renderView();">${genShowOrig ? (en ? 'Hide original text ▲' : 'إخفاء الشرح الأصلي ▲') : (en ? '📖 Show full original text ▼' : '📖 عرض الشرح الأصلي كاملاً ▼')}</button>
+          ${genShowOrig ? `<div style="margin-top:12px;">${lesson.rows.map(r => {
             const enBox = r.en ? `<div class="en-box" style="margin-bottom:6px;">${escapeHtml(r.en)}</div>` : '';
             const arBox = `<div class="ar-box">${escapeHtml(r.ar)}</div>`;
             return `<div class="detail-list-item">${en ? (enBox || arBox) : (ar ? arBox : enBox + arBox)}</div>`;
-          }).join('')}</div>
-
-        <div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:8px;"><span class="lesson-section-num">2</span>${en ? 'Simple Summary & Diagram' : 'ملخص مبسّط ورسم توضيحي'}</h3>
-          ${genSvg(lesson.labels)}
-          ${lesson.simple.map((s, i) => `<div class="detail-list-item"><strong style="color:var(--primary);">${i + 1}. ${escapeHtml(s.k)}</strong><div style="font-size:.88rem;margin-top:3px;">${escapeHtml(s.v)}</div></div>`).join('')}</div>
-
-        ${(lesson.mn || lesson.trap) ? `<div class="card"><h3 style="color:var(--primary);font-weight:900;margin-bottom:8px;"><span class="lesson-section-num">3</span>${en ? 'Memory Trick & Exam Trap' : 'حيلة التذكر وفخ الاختبار'}</h3>
-          ${lesson.mn ? `<div class="lx-mn">💡 ${en ? 'Memory trick:' : 'حيلة للتذكر:'} ${bi(lesson.mn)}</div>` : ''}
-          ${lesson.trap ? `<div class="lx-trap">⚠️ ${en ? 'Exam trap:' : 'فخ الاختبار:'} ${bi(lesson.trap)}</div>` : ''}</div>` : ''}
+          }).join('')}</div>` : ''}</div>
 
         ${quizHtml}
         <div class="lesson-next-bar">${back}
