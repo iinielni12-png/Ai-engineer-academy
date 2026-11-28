@@ -4,51 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>AI Engineer Academy | منصة التحضير لشارة مهندس الذكاء الاصطناعي — نورة عايض الشهراني</title>
+  <title>منصة التحضير لشارة مهندس الذكاء الاصطناعي — نورة عايض الشهراني</title>
   <style>
     /* =====================================================================
-       SOFT EYE-COMFORT LIGHT PALETTE (Default) & OPTIONAL DARK MODE
+       AMBER & MOSS PALETTE (#664139, #AFA985, #959EA5)
+       SOFT SURFACES + AUTO SYSTEM THEME + MANUAL OVERRIDE (auto/light/dark)
        ===================================================================== */
-    :root {
-      --bg: #f5f2eb;
-      --surface: #fcfbf7;
-      --surface-2: #ece7dc;
-      --border: #d8d1c2;
-      --text: #1f2933;
-      --muted: #52606d;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --primary-soft: rgba(15, 118, 110, 0.11);
-      --accent: #335c67;
-      --accent-soft: rgba(51, 92, 103, 0.11);
-      --amber: #9c5700;
-      --amber-soft: rgba(217, 119, 6, 0.13);
-      --danger: #9f1239;
-      --danger-soft: rgba(159, 18, 57, 0.1);
-      --success: #166534;
-      --success-soft: rgba(22, 101, 52, 0.11);
-      --shadow: 0 10px 26px -8px rgba(31, 41, 51, 0.08);
+    :root,
+    :root[data-theme="light"] {
+      --bg: #f4f1ea;
+      --surface: #fbf9f5;
+      --surface-2: #eae5da;
+      --border: #d5cfc2;
+      --text: #2b2320;
+      --muted: #5e5852;
+      --primary: #664139;
+      --primary-hover: #52332c;
+      --primary-soft: rgba(102, 65, 57, 0.11);
+      --moss: #7c7758;
+      --moss-bright: #afa985;
+      --moss-soft: rgba(175, 169, 133, 0.24);
+      --slate: #647078;
+      --slate-bright: #959ea5;
+      --slate-soft: rgba(149, 158, 165, 0.22);
+      --danger: #8f2d36;
+      --danger-soft: rgba(143, 45, 54, 0.11);
+      --success: #4a5d3f;
+      --success-soft: rgba(74, 93, 63, 0.14);
+      --shadow: 0 10px 26px -10px rgba(43, 35, 32, 0.1);
     }
 
-    html.dark {
-      --bg: #111827;
-      --surface: #1b2434;
-      --surface-2: #243044;
-      --border: #334155;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --primary: #2dd4bf;
-      --primary-hover: #14b8a6;
-      --primary-soft: rgba(45, 212, 191, 0.14);
-      --accent: #93c5fd;
-      --accent-soft: rgba(147, 197, 253, 0.14);
-      --amber: #fcd34d;
-      --amber-soft: rgba(252, 211, 77, 0.14);
-      --danger: #fda4af;
-      --danger-soft: rgba(253, 164, 175, 0.14);
-      --success: #86efac;
-      --success-soft: rgba(134, 239, 172, 0.14);
-      --shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.45);
+    :root[data-theme="dark"] {
+      --bg: #1c1816;
+      --surface: #26211e;
+      --surface-2: #312b27;
+      --border: #463e38;
+      --text: #ece7de;
+      --muted: #b5aea3;
+      --primary: #cfa093;
+      --primary-hover: #ddb3a7;
+      --primary-soft: rgba(207, 160, 147, 0.16);
+      --moss: #afa985;
+      --moss-bright: #afa985;
+      --moss-soft: rgba(175, 169, 133, 0.16);
+      --slate: #959ea5;
+      --slate-bright: #959ea5;
+      --slate-soft: rgba(149, 158, 165, 0.16);
+      --danger: #e5989b;
+      --danger-soft: rgba(229, 152, 155, 0.15);
+      --success: #b7c49e;
+      --success-soft: rgba(183, 196, 158, 0.15);
+      --shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
     }
 
     *, *::before, *::after {
@@ -65,8 +71,8 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 10% 6%, var(--primary-soft), transparent 36%),
-        radial-gradient(circle at 90% 12%, var(--accent-soft), transparent 38%),
+        radial-gradient(circle at 12% 8%, var(--moss-soft), transparent 36%),
+        radial-gradient(circle at 88% 12%, var(--slate-soft), transparent 38%),
         var(--bg);
       color: var(--text);
       line-height: 1.78;
@@ -122,15 +128,16 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
-      background: var(--primary-soft);
+      background: var(--moss-soft);
       color: var(--primary);
       border: 1px solid var(--border);
       max-width: 100%;
     }
 
     .kw-mark {
-      background: #fef08a;
-      color: #1f2933;
+      background: var(--moss-soft);
+      color: var(--primary);
+      border-bottom: 2px solid var(--moss);
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 800;
@@ -142,27 +149,21 @@
       align-items: center;
       gap: 9px;
       text-decoration: none;
-      background: #fcfbf7;
-      color: #0a66c2;
-      border: 1.5px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--border);
       padding: 7px 14px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.8rem;
-      box-shadow: 0 4px 12px rgba(10, 102, 194, 0.1);
+      box-shadow: 0 4px 12px rgba(102, 65, 57, 0.08);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    html.dark .linkedin-btn {
-      background: #243044;
-      color: #93c5fd;
-      border-color: #3b4d6b;
     }
 
     .linkedin-btn:hover {
       transform: translateY(-1px);
-      border-color: #0a66c2;
-      box-shadow: 0 8px 18px rgba(10, 102, 194, 0.18);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(102, 65, 57, 0.14);
     }
 
     .linkedin-mark {
@@ -172,8 +173,8 @@
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      background: #0a66c2;
-      color: #ffffff;
+      background: var(--primary);
+      color: var(--surface);
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.85rem;
       font-weight: 900;
@@ -195,7 +196,7 @@
       margin: 0 auto;
     }
 
-    .lang-switcher {
+    .switcher-group {
       display: inline-flex;
       align-items: center;
       background: var(--surface-2);
@@ -203,26 +204,27 @@
       border-radius: 14px;
       padding: 3px;
       gap: 3px;
+      flex-wrap: wrap;
     }
 
-    .lang-pill {
-      padding: 6px 11px;
+    .switcher-pill {
+      padding: 6px 10px;
       border-radius: 10px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       background: transparent;
       color: var(--muted);
       white-space: nowrap;
     }
 
-    .lang-pill:hover { color: var(--text); }
-    .lang-pill.active {
+    .switcher-pill:hover { color: var(--text); }
+    .switcher-pill.active {
       background: var(--primary);
-      color: #ffffff;
+      color: #fbf9f5;
     }
-    html.dark .lang-pill.active {
+    :root[data-theme="dark"] .switcher-pill.active {
       background: var(--primary);
-      color: #0f172a;
+      color: #1c1816;
     }
 
     #auth-screen {
@@ -256,8 +258,8 @@
     }
 
     .note-banner {
-      background: var(--amber-soft);
-      border: 1px solid rgba(156, 87, 0, 0.28);
+      background: var(--moss-soft);
+      border: 1px solid rgba(102, 65, 57, 0.24);
       color: var(--text);
       border-radius: 16px;
       padding: 13px 15px;
@@ -272,16 +274,16 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
+      color: #fbf9f5;
       font-weight: 900;
       padding: 10px 18px;
       font-size: 0.88rem;
     }
-    html.dark .btn-primary {
+    :root[data-theme="dark"] .btn-primary {
       background: var(--primary);
-      color: #0f172a;
+      color: #1c1816;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fbf9f5; }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -293,11 +295,15 @@
     .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
 
     .btn-accent {
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--slate);
+      color: #fbf9f5;
       font-weight: 800;
       padding: 8px 14px;
       font-size: 0.82rem;
+    }
+    :root[data-theme="dark"] .btn-accent {
+      background: var(--slate);
+      color: #1c1816;
     }
 
     #app-screen {
@@ -332,7 +338,7 @@
       height: 42px;
       border-radius: 14px;
       background: var(--primary);
-      color: #ffffff;
+      color: #fbf9f5;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -340,7 +346,7 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
-    html.dark .brand-logo { color: #0f172a; }
+    :root[data-theme="dark"] .brand-logo { color: #1c1816; }
 
     .topbar-actions {
       display: flex;
@@ -362,7 +368,7 @@
       position: fixed;
       inset: 0;
       z-index: 38;
-      background: rgba(31, 41, 51, 0.35);
+      background: rgba(43, 35, 32, 0.35);
     }
 
     .sidebar {
@@ -393,12 +399,12 @@
     .nav-btn:hover { background: var(--surface-2); color: var(--text); }
     .nav-btn.active {
       background: var(--primary);
-      color: #ffffff;
+      color: #fbf9f5;
       font-weight: 900;
     }
-    html.dark .nav-btn.active {
+    :root[data-theme="dark"] .nav-btn.active {
       background: var(--primary);
-      color: #0f172a;
+      color: #1c1816;
     }
 
     .main-content {
@@ -417,6 +423,28 @@
       padding: 22px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
+    }
+
+    .domain-module-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .domain-lesson-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
     }
 
     .grid-4 {
@@ -439,7 +467,7 @@
       width: 28px;
       height: 28px;
       border-radius: 9px;
-      background: var(--primary-soft);
+      background: var(--moss-soft);
       color: var(--primary);
       font-weight: 900;
       font-size: 0.84rem;
@@ -465,7 +493,7 @@
     }
 
     .formula-box {
-      background: var(--accent-soft);
+      background: var(--slate-soft);
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
@@ -537,23 +565,19 @@
 
     .cal-cell.active {
       background: var(--primary);
-      color: #ffffff;
+      color: #fbf9f5;
       border-color: var(--primary);
     }
-    html.dark .cal-cell.active { color: #0f172a; }
+    :root[data-theme="dark"] .cal-cell.active { color: #1c1816; }
 
     .hero-banner {
-      background: linear-gradient(125deg, #e7f3f1 0%, #f3efe6 55%, #e6eef2 100%);
+      background: linear-gradient(125deg, var(--moss-soft) 0%, var(--surface) 52%, var(--slate-soft) 100%);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 24px;
       padding: 26px;
       margin-bottom: 20px;
       box-shadow: var(--shadow);
-    }
-    html.dark .hero-banner {
-      background: linear-gradient(125deg, #1e2d3d 0%, #1b2434 60%, #173336 100%);
-      color: var(--text);
     }
 
     .hero-actions-stack {
@@ -589,8 +613,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--slate-soft);
+      color: var(--primary);
       border: 1px solid var(--border);
       padding: 4px 11px;
       border-radius: 999px;
@@ -611,7 +635,7 @@
     }
 
     .ar-box {
-      background: var(--primary-soft);
+      background: var(--moss-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 13px 15px;
@@ -620,8 +644,8 @@
     }
 
     .clue-box {
-      background: var(--amber-soft);
-      border: 1px solid rgba(156, 87, 0, 0.28);
+      background: var(--primary-soft);
+      border: 1px solid rgba(102, 65, 57, 0.25);
       border-radius: 16px;
       padding: 12px 15px;
       font-size: 0.86rem;
@@ -709,7 +733,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 -6px 20px rgba(31, 41, 51, 0.08);
+      box-shadow: 0 -6px 20px rgba(43, 35, 32, 0.08);
     }
 
     .timer-readout {
@@ -737,7 +761,7 @@
       inset-inline-start: 18px;
       z-index: 60;
       background: var(--primary);
-      color: #ffffff;
+      color: #fbf9f5;
       padding: 11px 18px;
       border-radius: 14px;
       font-weight: 800;
@@ -745,13 +769,13 @@
       box-shadow: var(--shadow);
       max-width: calc(100vw - 36px);
     }
-    html.dark .toast { color: #0f172a; }
+    :root[data-theme="dark"] .toast { color: #1c1816; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 55;
-      background: rgba(31, 41, 51, 0.45);
+      background: rgba(43, 35, 32, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -819,12 +843,17 @@
       </div>
 
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <div class="lang-switcher">
-          <button type="button" id="auth-lang-mix" class="lang-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
-          <button type="button" id="auth-lang-ar" class="lang-pill" onclick="setLanguageMode('ar')">عربي</button>
-          <button type="button" id="auth-lang-en" class="lang-pill" onclick="setLanguageMode('en')">English</button>
+        <div class="switcher-group" role="group" aria-label="Language">
+          <button type="button" id="auth-lang-mix" class="switcher-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
+          <button type="button" id="auth-lang-ar" class="switcher-pill" onclick="setLanguageMode('ar')">عربي</button>
+          <button type="button" id="auth-lang-en" class="switcher-pill" onclick="setLanguageMode('en')">English</button>
         </div>
-        <button type="button" id="auth-theme-btn" class="btn-secondary" onclick="toggleTheme()"></button>
+
+        <div class="switcher-group" role="group" aria-label="Theme">
+          <button type="button" id="auth-theme-auto" class="switcher-pill active" onclick="setThemeMode('auto')">تلقائي</button>
+          <button type="button" id="auth-theme-light" class="switcher-pill" onclick="setThemeMode('light')">فاتح</button>
+          <button type="button" id="auth-theme-dark" class="switcher-pill" onclick="setThemeMode('dark')">داكن</button>
+        </div>
       </div>
     </div>
 
@@ -875,16 +904,22 @@
       <div class="topbar-actions">
         <span class="badge" id="user-status-badge"></span>
 
-        <div class="lang-switcher">
-          <span id="lang-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 6px;"></span>
-          <button type="button" id="lang-btn-mix" class="lang-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
-          <button type="button" id="lang-btn-ar" class="lang-pill" onclick="setLanguageMode('ar')">عربي</button>
-          <button type="button" id="lang-btn-en" class="lang-pill" onclick="setLanguageMode('en')">English</button>
+        <div class="switcher-group" role="group" aria-label="Language">
+          <span id="lang-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 4px;"></span>
+          <button type="button" id="lang-btn-mix" class="switcher-pill active" onclick="setLanguageMode('mix')">مكس (AR+EN)</button>
+          <button type="button" id="lang-btn-ar" class="switcher-pill" onclick="setLanguageMode('ar')">عربي</button>
+          <button type="button" id="lang-btn-en" class="switcher-pill" onclick="setLanguageMode('en')">English</button>
+        </div>
+
+        <div class="switcher-group" role="group" aria-label="Theme">
+          <span id="theme-label-prefix" style="font-size: 0.72rem; font-weight: 800; color: var(--muted); padding: 0 4px;"></span>
+          <button type="button" id="app-theme-auto" class="switcher-pill active" onclick="setThemeMode('auto')">تلقائي</button>
+          <button type="button" id="app-theme-light" class="switcher-pill" onclick="setThemeMode('light')">فاتح</button>
+          <button type="button" id="app-theme-dark" class="switcher-pill" onclick="setThemeMode('dark')">داكن</button>
         </div>
 
         <button type="button" id="btn-kw-mode" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="toggleKeywordMode()"></button>
         <button type="button" id="btn-share-top" class="btn-accent" style="padding: 7px 12px; font-size: 0.78rem;" onclick="openShareModal()"></button>
-        <button type="button" id="app-theme-btn" class="btn-secondary" style="padding: 7px 10px;" onclick="toggleTheme()">🌓</button>
         <button type="button" id="btn-logout" class="btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="logoutUser()"></button>
       </div>
     </header>
@@ -894,7 +929,7 @@
 
       <aside id="sidebar" class="sidebar">
         <div>
-          <div style="padding: 12px; border-radius: 16px; background: var(--primary-soft); border: 1px solid var(--border); margin-bottom: 14px;">
+          <div style="padding: 12px; border-radius: 16px; background: var(--moss-soft); border: 1px solid var(--border); margin-bottom: 14px;">
             <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: var(--primary);">
               <span id="sidebar-readiness-label"></span>
               <span id="sidebar-readiness-text">0%</span>
@@ -955,7 +990,7 @@
       </div>
       <p id="share-modal-desc" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;"></p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fff; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
+        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fbf9f5; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
         <button type="button" id="btn-copy-invite" class="btn-accent" onclick="copyShareInvite()"></button>
       </div>
       <div id="share-preview-text" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.78rem; white-space: pre-line;"></div>
@@ -966,7 +1001,7 @@
 
   <script>
     // =========================================================================
-    // 1. SAFE PERSISTENCE ENGINE
+    // 1. SAFE PERSISTENCE & THEME ENGINE (AUTO SYSTEM + MANUAL OVERRIDE)
     // =========================================================================
     const MEM_STORE = {};
     const Storage = {
@@ -995,13 +1030,56 @@
     const RIGHTS_NOTICE_AR = 'إعداد: نورة عايض الشهراني — منصة استعداد ومذاكرة غير رسمية ولا ترتبط بسدايا. بنية الاختبار والمحاور والأوزان مستندة إلى الإنفوغرافيك الرسمي للشارة وتجارب وتجميعات المختبرين سابقاً. جميع الحقوق محفوظة © 2026.';
     const RIGHTS_NOTICE_EN = 'Prepared by: Norah Ayedh Alshahrani — Unofficial study & exam-prep platform not affiliated with SDAIA. Exam structure, domains & weights follow the official badge infographic and prior test-takers’ experiences. All Rights Reserved © 2026.';
 
+    let themePreference = Storage.get('aiea_theme_pref', 'auto'); // 'auto' | 'light' | 'dark'
+    const systemDarkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function resolveEffectiveTheme() {
+      if (themePreference === 'light' || themePreference === 'dark') return themePreference;
+      return (systemDarkQuery && systemDarkQuery.matches) ? 'dark' : 'light';
+    }
+
+    function applyThemePreference() {
+      const effective = resolveEffectiveTheme();
+      document.documentElement.setAttribute('data-theme', effective);
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+
+      const modes = ['auto', 'light', 'dark'];
+      modes.forEach(m => {
+        const aEl = document.getElementById('auth-theme-' + m);
+        const pEl = document.getElementById('app-theme-' + m);
+        if (aEl) aEl.classList.toggle('active', themePreference === m);
+        if (pEl) pEl.classList.toggle('active', themePreference === m);
+      });
+    }
+
+    function setThemeMode(mode) {
+      if (!['auto', 'light', 'dark'].includes(mode)) return;
+      themePreference = mode;
+      Storage.set('aiea_theme_pref', mode);
+      applyThemePreference();
+      const labels = {
+        ar: { auto: 'المظهر: تلقائي حسب الجهاز', light: 'المظهر: فاتح', dark: 'المظهر: داكن' },
+        en: { auto: 'Theme: Auto (Device)', light: 'Theme: Light', dark: 'Theme: Dark' },
+        mix: { auto: 'المظهر: تلقائي / Auto', light: 'المظهر: فاتح / Light', dark: 'المظهر: داكن / Dark' }
+      };
+      const dict = labels[languageMode] || labels.mix;
+      showToast(dict[mode]);
+    }
+
+    if (systemDarkQuery && systemDarkQuery.addEventListener) {
+      systemDarkQuery.addEventListener('change', () => {
+        if (themePreference === 'auto') applyThemePreference();
+      });
+    }
+
     const UI_STRINGS = {
       ar: {
         brandTitle: 'منصة التحضير لشارة مهندس الذكاء الاصطناعي',
         brandSub: 'إعداد: نورة عايض الشهراني • منصة مذاكرة غير رسمية (غير مرتبطة بسدايا)',
         copyright: RIGHTS_NOTICE_AR,
-        themeBtn: 'المظهر 🌓',
-        authBadge: '✨ دخول مباشر بالاسم فقط • ألوان فاتحة مريحة للعين',
+        themePrefix: 'المظهر:',
+        themeLabels: { auto: 'تلقائي', light: 'فاتح', dark: 'داكن' },
+        authBadge: '✨ دخول مباشر بالاسم فقط',
         authTitle: 'منصة التحضير لشارة مهندس الذكاء الاصطناعي',
         authDesc: 'اكتب اسمك فقط وابدأ المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
         authNote: '💡 <strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات ونقاط الضعف تلقائياً.',
@@ -1066,8 +1144,9 @@
         brandTitle: 'AI Engineer Badge Prep Platform',
         brandSub: 'Prepared by: Norah Ayedh Alshahrani • Unofficial Study Platform (Not Affiliated with SDAIA)',
         copyright: RIGHTS_NOTICE_EN,
-        themeBtn: 'Theme 🌓',
-        authBadge: '✨ Instant Name-Only Access • Soft Eye-Comfort Light Mode',
+        themePrefix: 'Theme:',
+        themeLabels: { auto: 'Auto', light: 'Light', dark: 'Dark' },
+        authBadge: '✨ Instant Name-Only Access',
         authTitle: 'AI Engineer Badge Prep Platform',
         authDesc: 'Enter your name only and start studying and taking practice exams right away with no sign-up or password.',
         authNote: '💡 <strong>Progress Saving Note:</strong> Enter your name the exact same way on every visit (e.g., <strong>Norah Alshahrani</strong>) so completed lessons, scores, and weak-spot diagnostics persist automatically.',
@@ -1132,8 +1211,9 @@
         brandTitle: 'منصة التحضير لشارة مهندس الذكاء الاصطناعي | AI Engineer Prep',
         brandSub: 'إعداد: نورة عايض الشهراني • منصة مذاكرة غير رسمية (غير مرتبطة بسدايا)',
         copyright: `${RIGHTS_NOTICE_AR}\n${RIGHTS_NOTICE_EN}`,
-        themeBtn: 'المظهر 🌓',
-        authBadge: '✨ دخول مباشر بالاسم فقط • ألوان فاتحة مريحة للعين',
+        themePrefix: 'المظهر:',
+        themeLabels: { auto: 'تلقائي', light: 'فاتح', dark: 'داكن' },
+        authBadge: '✨ دخول مباشر بالاسم فقط',
         authTitle: 'منصة التحضير لشارة مهندس الذكاء الاصطناعي',
         authDesc: 'اكتب اسمك فقط وابدأ المذاكرة والاختبارات فوراً بدون إنشاء حساب أو كلمة مرور.',
         authNote: '💡 <strong>ملاحظة لحفظ التقدم:</strong> اكتب اسمك بنفس الطريقة عند كل دخول (مثال: <strong>نورة الشهراني</strong>) حتى يتم استرجاع الدروس المكتملة والدرجات ونقاط الضعف تلقائياً.',
@@ -1237,7 +1317,7 @@
         { titleAr: 'Data Drift مقابل Concept Drift', titleEn: 'Data Drift vs Concept Drift', bodyAr: 'المدخلات تغيرت (توزيع جديد) = Data Drift. نفس المدخلات لكن المعنى أو النتيجة تغيرت = Concept Drift (يحتاج إعادة تدريب أو تسميات جديدة).', bodyEn: 'Input distribution shifted = Data Drift. Same inputs but target meaning/relationship shifted = Concept Drift (needs retraining/labels).' },
         { titleAr: 'Canary / Blue-Green / Shadow', titleEn: 'Canary / Blue-Green / Shadow', bodyAr: 'Canary: نسبة صغيرة من المستخدمين أولًا ثم توسع تدريجي. Blue-Green: بيئتان وتحويل فوري مع رجوع سريع. Shadow: نسخ الحركة بدون أثر على المستخدم (صفر مخاطرة).', bodyEn: 'Canary: small user slice first, gradual ramp. Blue-Green: two environments, instant cutover & fast rollback. Shadow: mirrored live traffic, zero user impact.' },
         { titleAr: 'تسريب البيانات (Data Leakage)', titleEn: 'Data Leakage', bodyAr: 'قسّم البيانات أولًا ثم درّب الـ scaler أو الـ imputer على بيانات التدريب فقط.', bodyEn: 'Split first, then fit scalers/imputers strictly on training data.' },
-        { titleAr: 'SLA / SLO / SLI', titleEn: 'SLA / SLO / SLI', bodyAr: 'SLA: عقد مع عقوبة. SLO: هدف داخلي. SLI: الرقم المقاس فعلياً.', bodyEn: 'SLA: contract with penalty. SLO: internal reliability target. SLI: measured indicator.' },
+        { titleAr: 'SLA / SLO / SLI', titleEn: 'SLA / SLO / SLI', bodyAr: 'SLA: عقد مع عقوبة. SLO: هدف داخلي. SLI: الرقم المقاس فعلياً.', bodyEn: 'SLA: contract with penalty. SLO: internal target. SLI: measured indicator.' },
         { titleAr: 'Authentication مقابل Authorization', titleEn: 'Authentication vs Authorization', bodyAr: 'Authentication: من أنت؟ (التحقق من الهوية). Authorization: ماذا يحق لك؟ (الصلاحيات).', bodyEn: 'Authentication: who you are (identity). Authorization: what you can access (permissions).' }
       ]
     };
@@ -2132,1680 +2212,4 @@
         const fullDateAr = `${AR_WEEKDAYS[wIdx]} ${dayNum} ${AR_MONTHS[mIdx]} ${dt.getFullYear()}`;
         const fullDateEn = `${EN_WEEKDAYS[wIdx]}, ${EN_MONTHS[mIdx]} ${dayNum}, ${dt.getFullYear()}`;
 
-        const dom = i % 3 === 0 ? DOMAINS[3] : DOMAINS[i % DOMAINS.length];
-
-        plan.push({
-          dayIndex: i,
-          weekdayIndex: wIdx,
-          shortDateAr,
-          shortDateEn,
-          fullDateAr,
-          fullDateEn,
-          titleAr: `اليوم ${i + 1} (${fullDateAr}): ${dom.code} — ${dom.titleAr} (${dom.weight})`,
-          titleEn: `Day ${i + 1} (${fullDateEn}): ${dom.code} — ${dom.titleEn} (${dom.weight})`,
-          dom: dom.id,
-          weight: dom.weight,
-          tasksAr: [
-            `دراسة دروس ${dom.code}: ${dom.lessons[0].titleAr}`,
-            `محور التركيز: ${dom.focusAr}`,
-            'تطبيق خطوات الحل الست ومراجعة قائمة نقاط الضعف'
-          ],
-          tasksEn: [
-            `Study ${dom.code}: ${dom.lessons[0].titleEn}`,
-            `Focus: ${dom.focusEn}`,
-            'Apply the 6-step method and review your weak-spot list'
-          ]
-        });
-      }
-      return plan;
-    }
-
-    // =========================================================================
-    // 4. SCENARIO BANK (BALANCED ANSWER POSITIONS 0..3 + TOPIC METADATA)
-    // =========================================================================
-    const ALL_LESSON_QUIZZES = DOMAINS.flatMap(d => d.lessons.map(l => ({
-      ...l.quiz,
-      domainId: d.id
-    })));
-
-    const SCENARIO_BANK = [
-      ...ALL_LESSON_QUIZZES,
-      {
-        id: 'sc-extra-1', domainId: 'd4',
-        topicKey: 'd4-shadow-canary',
-        topicAr: 'الفرق بين Shadow و Canary و Blue-Green في النشر',
-        topicEn: 'Shadow vs Canary vs Blue-Green Rollout',
-        contextAr: 'نشر نموذج جديد في بيئة الإنتاج',
-        contextEn: 'Production Rollout Scenario',
-        questionEn: 'You need to test a new model on live production traffic with zero impact on users first, then gradually ramp traffic. Which sequence matches best?',
-        questionAr: 'تحتاج لاختبار نموذج جديد على حركة البيانات الحية بدون أي أثر على المستخدمين أولاً ثم التوسع التدريجي. ما التسلسل الأنسب؟',
-        keywords: ['live production traffic', 'zero impact', 'gradually ramp'],
-        instantClue: 'Zero impact on live traffic = Shadow; gradual expansion = Canary.',
-        options: [
-          { en: 'Blue-Green only, skipping validation', ar: 'Blue-Green فقط دون تحقق' },
-          { en: 'Shadow deployment (zero user impact), followed by Canary rollout', ar: 'نشر Shadow (بدون أثر على المستخدم) يليه توسع Canary تدريجي' },
-          { en: 'Delete previous model immediately', ar: 'حذف النموذج السابق فوراً' },
-          { en: 'Use Accuracy on imbalanced data', ar: 'استخدام Accuracy مع بيانات غير متوازنة' }
-        ],
-        correct: 1,
-        explanationAr: 'Shadow يختبر النموذج على الحركة الحية بدون أثر على المستخدم، ثم يأتي Canary للتوسع التدريجي.',
-        explanationEn: 'Shadow tests on live traffic with zero user impact, followed by Canary for gradual rollout.'
-      },
-      {
-        id: 'sc-extra-2', domainId: 'd1',
-        topicKey: 'd1-leakage-imbalance',
-        topicAr: 'منع تسرب البيانات (Data Leakage)',
-        topicEn: 'Preventing Data Leakage',
-        contextAr: 'تجهيز البيانات قبل التدريب',
-        contextEn: 'Preprocessing Before Training',
-        questionEn: 'To prevent data leakage when scaling features and imputing missing values, what is the correct order of operations?',
-        questionAr: 'لمنع تسرب البيانات عند تحجيم الخصائص وتعويض القيم المفقودة، ما الترتيب الصحيح للعمليات؟',
-        keywords: ['prevent data leakage', 'scaling features', 'order of operations'],
-        instantClue: 'Split first, then fit scaler/imputer on training set only.',
-        options: [
-          { en: 'Fit scaler/imputer on full dataset, then split', ar: 'تطبيق scaler/imputer على كامل البيانات ثم التقسيم' },
-          { en: 'Split data first, then fit scaler/imputer on training data only', ar: 'تقسيم البيانات أولاً، ثم تدريب scaler/imputer على بيانات التدريب فقط' },
-          { en: 'Evaluate on training set only', ar: 'التقييم على بيانات التدريب فقط' },
-          { en: 'Skip splitting data', ar: 'تجاوز تقسيم البيانات' }
-        ],
-        correct: 1,
-        explanationAr: 'يجب تقسيم البيانات أولاً ثم تدريب الـ scaler أو imputer على بيانات التدريب فقط لمنع تسرب البيانات.',
-        explanationEn: 'Split data first, then fit scalers/imputers strictly on training data to prevent leakage.'
-      },
-      {
-        id: 'sc-extra-3', domainId: 'd2',
-        topicKey: 'd2-rag-vs-finetune',
-        topicAr: 'RAG مقابل Fine-Tuning / LoRA',
-        topicEn: 'RAG vs Fine-Tuning / LoRA',
-        contextAr: 'تحديد أسلوب التخصيص أو الاسترجاع',
-        contextEn: 'Adapting Style vs Dynamic Knowledge',
-        questionEn: 'A team wants an assistant to adopt a formal company writing tone and formatting style rather than looking up frequently changing facts. Which approach fits best?',
-        questionAr: 'يريد فريق أن يلتزم المساعد بنبرة كتابة رسمية وصياغة ثابتة بدلاً من استرجاع حقائق تتغير باستمرار. ما الخيار الأنسب؟',
-        keywords: ['formal company writing tone', 'formatting style', 'frequently changing facts'],
-        instantClue: 'Tone / style / formatting = Fine-tune / PEFT / LoRA; changing facts = RAG.',
-        options: [
-          { en: 'Fine-tuning / LoRA for style and tone', ar: 'Fine-tuning / LoRA لتعديل الأسلوب والنبرة والصياغة' },
-          { en: 'Federated learning for image classification', ar: 'Federated learning لتصنيف الصور' },
-          { en: 'Blue-green deployment', ar: 'نشر Blue-Green' },
-          { en: 'Authorization token', ar: 'رمز التفويض' }
-        ],
-        correct: 0,
-        explanationAr: 'تغيير الأسلوب أو النبرة أو الصياغة يناسبه Fine-tuning / PEFT / LoRA، بينما المعرفة المتغيرة يناسبها RAG.',
-        explanationEn: 'Adapting tone, style, or format fits Fine-tuning / PEFT / LoRA, whereas changing facts fit RAG.'
-      },
-      {
-        id: 'sc-extra-4', domainId: 'd6',
-        topicKey: 'd6-shap-federated',
-        topicAr: 'تفسير تنبؤ واحد عبر SHAP / LIME',
-        topicEn: 'Single-Prediction Explanation with SHAP / LIME',
-        contextAr: 'الشفافية وتفسير القرارات الفردية',
-        contextEn: 'Explaining Individual Predictions',
-        questionEn: 'An auditor asks why a model produced a specific prediction for a single loan application. Which tool helps explain that individual prediction?',
-        questionAr: 'يسأل مراجع عن سبب إصدار النموذج لتنبؤ محدد لطلب تمويل واحد. ما الأداة التي تساعد في تفسير هذا التنبؤ الفردي؟',
-        keywords: ['specific prediction', 'single loan application', 'explain'],
-        instantClue: 'Explain a single prediction = SHAP or LIME.',
-        options: [
-          { en: 'Shadow deployment', ar: 'نشر Shadow' },
-          { en: 'Canary rollout', ar: 'نشر Canary' },
-          { en: 'SHAP or LIME', ar: 'SHAP أو LIME' },
-          { en: 'Data leakage', ar: 'تسرب البيانات' }
-        ],
-        correct: 2,
-        explanationAr: 'يُستخدم SHAP أو LIME لتفسير تنبؤ واحد محدد ومعرفة تأثير الخصائص عليه.',
-        explanationEn: 'SHAP or LIME is used to explain an individual prediction and feature contributions.'
-      }
-    ];
-
-    const KEYWORD_CHEAT_SHEET = [
-      { id: 'k1', domain: 'Domain 1 (17.3%)', kw: 'split first + scaler/imputer on train', ar: 'تقسيم البيانات أولاً ثم تدريب scaler/imputer على التدريب فقط', ansAr: 'منع تسرب البيانات (Data Leakage).', ansEn: 'Prevents Data Leakage.' },
-      { id: 'k2', domain: 'Domain 1 (17.3%)', kw: 'imbalanced / rare fraud / Recall / PR-AUC', ar: 'بيانات غير متوازنة أو حالة نادرة وتكلفة عالية للتفويت', ansAr: 'التركيز على Recall / Precision / F1 / PR-AUC وتجنب فخ Accuracy.', ansEn: 'Focus on Recall / Precision / F1 / PR-AUC; avoid accuracy trap.' },
-      { id: 'k3', domain: 'Domain 2 (16.7%)', kw: 'changing knowledge / citations', ar: 'معرفة تتغير كثيرًا أو تحتاج مصدراً موثقاً', ansAr: 'استخدام RAG.', ansEn: 'Use RAG.' },
-      { id: 'k4', domain: 'Domain 2 (16.7%)', kw: 'tone / style / formatting', ar: 'تغيير أسلوب أو نبرة أو صياغة المخرجات', ansAr: 'استخدام Fine-tuning / PEFT / LoRA.', ansEn: 'Use Fine-tuning / PEFT / LoRA.' },
-      { id: 'k5', domain: 'Domain 3 (14.0%)', kw: 'SLA / SLO / SLI', ar: 'اتفاقية الخدمة والهدف والمقياس', ansAr: 'SLA عقد بعقوبة | SLO هدف داخلي | SLI رقم مقاس.', ansEn: 'SLA = contract w/ penalty | SLO = target | SLI = measured metric.' },
-      { id: 'k6', domain: 'Domain 3 (14.0%)', kw: 'Authentication vs Authorization', ar: 'التحقق من الهوية مقابل الصلاحيات', ansAr: 'Authentication = من أنت؟ | Authorization = ماذا يحق لك؟', ansEn: 'Authentication = who you are | Authorization = what you can do.' },
-      { id: 'k7', domain: 'Domain 4 (18.0%)', kw: 'Shadow / Canary / Blue-Green', ar: 'استراتيجيات النشر الآمن', ansAr: 'Shadow بلا أثر | Canary تدريجي | Blue-Green بيئتان وتبديل سريع.', ansEn: 'Shadow = zero impact | Canary = gradual | Blue-Green = fast switch.' },
-      { id: 'k8', domain: 'Domain 4 (18.0%)', kw: 'Data Drift vs Concept Drift', ar: 'انحراف المدخلات مقابل تغير العلاقة/النتيجة', ansAr: 'Data Drift تغير المدخلات | Concept Drift تغير العلاقة/النتيجة.', ansEn: 'Data Drift = input shift | Concept Drift = target/relationship shift.' },
-      { id: 'k9', domain: 'Domain 6 (14.7%)', kw: 'SHAP / LIME', ar: 'تفسير تنبؤ واحد محدد', ansAr: 'SHAP أو LIME.', ansEn: 'SHAP or LIME.' },
-      { id: 'k10', domain: 'Domain 6 (14.7%)', kw: 'Federated Learning', ar: 'عندما لا يمكن مشاركة البيانات', ansAr: 'Federated Learning.', ansEn: 'Federated Learning.' }
-    ];
-
-    const DEPLOYMENT_TOPICS = [
-      {
-        titleEn: 'Shadow, Canary & Blue-Green',
-        titleAr: 'استراتيجيات النشر (Shadow، Canary، Blue-Green)',
-        descAr: 'Shadow: نسخ الحركة بدون أثر على المستخدم (صفر مخاطرة). Canary: نسبة صغيرة من المستخدمين أولًا ثم توسع تدريجي. Blue-Green: بيئتان وتحويل فوري مع رجوع سريع.',
-        descEn: 'Shadow mirrors live traffic with zero user impact; Canary starts with a small user slice and ramps; Blue-Green uses two environments for fast switch and rollback.'
-      },
-      {
-        titleEn: 'Data Drift vs Concept Drift',
-        titleAr: 'مراقبة Data Drift و Concept Drift',
-        descAr: 'Data Drift يعني تغير توزيع المدخلات؛ Concept Drift يعني تغير العلاقة أو النتيجة لنفس المدخلات ويحتاج إعادة تدريب أو تسميات جديدة.',
-        descEn: 'Data Drift is input distribution shift; Concept Drift is shift in target/relationship despite similar inputs, needing retraining or new labels.'
-      },
-      {
-        titleEn: 'Batch vs Real-time & Feature Store',
-        titleAr: 'Batch vs Real-time Inference و Feature Store',
-        descAr: 'Batch للمعالجة الدفعية و Real-time للاستجابة الفورية؛ Feature Store يضمن تطابق الخصائص بين التدريب والتقديم.',
-        descEn: 'Batch fits scheduled jobs and Real-time serves low-latency requests; Feature Store keeps training and serving features consistent.'
-      },
-      {
-        titleEn: 'Docker, Kubernetes & Compression',
-        titleAr: 'Docker + Kubernetes وتقنيات تقليل الحجم',
-        descAr: 'Docker و Kubernetes لإدارة الحاويات والعناقيد، و Quantization / Pruning / Distillation لتقليل الحجم والكلفة.',
-        descEn: 'Docker and Kubernetes manage containers and clusters; Quantization, Pruning, and Distillation reduce model size and cost.'
-      }
-    ];
-
-    // =========================================================================
-    // 5. STATE, WEAKNESS DIAGNOSTICS & NAVIGATION
-    // =========================================================================
-    let currentUser = Storage.get('aiea_active_user', null);
-    let userProgress = null;
-    let activeTab = 'dashboard';
-    let selectedDomainId = 'd1';
-    let selectedLessonId = null;
-    let studyDurationDays = Storage.get('aiea_study_days', 7);
-    let selectedDayIdx = 0;
-    let scenarioIdx = 0;
-    let scenarioFilter = 'ALL';
-    let keywordMode = true;
-    let languageMode = Storage.get('aiea_lang_mode', 'mix');
-    let timerInterval = null;
-    let timerRunning = false;
-    let eliminatedOptions = {};
-
-    let examState = { status: 'setup', type: 'standard120', domainId: 'd4', count: 120, mins: 180, questions: [], idx: 0, answers: {}, secLeft: 10800, timer: null, report: null };
-
-    function defaultProgress() {
-      return {
-        completedLessons: [],
-        completedTasks: [],
-        answeredQuestions: {},
-        mistakeQueue: [],
-        masteredTerms: [],
-        examHistory: [],
-        studySeconds: 0
-      };
-    }
-
-    function normalizeUserKey(rawName) {
-      return rawName.trim().toLowerCase().replace(/\s+/g, '_');
-    }
-
-    function toggleEliminateOption(qKey, optIdx) {
-      if (!eliminatedOptions[qKey]) eliminatedOptions[qKey] = [];
-      const arr = eliminatedOptions[qKey];
-      const pos = arr.indexOf(optIdx);
-      if (pos >= 0) arr.splice(pos, 1);
-      else arr.push(optIdx);
-      renderView();
-    }
-
-    function isOptionEliminated(qKey, optIdx) {
-      return Array.isArray(eliminatedOptions[qKey]) && eliminatedOptions[qKey].includes(optIdx);
-    }
-
-    function setStudyDurationDays(val) {
-      const n = Math.max(1, Math.min(60, parseInt(val, 10) || 7));
-      studyDurationDays = n;
-      Storage.set('aiea_study_days', n);
-      if (selectedDayIdx >= n) selectedDayIdx = 0;
-      updateBottomDock();
-      renderView();
-      showToast(languageMode === 'en' ? `Calendar updated to ${n} days.` : `تم تحديث التقويم الدراسي إلى ${n} يوماً.`);
-    }
-
-    function addStudyDays(delta) {
-      setStudyDurationDays(studyDurationDays + delta);
-    }
-
-    function formatHMS(sec) {
-      const total = Math.max(0, Number(sec) || 0);
-      const h = Math.floor(total / 3600);
-      const m = Math.floor((total % 3600) / 60);
-      const s = total % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updateBottomDock() {
-      const t = T();
-      const sec = userProgress ? userProgress.studySeconds : 0;
-      document.getElementById('dock-timer-label').textContent = t.dockTimerLabel;
-      document.getElementById('dock-timer-digits').textContent = formatHMS(sec);
-      document.getElementById('dock-days-badge').textContent =
-        languageMode === 'en' ? `${studyDurationDays} Calendar Days` : `تقويم ${studyDurationDays} أيام`;
-      document.getElementById('dock-toggle-btn').textContent = timerRunning ? t.dockPause : t.dockStart;
-      document.getElementById('dock-reset-btn').textContent = t.dockReset;
-    }
-
-    function toggleStudyTimer() {
-      if (!userProgress) return;
-      timerRunning = !timerRunning;
-      if (timerRunning) {
-        if (timerInterval) clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-          userProgress.studySeconds++;
-          saveProgress();
-        }, 1000);
-      } else {
-        clearInterval(timerInterval);
-      }
-      updateBottomDock();
-    }
-
-    function resetStudyTimer() {
-      if (!userProgress) return;
-      timerRunning = false;
-      if (timerInterval) clearInterval(timerInterval);
-      userProgress.studySeconds = 0;
-      saveProgress();
-      updateBottomDock();
-      showToast(languageMode === 'en' ? 'Timer reset to 00:00:00.' : 'تم تصفير مؤقت المذاكرة.');
-    }
-
-    function applyPageDirectionAndChrome() {
-      const isEnOnly = languageMode === 'en';
-      document.documentElement.lang = isEnOnly ? 'en' : 'ar';
-      document.documentElement.dir = isEnOnly ? 'ltr' : 'rtl';
-
-      const t = T();
-      document.getElementById('auth-brand-title').textContent = t.brandTitle;
-      document.getElementById('auth-brand-sub').textContent = t.brandSub;
-      document.getElementById('auth-theme-btn').textContent = t.themeBtn;
-      document.getElementById('auth-badge').textContent = t.authBadge;
-      document.getElementById('auth-card-title').textContent = t.authTitle;
-      document.getElementById('auth-card-desc').textContent = t.authDesc;
-      document.getElementById('auth-note-box').innerHTML = t.authNote;
-      document.getElementById('auth-name-label').textContent = t.authNameLabel;
-      document.getElementById('auth-name-input').placeholder = t.authNamePlaceholder;
-      document.getElementById('auth-submit-btn').textContent = t.authSubmit;
-      document.getElementById('auth-footer-text').textContent = t.copyright;
-
-      document.getElementById('mobile-menu-btn').textContent = t.menuBtn;
-      document.getElementById('app-brand-title').textContent = t.brandTitle;
-      document.getElementById('app-brand-sub').textContent = t.brandSub;
-      document.getElementById('lang-label-prefix').textContent = t.langPrefix;
-      document.getElementById('btn-share-top').textContent = t.shareBtn;
-      document.getElementById('app-theme-btn').textContent = t.themeBtn;
-      document.getElementById('btn-logout').textContent = t.logoutBtn;
-      document.getElementById('sidebar-readiness-label').textContent = t.readinessLabel;
-      document.getElementById('sidebar-copyright').textContent = t.copyright;
-      document.getElementById('main-footer-text').textContent = t.copyright;
-
-      document.getElementById('share-modal-title').textContent = t.shareTitle;
-      document.getElementById('share-modal-desc').textContent = t.shareDesc;
-      document.getElementById('wa-share-link').textContent = t.waBtn;
-      document.getElementById('btn-copy-invite').textContent = t.copyBtn;
-
-      const navContainer = document.getElementById('sidebar-nav');
-      const tabKeys = ['dashboard', 'weakness', 'guide', 'curriculum', 'aifundamentals', 'glossary', 'scenarios', 'keywords', 'deployment', 'exams', 'finalreview', 'progress'];
-      navContainer.innerHTML = tabKeys.map(k => `
-        <button type="button" class="nav-btn ${activeTab === k ? 'active' : ''}" data-tab="${k}" onclick="switchTab('${k}')">
-          ${t.nav[k]}
-        </button>
-      `).join('');
-
-      updateModeButtons();
-      updateHeaderStatus();
-      updateBottomDock();
-    }
-
-    function setLanguageMode(mode) {
-      languageMode = mode;
-      Storage.set('aiea_lang_mode', mode);
-      applyPageDirectionAndChrome();
-      renderView();
-      const msgs = {
-        mix: 'تم تحويل الصفحة إلى وضع: مكس (عربي + English)',
-        ar: 'تم تحويل الصفحة بالكامل إلى اللغة العربية',
-        en: 'Page switched completely to English'
-      };
-      showToast(msgs[mode]);
-    }
-
-    function handleSimpleLogin(e) {
-      e.preventDefault();
-      const rawName = document.getElementById('auth-name-input').value.trim();
-      const errEl = document.getElementById('auth-error');
-      const t = T();
-
-      if (rawName.length < 2) {
-        errEl.textContent = t.authNameError;
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      errEl.classList.add('hidden');
-      loginSuccess({ username: normalizeUserKey(rawName), displayName: rawName });
-    }
-
-    function loginSuccess(userObj) {
-      currentUser = userObj;
-      Storage.set('aiea_active_user', userObj);
-      userProgress = Object.assign(defaultProgress(), Storage.get('aiea_prog_' + userObj.username, {}));
-      closeMobileSidebar();
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      applyPageDirectionAndChrome();
-      renderView();
-      showToast(languageMode === 'en' ? ('Welcome, ' + userObj.displayName + '!') : ('أهلاً بك ' + userObj.displayName + '!'));
-    }
-
-    function logoutUser() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerRunning = false;
-      closeMobileSidebar();
-      const prev = currentUser ? currentUser.displayName : '';
-      currentUser = null;
-      Storage.remove('aiea_active_user');
-      document.getElementById('app-screen').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('auth-name-input').value = prev;
-      applyPageDirectionAndChrome();
-      showToast(languageMode === 'en' ? 'Signed out.' : 'تم تسجيل الخروج.');
-    }
-
-    function saveProgress() {
-      if (!currentUser || !userProgress) return;
-      Storage.set('aiea_prog_' + currentUser.username, userProgress);
-      updateHeaderStatus();
-      updateBottomDock();
-    }
-
-    function updateHeaderStatus() {
-      if (!currentUser || !userProgress) return;
-      const t = T();
-      document.getElementById('user-status-badge').textContent = '👤 ' + currentUser.displayName + ' • ' + t.savedLabel + ' ✓';
-      const stats = computeStats();
-      document.getElementById('sidebar-readiness-text').textContent = stats.overall + '%';
-      document.getElementById('sidebar-readiness-bar').style.width = stats.overall + '%';
-    }
-
-    function renderQuestionBlock(q) {
-      const t = T();
-      let html = '';
-      if (q.contextAr || q.contextEn) {
-        const ctxLabel = languageMode === 'en' ? q.contextEn : (languageMode === 'ar' ? q.contextAr : `${q.contextAr} • ${q.contextEn}`);
-        html += `<div style="margin-bottom: 10px;"><span class="scenario-meta">📌 ${t.scenarioTag}: ${escapeHtml(ctxLabel)}</span></div>`;
-      }
-      if (languageMode === 'en') {
-        html += `<div class="en-box">${escapeHtml(q.questionEn)}</div>`;
-      } else if (languageMode === 'ar') {
-        html += `<div class="ar-box">${escapeHtml(q.questionAr)}</div>`;
-        if (keywordMode && q.instantClue) {
-          html += `<div class="clue-box">🔑 ${escapeHtml(q.instantClue)}</div>`;
-        }
-      } else {
-        html += `<div class="en-box">${highlightKeywords(q.questionEn, q.keywords)}</div>`;
-        html += `<div class="ar-box">${escapeHtml(q.questionAr)}</div>`;
-        if (keywordMode && q.instantClue) {
-          html += `<div class="clue-box">🔑 مفتاح الحل السريع: ${escapeHtml(q.instantClue)}</div>`;
-        }
-      }
-      return html;
-    }
-
-    function renderOptionLabel(opt) {
-      if (languageMode === 'en') return `<span style="font-weight: 700;">${escapeHtml(opt.en)}</span>`;
-      if (languageMode === 'ar') return `<span style="font-weight: 700;">${escapeHtml(opt.ar)}</span>`;
-      return `
-        <div>
-          <div style="font-weight: 700;">${escapeHtml(opt.en)}</div>
-          <div style="font-size: 0.83rem; color: var(--muted);">${escapeHtml(opt.ar)}</div>
-        </div>
-      `;
-    }
-
-    function computeStats() {
-      const totalLessons = DOMAINS.reduce((s, d) => s + d.lessons.length, 0);
-      const doneLessons = userProgress.completedLessons.length;
-      const ansArr = Object.values(userProgress.answeredQuestions);
-      const totalAns = ansArr.length;
-      const correctAns = ansArr.filter(a => a.isCorrect).length;
-      const accuracy = totalAns > 0 ? Math.round((correctAns / totalAns) * 100) : 0;
-      const avgExam = userProgress.examHistory.length > 0
-        ? Math.round(userProgress.examHistory.reduce((s, e) => s + e.score, 0) / userProgress.examHistory.length)
-        : 0;
-      const overall = Math.round((
-        (doneLessons / totalLessons) * 0.45 +
-        (userProgress.masteredTerms.length / GLOSSARY_TERMS.length) * 0.2 +
-        Math.min(1, totalAns / 10) * 0.35
-      ) * 100);
-      return { totalLessons, doneLessons, totalAns, correctAns, accuracy, avgExam, overall };
-    }
-
-    // Build personalized weakness & revisit diagnostics from actual answers & progress
-    function computeWeaknessDiagnostics() {
-      const domainStats = DOMAINS.map(d => {
-        const domainLessonsDone = d.lessons.filter(l => userProgress.completedLessons.includes(l.id)).length;
-        const lessonRatio = d.lessons.length > 0 ? domainLessonsDone / d.lessons.length : 0;
-
-        const qEntries = Object.entries(userProgress.answeredQuestions).filter(([, rec]) => rec.domainId === d.id);
-        const attempted = qEntries.length;
-        const wrongCount = qEntries.filter(([, rec]) => !rec.isCorrect).length;
-        const wrongRatio = attempted > 0 ? wrongCount / attempted : 0;
-
-        // Priority score: higher means needs revisit urgently
-        const weaknessScore = Math.round((wrongRatio * 65 + (1 - lessonRatio) * 35) * 100) / 100;
-        let reasonAr = '';
-        let reasonEn = '';
-        if (wrongCount > 0 && lessonRatio < 1) {
-          reasonAr = `أخطأت في ${wrongCount} من ${attempted} أسئلة وأكملت ${domainLessonsDone}/${d.lessons.length} دروس.`;
-          reasonEn = `${wrongCount}/${attempted} wrong answers and ${domainLessonsDone}/${d.lessons.length} lessons completed.`;
-        } else if (wrongCount > 0) {
-          reasonAr = `لديك ${wrongCount} إجابات خاطئة في هذا المحور وتحتاج مراجعة المفاهيم والسيناريوهات.`;
-          reasonEn = `You have ${wrongCount} incorrect answers here; revisit concepts and scenarios.`;
-        } else if (lessonRatio < 1) {
-          reasonAr = `لم تكمل جميع دروس المحور (${domainLessonsDone}/${d.lessons.length}) بعد.`;
-          reasonEn = `Domain lessons not yet completed (${domainLessonsDone}/${d.lessons.length}).`;
-        } else {
-          reasonAr = 'أداؤك جيد في هذا المحور؛ يُنصح بمراجعة سريعة قبل الاختبار.';
-          reasonEn = 'Solid progress here; do a quick pre-exam brush-up.';
-        }
-
-        return {
-          domain: d,
-          attempted,
-          wrongCount,
-          domainLessonsDone,
-          lessonRatio,
-          weaknessScore,
-          reasonAr,
-          reasonEn,
-          firstLessonId: d.lessons[0].id
-        };
-      }).sort((a, b) => b.weaknessScore - a.weaknessScore);
-
-      const missedQuestions = SCENARIO_BANK.filter(sc => {
-        const rec = userProgress.answeredQuestions[sc.id];
-        return userProgress.mistakeQueue.includes(sc.id) || (rec && !rec.isCorrect);
-      });
-
-      const unmasteredTerms = GLOSSARY_TERMS.filter(g => !userProgress.masteredTerms.includes(g.id));
-
-      return { domainStats, missedQuestions, unmasteredTerms };
-    }
-
-    function highlightKeywords(text, keywords) {
-      if (!keywordMode || !keywords || !keywords.length) return escapeHtml(text);
-      let safe = escapeHtml(text);
-      keywords.forEach(kw => {
-        const esc = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        safe = safe.replace(new RegExp('(' + esc + ')', 'gi'), '<mark class="kw-mark">$1</mark>');
-      });
-      return safe;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function recordAnswer(qId, domainId, isCorrect) {
-      userProgress.answeredQuestions[qId] = { domainId, isCorrect, time: Date.now() };
-      const set = new Set(userProgress.mistakeQueue);
-      if (!isCorrect) set.add(qId);
-      else set.delete(qId);
-      userProgress.mistakeQueue = Array.from(set);
-      saveProgress();
-    }
-
-    function switchTab(tab) {
-      activeTab = tab;
-      if (tab !== 'curriculum') selectedLessonId = null;
-      closeMobileSidebar();
-      applyPageDirectionAndChrome();
-      renderView();
-    }
-
-    function openLessonDirectly(domainId, lessonId) {
-      selectedDomainId = domainId;
-      selectedLessonId = lessonId;
-      lessonChoice = null;
-      lessonSubmitted = false;
-      activeTab = 'curriculum';
-      closeMobileSidebar();
-      applyPageDirectionAndChrome();
-      renderView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openMobileSidebar() {
-      document.getElementById('sidebar').classList.add('open');
-      document.getElementById('sidebar-backdrop').classList.remove('hidden');
-    }
-
-    function closeMobileSidebar() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebar-backdrop').classList.add('hidden');
-    }
-
-    function toggleMobileSidebar() {
-      const sb = document.getElementById('sidebar');
-      if (sb.classList.contains('open')) closeMobileSidebar();
-      else openMobileSidebar();
-    }
-
-    function toggleTheme() {
-      document.documentElement.classList.toggle('dark');
-      Storage.set('aiea_dark', document.documentElement.classList.contains('dark'));
-    }
-
-    function toggleKeywordMode() {
-      keywordMode = !keywordMode;
-      updateModeButtons();
-      renderView();
-    }
-
-    function updateModeButtons() {
-      const t = T();
-      document.getElementById('lang-btn-mix').classList.toggle('active', languageMode === 'mix');
-      document.getElementById('lang-btn-ar').classList.toggle('active', languageMode === 'ar');
-      document.getElementById('lang-btn-en').classList.toggle('active', languageMode === 'en');
-
-      document.getElementById('auth-lang-mix').classList.toggle('active', languageMode === 'mix');
-      document.getElementById('auth-lang-ar').classList.toggle('active', languageMode === 'ar');
-      document.getElementById('auth-lang-en').classList.toggle('active', languageMode === 'en');
-
-      const kwBtn = document.getElementById('btn-kw-mode');
-      kwBtn.textContent = keywordMode ? t.kwOn : t.kwOff;
-      kwBtn.className = keywordMode ? 'btn-primary' : 'btn-secondary';
-      kwBtn.style.padding = '7px 12px';
-      kwBtn.style.fontSize = '0.78rem';
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2800);
-    }
-
-    function openShareModal() {
-      const stats = computeStats();
-      const t = T();
-      const msg = `${t.brandTitle} (${stats.overall}%)\n${t.copyright}\n${window.location.href}`;
-      document.getElementById('share-preview-text').textContent = msg;
-      document.getElementById('wa-share-link').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-      document.getElementById('share-modal').classList.remove('hidden');
-    }
-
-    function closeShareModal() {
-      document.getElementById('share-modal').classList.add('hidden');
-    }
-
-    function copyShareInvite() {
-      const txt = document.getElementById('share-preview-text').textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(txt);
-      showToast(languageMode === 'en' ? 'Invite copied!' : 'تم نسخ رسالة الدعوة!');
-    }
-
-    function renderView() {
-      const container = document.getElementById('view-container');
-      if (activeTab === 'dashboard') container.innerHTML = renderDashboard();
-      else if (activeTab === 'weakness') container.innerHTML = renderWeaknessDiagnostics();
-      else if (activeTab === 'guide') container.innerHTML = renderExamGuide();
-      else if (activeTab === 'aifundamentals') container.innerHTML = renderAiFundamentals();
-      else if (activeTab === 'curriculum') container.innerHTML = renderCurriculum();
-      else if (activeTab === 'scenarios') container.innerHTML = renderScenarios();
-      else if (activeTab === 'keywords') container.innerHTML = renderKeywords();
-      else if (activeTab === 'deployment') container.innerHTML = renderDeployment();
-      else if (activeTab === 'exams') container.innerHTML = renderExams();
-      else if (activeTab === 'glossary') container.innerHTML = renderGlossary();
-      else if (activeTab === 'finalreview') container.innerHTML = renderFinalReview();
-      else if (activeTab === 'progress') container.innerHTML = renderProgress();
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW: WEAKNESS DIAGNOSTICS & WHAT TO REVISIT
-    // -------------------------------------------------------------------------
-    function renderWeaknessDiagnostics() {
-      const t = T();
-      const diag = computeWeaknessDiagnostics();
-
-      return `
-        <div style="max-width: 980px; margin: 0 auto;">
-          <div class="card">
-            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">${t.nav.weakness}</h2>
-            <p style="font-size: 0.85rem; color: var(--muted);">
-              ${languageMode === 'en'
-                ? 'Automatically generated from your answers, completed lessons, and mastered terms to show what to revisit first.'
-                : 'قائمة تُبنى تلقائياً بناءً على إجاباتك ودروسك المكتملة ومصطلحاتك المتقنة لتوضح نقاط ضعفك وما يجب أن تفهمه وتعود إليه.'}
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--primary); margin-bottom: 12px;">
-              ${languageMode === 'en' ? '1. Priority Domains to Revisit (Ranked by Need)' : '1. ترتيب المحاور حسب الحاجة للمراجعة'}
-            </h3>
-            ${diag.domainStats.map((item, idx) => {
-              const dTitle = languageMode === 'en' ? item.domain.titleEn : (languageMode === 'ar' ? item.domain.titleAr : `${item.domain.titleAr} — ${item.domain.titleEn}`);
-              const reason = languageMode === 'en' ? item.reasonEn : item.reasonAr;
-              const focus = languageMode === 'en' ? item.domain.focusEn : item.domain.focusAr;
-              return `
-                <div class="detail-list-item" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                  <div style="flex: 1; min-width: 240px;">
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
-                      <span class="badge">#${idx + 1} • ${item.domain.code} (${item.domain.weight})</span>
-                      <strong style="font-size: 0.96rem;">${escapeHtml(dTitle)}</strong>
-                    </div>
-                    <div style="font-size: 0.85rem; margin-bottom: 4px;">${escapeHtml(reason)}</div>
-                    <div style="font-size: 0.8rem; color: var(--muted);">
-                      ${languageMode === 'en' ? 'Key concepts to review:' : 'مفاهيم يُنصح بفهمها والرجوع إليها:'} ${escapeHtml(focus)}
-                    </div>
-                  </div>
-                  <button type="button" class="btn-primary" style="font-size: 0.8rem; padding: 8px 14px;" onclick="openLessonDirectly('${item.domain.id}', '${item.firstLessonId}')">
-                    ${languageMode === 'en' ? 'Open Lesson →' : 'فتح الدرس ←'}
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--danger); margin-bottom: 12px;">
-              ${languageMode === 'en' ? `2. Missed Scenarios to Re-Solve (${diag.missedQuestions.length})` : `2. سيناريوهات أخطأت فيها وتحتاج إعادة فهم (${diag.missedQuestions.length})`}
-            </h3>
-            ${diag.missedQuestions.length === 0 ? `
-              <div class="detail-list-item" style="color: var(--success); font-weight: 800;">
-                ${languageMode === 'en'
-                  ? 'No missed scenarios recorded yet. Solve scenarios or practice exams to populate this list.'
-                  : 'لا توجد سيناريوهات خاطئة مسجلة حالياً؛ جرّب حل السيناريوهات والاختبارات لتحديث القائمة.'}
-              </div>
-            ` : diag.missedQuestions.map(q => {
-              const qText = languageMode === 'en' ? q.questionEn : q.questionAr;
-              const topic = languageMode === 'en' ? q.topicEn : q.topicAr;
-              const expl = languageMode === 'en' ? q.explanationEn : q.explanationAr;
-              return `
-                <div class="detail-list-item" style="margin-bottom: 10px;">
-                  <div style="font-size: 0.78rem; font-weight: 900; color: var(--danger); margin-bottom: 4px;">
-                    ${q.domainId.toUpperCase()} • ${escapeHtml(topic)}
-                  </div>
-                  <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 6px;">${escapeHtml(qText)}</div>
-                  <div style="font-size: 0.82rem; color: var(--muted);">
-                    <strong>${languageMode === 'en' ? 'What to grasp:' : 'ما يجب استيعابه:'}</strong> ${escapeHtml(expl)}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-            <div style="margin-top: 10px;">
-              <button type="button" class="btn-accent" onclick="scenarioFilter='MISTAKES'; scenarioIdx=0; scChoice=null; scSubmitted=false; switchTab('scenarios');">
-                ${languageMode === 'en' ? 'Practice Missed Scenarios →' : 'التدرب على الأخطاء الآن ←'}
-              </button>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--accent); margin-bottom: 12px;">
-              ${languageMode === 'en' ? `3. Glossary Terms Not Yet Marked Mastered (${diag.unmasteredTerms.length})` : `3. مصطلحات لم تُحدَّد كمتقنة بعد (${diag.unmasteredTerms.length})`}
-            </h3>
-            ${diag.unmasteredTerms.length === 0 ? `
-              <div class="detail-list-item" style="color: var(--success); font-weight: 800;">
-                ${languageMode === 'en' ? 'All glossary terms marked as mastered!' : 'أحسنت! تم تحديد جميع المصطلحات التقنية كمتقنة.'}
-              </div>
-            ` : `
-              <div class="grid-2">
-                ${diag.unmasteredTerms.map(term => {
-                  const head = languageMode === 'en' ? term.en : (languageMode === 'ar' ? term.ar : `${term.en} — ${term.ar}`);
-                  const desc = languageMode === 'en' ? term.descEn : term.descAr;
-                  return `
-                    <div class="detail-list-item" style="margin-bottom: 0;">
-                      <div style="font-weight: 900; color: var(--primary); font-size: 0.88rem;">${escapeHtml(head)}</div>
-                      <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">${escapeHtml(desc)}</div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div style="margin-top: 12px;">
-                <button type="button" class="btn-secondary" onclick="switchTab('glossary');">
-                  ${languageMode === 'en' ? 'Open Glossary to Review & Mark Mastered →' : 'فتح صفحة المصطلحات للمراجعة والتثبيت ←'}
-                </button>
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW: EXAM FORMAT, EVALUATION, 6 STEPS & TRAPS (PAST TEST-TAKERS' SUMMARY)
-    // -------------------------------------------------------------------------
-    function renderExamGuide() {
-      const t = T();
-      return `
-        <div style="max-width: 980px; margin: 0 auto;">
-          <div class="card">
-            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">${t.nav.guide}</h2>
-            <p style="font-size: 0.85rem; color: var(--muted);">
-              ${languageMode === 'en'
-                ? 'Consolidated insights from past test-takers and the 6-step decision workflow for scenario-based questions.'
-                : 'خلاصة تجارب المختبرين السابقين لطبيعة الاختبار، وطريقة التقييم النهائي، وخطوات الحل الست، وأبرز الفخاخ الشائعة.'}
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--primary); margin-bottom: 10px;">
-              ${languageMode === 'en' ? '1. Exam Nature & Difficulty' : '1. طبيعة الاختبار ومستوى الصعوبة'}
-            </h3>
-            ${EXAM_GUIDE_DATA.naturePoints.map(p => `
-              <div class="detail-list-item">${escapeHtml(languageMode === 'en' ? p.en : p.ar)}</div>
-            `).join('')}
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--accent); margin-bottom: 10px;">
-              ${languageMode === 'en' ? '2. Final Badge Evaluation & Levels' : '2. طريقة التقييم النهائية ومستويات الشارة'}
-            </h3>
-            <div class="grid-4" style="margin-bottom: 12px;">
-              ${EXAM_GUIDE_DATA.evaluationBreakdown.map(e => `
-                <div class="detail-list-item" style="margin-bottom: 0; text-align: center;">
-                  <div style="font-size: 1.3rem; font-weight: 900; color: var(--primary);">${e.pct}</div>
-                  <div style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;">${escapeHtml(languageMode === 'en' ? e.labelEn : e.labelAr)}</div>
-                </div>
-              `).join('')}
-            </div>
-            <div class="clue-box" style="margin-bottom: 0;">
-              🏅 ${escapeHtml(languageMode === 'en' ? EXAM_GUIDE_DATA.levelsTextEn : EXAM_GUIDE_DATA.levelsTextAr)}
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--primary); margin-bottom: 10px;">
-              ${languageMode === 'en' ? '3. Six-Step Solving Method & Pre-Submit Check' : '3. طريقة الحل (6 خطوات) والتأكد قبل التسليم'}
-            </h3>
-            ${EXAM_GUIDE_DATA.sixSteps.map(st => `
-              <div class="detail-list-item">
-                <span class="lesson-section-num">${st.num}</span>
-                <span>${escapeHtml(languageMode === 'en' ? st.en : st.ar)}</span>
-              </div>
-            `).join('')}
-            <div class="ar-box" style="margin-top: 10px; margin-bottom: 0;">
-              <strong>✅ ${languageMode === 'en' ? 'Before Submitting:' : 'قبل التسليم:'}</strong>
-              ${escapeHtml(languageMode === 'en' ? EXAM_GUIDE_DATA.finalCheckEn : EXAM_GUIDE_DATA.finalCheckAr)}
-            </div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--danger); margin-bottom: 10px;">
-              ${languageMode === 'en' ? '4. Common Traps & Key Distinctions' : '4. فخاخ شائعة ومقارنات حاسمة'}
-            </h3>
-            <div class="grid-2">
-              ${EXAM_GUIDE_DATA.traps.map(tr => `
-                <div class="detail-list-item" style="margin-bottom: 0;">
-                  <div style="font-weight: 900; color: var(--primary); margin-bottom: 4px;">
-                    ${escapeHtml(languageMode === 'en' ? tr.titleEn : tr.titleAr)}
-                  </div>
-                  <div style="font-size: 0.84rem; color: var(--muted);">
-                    ${escapeHtml(languageMode === 'en' ? tr.bodyEn : tr.bodyAr)}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW: AI FUNDAMENTALS FOR BEGINNERS
-    // -------------------------------------------------------------------------
-    function renderAiFundamentals() {
-      const t = T();
-      return `
-        <div style="max-width: 960px; margin: 0 auto;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <div>
-              <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.aifundamentals}</h2>
-              <p style="font-size: 0.85rem; color: var(--muted);">
-                ${languageMode === 'en'
-                  ? 'Clear concepts with practical analogies and exam clues.'
-                  : 'شرح مبسّط يثبّت المعلومة عبر تشبيه واضح ومفتاح حل سريع.'}
-              </p>
-            </div>
-            <button type="button" class="btn-primary" onclick="switchTab('curriculum');">
-              ${languageMode === 'en' ? 'Go to Curriculum →' : 'الانتقال إلى المناهج ←'}
-            </button>
-          </div>
-
-          <div class="grid-2">
-            ${BEGINNER_AI_BASICS.map((b, idx) => {
-              const title = languageMode === 'en' ? b.titleEn : (languageMode === 'ar' ? b.titleAr : `${b.titleAr} (${b.titleEn})`);
-              const tag = languageMode === 'en' ? b.tagEn : b.tagAr;
-              const summary = languageMode === 'en' ? b.simpleEn : b.simpleAr;
-              const analogy = languageMode === 'en' ? b.analogyEn : b.analogyAr;
-              return `
-                <div class="card" style="margin: 0; display: flex; flex-direction: column; justify-content: space-between;">
-                  <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-                      <span class="badge">${escapeHtml(tag)}</span>
-                      <span style="font-size: 0.78rem; font-weight: 900; color: var(--muted);">#${idx + 1}</span>
-                    </div>
-                    <h3 style="font-size: 1.02rem; font-weight: 900; color: var(--primary); margin-bottom: 8px;">${escapeHtml(title)}</h3>
-                    <p style="font-size: 0.88rem; margin-bottom: 10px;">${escapeHtml(summary)}</p>
-                    <div class="detail-list-item" style="margin-bottom: 10px; font-size: 0.84rem;">
-                      <strong>💡 ${languageMode === 'en' ? 'Analogy:' : 'تشبيه يثبّت الفكرة:'}</strong> ${escapeHtml(analogy)}
-                    </div>
-                  </div>
-                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(b.clueAr)}</div>` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW: FINAL REVIEW SUMMARY (ALL DOMAINS + ALL GLOSSARY TERMS)
-    // -------------------------------------------------------------------------
-    function renderFinalReview() {
-      const t = T();
-      return `
-        <div style="max-width: 980px; margin: 0 auto;">
-          <div class="card">
-            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 6px;">${t.nav.finalreview}</h2>
-            <p style="font-size: 0.85rem; color: var(--muted);">
-              ${languageMode === 'en'
-                ? 'Consolidated summary of all 7 domains, weights, and core glossary terms.'
-                : 'ملخص نهائي شامل لجميع المحاور السبعة وأوزانها وأبرز المصطلحات التقنية في صفحة واحدة.'}
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--primary); margin-bottom: 12px;">
-              ${languageMode === 'en' ? '1. All 7 Exam Domains Summary' : '1. ملخص المحاور السبعة للاختبار'}
-            </h3>
-            ${FINAL_DOMAINS_SUMMARY.map(d => {
-              const title = languageMode === 'en' ? d.titleEn : (languageMode === 'ar' ? d.titleAr : `${d.titleAr} — ${d.titleEn}`);
-              const body = languageMode === 'en' ? d.summaryEn : d.summaryAr;
-              return `
-                <div class="detail-list-item" style="margin-bottom: 12px;">
-                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                    <strong style="color: var(--primary); font-size: 0.96rem;">${escapeHtml(title)}</strong>
-                    <span class="badge">${d.code} • ${d.weight}</span>
-                  </div>
-                  <p style="font-size: 0.88rem; margin-bottom: 8px;">${escapeHtml(body)}</p>
-                  ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(d.keyAr)}</div>` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.08rem; font-weight: 900; color: var(--accent); margin-bottom: 12px;">
-              ${languageMode === 'en' ? '2. Core Technical Glossary Summary' : '2. ملخص المصطلحات التقنية الأساسية'}
-            </h3>
-            <div class="grid-2">
-              ${GLOSSARY_TERMS.map(term => {
-                const head = languageMode === 'en' ? term.en : (languageMode === 'ar' ? term.ar : `${term.en} — ${term.ar}`);
-                const desc = languageMode === 'en' ? term.descEn : term.descAr;
-                return `
-                  <div class="detail-list-item" style="margin-bottom: 0;">
-                    <div style="font-weight: 900; color: var(--primary); font-size: 0.9rem; margin-bottom: 4px;">${escapeHtml(head)}</div>
-                    <div style="font-size: 0.84rem; color: var(--muted);">${escapeHtml(desc)}</div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 1: DASHBOARD + FULL STUDY CALENDAR + WEAKNESS PREVIEW
-    // -------------------------------------------------------------------------
-    function renderDashboard() {
-      const s = computeStats();
-      const t = T();
-      const diag = computeWeaknessDiagnostics();
-      const topWeak = diag.domainStats[0];
-      const plan = buildStudyCalendarPlan(studyDurationDays);
-      const day = plan[selectedDayIdx] || plan[0];
-      const dayTitle = languageMode === 'en' ? day.titleEn : day.titleAr;
-      const dayTasks = languageMode === 'en' ? day.tasksEn : day.tasksAr;
-      const presets = [5, 7, 10, 14, 21, 30];
-      const weekdays = languageMode === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS;
-
-      const leadingEmpty = plan[0].weekdayIndex;
-      const cellsHtml = [];
-      for (let e = 0; e < leadingEmpty; e++) {
-        cellsHtml.push(`<div class="cal-cell empty"></div>`);
-      }
-
-      plan.forEach((item, idx) => {
-        const active = selectedDayIdx === idx;
-        const sDate = languageMode === 'en' ? item.shortDateEn : item.shortDateAr;
-        const wName = languageMode === 'en' ? EN_WEEKDAYS[item.weekdayIndex] : AR_WEEKDAYS[item.weekdayIndex];
-        cellsHtml.push(`
-          <button type="button" class="cal-cell ${active ? 'active' : ''}" onclick="selectedDayIdx=${idx}; renderView();">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 900; opacity: 0.9;">
-              <span>${languageMode === 'en' ? `D${idx + 1}` : `ي${idx + 1}`}</span>
-              <span>${wName}</span>
-            </div>
-            <div style="font-weight: 900; font-size: 0.86rem;">${escapeHtml(sDate)}</div>
-            <div style="font-size: 0.72rem; opacity: 0.9;">${item.dom.toUpperCase()} (${item.weight})</div>
-          </button>
-        `);
-      });
-
-      const topWeakTitle = languageMode === 'en' ? topWeak.domain.titleEn : topWeak.domain.titleAr;
-      const topWeakReason = languageMode === 'en' ? topWeak.reasonEn : topWeak.reasonAr;
-
-      return `
-        <div class="hero-banner">
-          <div style="max-width: 780px;">
-            <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">${escapeHtml(currentUser.displayName)} • ${t.heroTag}</div>
-            <h1 style="font-size: 1.5rem; font-weight: 900; margin: 6px 0;">${t.heroTitle}</h1>
-            <p style="font-size: 0.88rem; color: var(--muted);">${t.heroDesc}</p>
-            <div class="hero-actions-stack">
-              <button type="button" class="btn-primary" onclick="switchTab('curriculum');">${t.startCurriculum}</button>
-              <div class="hero-sub-row">
-                <button type="button" class="btn-secondary" onclick="switchTab('weakness');">🎯 ${languageMode === 'en' ? 'Weaknesses & Revisit' : 'نقاط الضعف وما يجب مراجعته'}</button>
-                <button type="button" class="btn-secondary" onclick="switchTab('guide');">🧭 ${languageMode === 'en' ? 'Exam Guide & 6 Steps' : 'طبيعة الاختبار و6 خطوات الحل'}</button>
-                <button type="button" class="btn-secondary" onclick="switchTab('glossary');">${t.startGlossary}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-4">
-          <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiOverall}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--primary);">${s.overall}%</div>
-          </div>
-          <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiAcc}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--accent);">${s.accuracy}%</div>
-          </div>
-          <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiExam}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--amber);">${s.avgExam}%</div>
-          </div>
-          <div class="card" style="margin:0;">
-            <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiMistakes}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--danger);">${diag.missedQuestions.length}</div>
-          </div>
-        </div>
-
-        <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-          <div>
-            <div style="font-size: 0.78rem; font-weight: 900; color: var(--danger);">
-              ${languageMode === 'en' ? 'TOP PRIORITY TO REVISIT' : 'أولوية المراجعة الحالية حسب تقدمك وإجاباتك'}
-            </div>
-            <div style="font-weight: 900; font-size: 1rem; margin-top: 2px;">
-              ${topWeak.domain.code} (${topWeak.domain.weight}): ${escapeHtml(topWeakTitle)}
-            </div>
-            <div style="font-size: 0.83rem; color: var(--muted); margin-top: 2px;">${escapeHtml(topWeakReason)}</div>
-          </div>
-          <button type="button" class="btn-accent" onclick="switchTab('weakness');">
-            ${languageMode === 'en' ? 'Full Weakness List →' : 'عرض قائمة نقاط الضعف الكاملة ←'}
-          </button>
-        </div>
-
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-            <h3 style="font-weight: 900;">${t.calendarTitle}</h3>
-            <span class="badge">${languageMode === 'en' ? `${studyDurationDays} Days Calendar` : `تقويم ${studyDurationDays} يوماً`}</span>
-          </div>
-
-          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
-            <div>
-              <div style="font-size: 0.84rem; font-weight: 800; margin-bottom: 8px;">${t.durationLabel}</div>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                ${presets.map(p => `
-                  <button type="button" class="${studyDurationDays === p ? 'btn-primary' : 'btn-secondary'}" style="padding: 6px 12px; font-size: 0.8rem;" onclick="setStudyDurationDays(${p})">
-                    ${languageMode === 'en' ? `${p}d` : `${p} أيام`}
-                  </button>
-                `).join('')}
-                <button type="button" class="btn-accent" style="padding: 6px 12px; font-size: 0.8rem;" onclick="addStudyDays(3)">${t.addDaysBtn}</button>
-              </div>
-            </div>
-
-            <div style="min-width: 170px;">
-              <label style="display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 6px;">${t.customDaysLabel}</label>
-              <input type="number" min="1" max="60" value="${studyDurationDays}" onchange="setStudyDurationDays(this.value)" />
-            </div>
-          </div>
-
-          <div class="calendar-weekdays">
-            ${weekdays.map(wd => `<div>${wd}</div>`).join('')}
-          </div>
-
-          <div class="calendar-matrix">
-            ${cellsHtml.join('')}
-          </div>
-
-          <div style="background: var(--surface-2); padding: 16px; border-radius: 18px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-              <strong style="color: var(--primary);">${escapeHtml(dayTitle)}</strong>
-              <button type="button" class="btn-primary" style="font-size: 0.78rem; padding: 6px 12px;" onclick="selectedDomainId='${day.dom}'; switchTab('curriculum');">${t.openDayLessons}</button>
-            </div>
-            ${dayTasks.map((taskText, tIdx) => {
-              const tid = `task-cal-${studyDurationDays}-${selectedDayIdx}-${tIdx}`;
-              const done = userProgress.completedTasks.includes(tid);
-              return `
-                <button type="button" class="option-btn ${done ? 'correct' : ''}" style="width: 100%; margin-bottom: 8px;" onclick="toggleTask('${tid}')">
-                  <span>${done ? '✅' : '⬜'}</span>
-                  <span style="${done ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${escapeHtml(taskText)}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function toggleTask(tid) {
-      const idx = userProgress.completedTasks.indexOf(tid);
-      if (idx >= 0) userProgress.completedTasks.splice(idx, 1);
-      else userProgress.completedTasks.push(tid);
-      saveProgress();
-      renderView();
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 2: CURRICULUM (10-POINT LESSONS + NEXT LESSON BUTTON)
-    // -------------------------------------------------------------------------
-    let lessonChoice = null;
-    let lessonSubmitted = false;
-
-    function getAllLessonsFlat() {
-      const list = [];
-      DOMAINS.forEach(d => {
-        d.lessons.forEach(l => list.push({ domainId: d.id, domainCode: d.code, lesson: l }));
-      });
-      return list;
-    }
-
-    function getNextLessonTarget(currentDomainId, currentLessonId) {
-      const flat = getAllLessonsFlat();
-      const idx = flat.findIndex(item => item.domainId === currentDomainId && item.lesson.id === currentLessonId);
-      if (idx >= 0 && idx + 1 < flat.length) {
-        const next = flat[idx + 1];
-        return {
-          domainId: next.domainId,
-          domainCode: next.domainCode,
-          lessonId: next.lesson.id,
-          titleAr: next.lesson.titleAr,
-          titleEn: next.lesson.titleEn
-        };
-      }
-      return null;
-    }
-
-    function goToNextLesson(currentDomainId, currentLessonId) {
-      const next = getNextLessonTarget(currentDomainId, currentLessonId);
-      if (!next) return;
-      selectedDomainId = next.domainId;
-      selectedLessonId = next.lessonId;
-      lessonChoice = null;
-      lessonSubmitted = false;
-      renderView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderBilingualText(arText, enText) {
-      if (languageMode === 'en') return `<p>${escapeHtml(enText)}</p>`;
-      if (languageMode === 'ar') return `<p>${escapeHtml(arText)}</p>`;
-      return `
-        <p>${escapeHtml(arText)}</p>
-        <div class="bilingual-sub">${escapeHtml(enText)}</div>
-      `;
-    }
-
-    function renderBilingualList(arArr, enArr) {
-      const len = Math.max(arArr.length, enArr.length);
-      let html = '';
-      for (let i = 0; i < len; i++) {
-        const arItem = arArr[i] || '';
-        const enItem = enArr[i] || '';
-        if (languageMode === 'en') {
-          html += `<div class="detail-list-item">${escapeHtml(enItem)}</div>`;
-        } else if (languageMode === 'ar') {
-          html += `<div class="detail-list-item">${escapeHtml(arItem)}</div>`;
-        } else {
-          html += `
-            <div class="detail-list-item">
-              <div>${escapeHtml(arItem)}</div>
-              <div class="bilingual-sub" style="margin-top: 6px; padding-top: 6px;">${escapeHtml(enItem)}</div>
-            </div>
-          `;
-        }
-      }
-      return html;
-    }
-
-    function renderCurriculum() {
-      const t = T();
-      const dom = DOMAINS.find(d => d.id === selectedDomainId) || DOMAINS[0];
-      const lesson = dom.lessons.find(l => l.id === selectedLessonId);
-
-      if (lesson) {
-        const flat = getAllLessonsFlat();
-        const flatPos = flat.findIndex(x => x.lesson.id === lesson.id) + 1;
-        const isDone = userProgress.completedLessons.includes(lesson.id);
-        const nextTarget = getNextLessonTarget(dom.id, lesson.id);
-        const title = languageMode === 'en' ? lesson.titleEn : (languageMode === 'ar' ? lesson.titleAr : `${lesson.titleAr} — ${lesson.titleEn}`);
-        const explanation = languageMode === 'en' ? lesson.quiz.explanationEn : (languageMode === 'ar' ? lesson.quiz.explanationAr : `${lesson.quiz.explanationAr}\n${lesson.quiz.explanationEn}`);
-        const nextLabel = nextTarget
-          ? (languageMode === 'en'
-              ? `Next Lesson (${nextTarget.domainCode}): ${nextTarget.titleEn} →`
-              : `الدرس القادم (${nextTarget.domainCode}): ${nextTarget.titleAr} ←`)
-          : (languageMode === 'en' ? 'Last Lesson Reached ✓' : 'تم الوصول لآخر درس في المنهج ✓');
-
-        return `
-          <div style="max-width: 920px; margin: 0 auto;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-              <button type="button" class="btn-secondary" onclick="selectedLessonId=null; lessonChoice=null; lessonSubmitted=false; renderView();">
-                ${languageMode === 'en' ? '← Back to Domain' : '→ العودة للمجال'}
-              </button>
-              <button type="button" class="${isDone ? 'btn-primary' : 'btn-accent'}" onclick="toggleLessonDone('${lesson.id}')">
-                ${isDone ? (languageMode === 'en' ? 'Completed ✓' : 'مكتمل ✓') : (languageMode === 'en' ? 'Mark Completed ✓' : 'تحديد كمكتمل ✓')}
-              </button>
-            </div>
-
-            <div class="card">
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <span class="badge">${dom.code} (${dom.weight})</span>
-                <span class="badge">${languageMode === 'en' ? `Lesson ${flatPos} of ${flat.length}` : `الدرس ${flatPos} من ${flat.length}`}</span>
-                <span class="badge">${languageMode === 'en' ? lesson.durationEn : lesson.durationAr}</span>
-              </div>
-              <h2 style="font-size: 1.35rem; font-weight: 900; margin-top: 10px;">${escapeHtml(title)}</h2>
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 8px;">
-                <span class="lesson-section-num">1</span>${languageMode === 'en' ? 'Everyday Analogy' : 'التشبيه اليومي المبسط'}
-              </h3>
-              ${renderBilingualText(lesson.analogyAr, lesson.analogyEn)}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--accent); font-weight: 900; margin-bottom: 8px;">
-                <span class="lesson-section-num">2</span>${languageMode === 'en' ? 'Core Concept' : 'تعريف المفهوم'}
-              </h3>
-              ${renderBilingualText(lesson.conceptAr, lesson.conceptEn)}
-              ${lesson.formulaEn ? `<div class="formula-box"><strong>📐 Key Formula:</strong><br/>${escapeHtml(lesson.formulaEn)}</div>` : ''}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 10px;">
-                <span class="lesson-section-num">3</span>${languageMode === 'en' ? 'Step-by-Step Workflow' : 'آلية العمل خطوة بخطوة'}
-              </h3>
-              ${renderBilingualList(lesson.stepsAr, lesson.stepsEn)}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--accent); font-weight: 900; margin-bottom: 10px;">
-                <span class="lesson-section-num">4</span>${languageMode === 'en' ? 'Key Concepts & Tools' : 'المفاهيم والأدوات'}
-              </h3>
-              ${renderBilingualList(lesson.toolsAr, lesson.toolsEn)}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--amber); font-weight: 900; margin-bottom: 8px;">
-                <span class="lesson-section-num">5</span>${languageMode === 'en' ? 'Workplace Scenario' : 'تطبيق في بيئة العمل'}
-              </h3>
-              ${renderBilingualText(lesson.workplaceAr, lesson.workplaceEn)}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 8px;">
-                <span class="lesson-section-num">6</span>${escapeHtml(languageMode === 'en' ? lesson.comparisonTitleEn : lesson.comparisonTitleAr)}
-              </h3>
-              <div style="overflow-x: auto;">
-                <table class="comparison-table">
-                  <thead>
-                    <tr>
-                      <th>${languageMode === 'en' ? 'Item' : 'العنصر'}</th>
-                      <th>${languageMode === 'en' ? 'When to Use' : 'متى ينطبق؟'}</th>
-                      <th>${languageMode === 'en' ? 'Key Note' : 'ملاحظة أساسية'}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${lesson.comparisonRows.map(row => `
-                      <tr>
-                        <td style="font-weight: 900; color: var(--primary);">${escapeHtml(row.item)}</td>
-                        <td>${escapeHtml(languageMode === 'en' ? row.whenEn : (languageMode === 'ar' ? row.whenAr : `${row.whenAr} (${row.whenEn})`))}</td>
-                        <td>${escapeHtml(languageMode === 'en' ? row.riskEn : (languageMode === 'ar' ? row.riskAr : `${row.riskAr} (${row.riskEn})`))}</td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--danger); font-weight: 900; margin-bottom: 10px;">
-                <span class="lesson-section-num">7</span>${languageMode === 'en' ? 'Common Pitfalls' : 'الأخطاء الشائعة'}
-              </h3>
-              ${renderBilingualList(lesson.pitfallsAr, lesson.pitfallsEn)}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--accent); font-weight: 900; margin-bottom: 10px;">
-                <span class="lesson-section-num">8</span>${languageMode === 'en' ? 'Checklist' : 'قائمة التحقق'}
-              </h3>
-              ${renderBilingualList(lesson.checklistAr, lesson.checklistEn)}
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--amber); font-weight: 900; margin-bottom: 8px;">
-                <span class="lesson-section-num">9</span>${languageMode === 'en' ? 'Keyword Clues' : 'مفاتيح الحل السريع'}
-              </h3>
-              <div class="clue-box" style="margin-bottom: 0;">
-                🔑 ${escapeHtml(languageMode === 'en' ? lesson.examKeywordsEn : lesson.examKeywordsAr)}
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 10px;">
-                <span class="lesson-section-num">10</span>${languageMode === 'en' ? 'Key Takeaways' : 'الخلاصة'}
-              </h3>
-              ${renderBilingualList(lesson.takeawaysAr, lesson.takeawaysEn)}
-            </div>
-
-            <div class="card" style="border: 2px solid var(--primary);">
-              <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 10px;">${languageMode === 'en' ? 'Lesson Scenario Question' : 'سؤال سيناريو على الدرس'}</h3>
-              ${renderQuestionBlock(lesson.quiz)}
-              ${lesson.quiz.options.map((opt, idx) => {
-                const elim = isOptionEliminated(lesson.quiz.id, idx);
-                let cls = 'option-btn';
-                if (lessonSubmitted) {
-                  if (idx === lesson.quiz.correct) cls += ' correct';
-                  else if (idx === lessonChoice) cls += ' wrong';
-                } else {
-                  if (idx === lessonChoice) cls += ' selected';
-                  if (elim) cls += ' eliminated';
-                }
-                return `
-                  <div class="option-row">
-                    <button type="button" class="${cls}" ${lessonSubmitted ? 'disabled' : ''} onclick="lessonChoice=${idx}; renderView();">
-                      <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                      <div style="flex: 1;">${renderOptionLabel(opt)}</div>
-                    </button>
-                    ${!lessonSubmitted ? `<button type="button" class="elim-btn" onclick="toggleEliminateOption('${lesson.quiz.id}', ${idx})">${t.eliminateBtn}</button>` : ''}
-                  </div>
-                `;
-              }).join('')}
-
-              ${!lessonSubmitted ? `
-                <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${lessonChoice === null ? 'disabled' : ''} onclick="submitLessonQuiz('${lesson.quiz.id}', '${dom.id}', ${lesson.quiz.correct})">${t.confirmBtn}</button>
-              ` : `
-                <div class="ar-box" style="margin-top: 10px;">
-                  <strong>${lessonChoice === lesson.quiz.correct ? t.correctMsg : t.wrongMsg}</strong>
-                  <p style="margin-top: 4px; white-space: pre-line;">${escapeHtml(explanation)}</p>
-                </div>
-              `}
-
-              <div class="lesson-next-bar">
-                <button type="button" class="btn-secondary" onclick="selectedLessonId=null; lessonChoice=null; lessonSubmitted=false; renderView();">
-                  ${languageMode === 'en' ? '← All Domain Lessons' : '→ جميع دروس المجال'}
-                </button>
-                <button type="button" class="btn-primary" ${!nextTarget ? 'disabled' : ''} onclick="goToNextLesson('${dom.id}', '${lesson.id}')">
-                  ${escapeHtml(nextLabel)}
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 14px;">${t.nav.curriculum}</h2>
-        <div class="grid-4">
-          ${DOMAINS.map(d => {
-            const active = d.id === dom.id;
-            const dTitle = languageMode === 'en' ? d.titleEn : d.titleAr;
-            return `
-              <button type="button" class="card" style="margin:0; text-align: start; ${active ? 'background: var(--primary); color: #ffffff; border-color: var(--primary);' : ''}" onclick="selectedDomainId='${d.id}'; renderView();">
-                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800;">
-                  <span>${d.code}</span><span>${d.weight} • ${d.lessons.length} ${languageMode === 'en' ? 'Lessons' : 'دروس'}</span>
-                </div>
-                <div style="font-weight: 900; font-size: 0.92rem; margin-top: 6px;">${escapeHtml(dTitle)}</div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="card">
-          <h3 style="font-weight: 900; margin-bottom: 12px;">${escapeHtml(languageMode === 'en' ? dom.titleEn : dom.titleAr)} (${dom.weight})</h3>
-          ${dom.lessons.map((l, i) => {
-            const lTitle = languageMode === 'en' ? l.titleEn : (languageMode === 'ar' ? l.titleAr : `${l.titleAr} — ${l.titleEn}`);
-            const dur = languageMode === 'en' ? l.durationEn : l.durationAr;
-            const done = userProgress.completedLessons.includes(l.id);
-            return `
-              <div style="background: var(--surface-2); padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;">
-                <div>
-                  <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary);">${i + 1} • ${dur} • ${languageMode === 'en' ? '10-Point Lesson' : 'شرح 10 نقاط'} ${done ? '• ✓' : ''}</div>
-                  <div style="font-weight: 900; font-size: 1rem;">${escapeHtml(lTitle)}</div>
-                </div>
-                <button type="button" class="btn-primary" onclick="selectedLessonId='${l.id}'; lessonChoice=null; lessonSubmitted=false; renderView();">${languageMode === 'en' ? 'Open Lesson →' : 'فتح الدرس ←'}</button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function toggleLessonDone(id) {
-      const idx = userProgress.completedLessons.indexOf(id);
-      if (idx >= 0) userProgress.completedLessons.splice(idx, 1);
-      else userProgress.completedLessons.push(id);
-      saveProgress();
-      renderView();
-    }
-
-    function submitLessonQuiz(qId, domId, correctIdx) {
-      lessonSubmitted = true;
-      recordAnswer(qId, domId, lessonChoice === correctIdx);
-      renderView();
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 3: REAL-WORLD SCENARIOS
-    // -------------------------------------------------------------------------
-    let scChoice = null;
-    let scSubmitted = false;
-
-    function renderScenarios() {
-      const t = T();
-      const list = scenarioFilter === 'MISTAKES' && userProgress.mistakeQueue.length > 0
-        ? SCENARIO_BANK.filter(s => userProgress.mistakeQueue.includes(s.id))
-        : SCENARIO_BANK;
-      const activeList = list.length > 0 ? list : SCENARIO_BANK;
-      const sc = activeList[scenarioIdx % activeList.length];
-      const expl = languageMode === 'en' ? sc.explanationEn : sc.explanationAr;
-      const qKey = 'sc-' + sc.id;
-
-      return `
-        <div style="max-width: 900px; margin: 0 auto;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.scenarios}</h2>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" class="${scenarioFilter === 'ALL' ? 'btn-primary' : 'btn-secondary'}" onclick="scenarioFilter='ALL'; scenarioIdx=0; scChoice=null; scSubmitted=false; renderView();">${languageMode === 'en' ? 'All' : 'الكل'} (${SCENARIO_BANK.length})</button>
-              <button type="button" class="${scenarioFilter === 'MISTAKES' ? 'btn-accent' : 'btn-secondary'}" onclick="scenarioFilter='MISTAKES'; scenarioIdx=0; scChoice=null; scSubmitted=false; renderView();">${languageMode === 'en' ? 'Review' : 'المراجعة'} (${userProgress.mistakeQueue.length})</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-              <span class="badge">${(scenarioIdx % activeList.length) + 1} / ${activeList.length} (${sc.domainId.toUpperCase()})</span>
-              <span style="font-size: 0.76rem; color: var(--muted); font-weight: 700;">
-                ${languageMode === 'en' ? 'Tip: Use "Strike" to eliminate distractors' : 'تلميح: استخدم زر "شطب" لاستبعاد الخيارات المخالفة'}
-              </span>
-            </div>
-            ${renderQuestionBlock(sc)}
-            ${sc.options.map((opt, idx) => {
-              const elim = isOptionEliminated(qKey, idx);
-              let cls = 'option-btn';
-              if (scSubmitted) {
-                if (idx === sc.correct) cls += ' correct';
-                else if (idx === scChoice) cls += ' wrong';
-              } else {
-                if (idx === scChoice) cls += ' selected';
-                if (elim) cls += ' eliminated';
-              }
-              return `
-                <div class="option-row">
-                  <button type="button" class="${cls}" ${scSubmitted ? 'disabled' : ''} onclick="scChoice=${idx}; renderView();">
-                    <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                    <div style="flex: 1;">${renderOptionLabel(opt)}</div>
-                  </button>
-                  ${!scSubmitted ? `<button type="button" class="elim-btn" onclick="toggleEliminateOption('${qKey}', ${idx})">${t.eliminateBtn}</button>` : ''}
-                </div>
-              `;
-            }).join('')}
-
-            ${!scSubmitted ? `
-              <button type="button" class="btn-primary" style="width: 100%; margin-top: 6px;" ${scChoice === null ? 'disabled' : ''} onclick="scSubmitted=true; recordAnswer('${sc.id}', '${sc.domainId}', scChoice === ${sc.correct}); renderView();">${t.confirmBtn}</button>
-            ` : `
-              <div class="ar-box" style="margin-top: 12px;">
-                <strong>${scChoice === sc.correct ? t.correctMsg : t.wrongMsg}</strong>
-                <p style="margin: 6px 0 10px;">${escapeHtml(expl)}</p>
-                <button type="button" class="btn-accent" onclick="scenarioIdx++; scChoice=null; scSubmitted=false; renderView();">${t.nextScenario}</button>
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // VIEW 4..12: KEYWORDS, DEPLOYMENT, EXAMS, GLOSSARY, PROGRESS
-    // -------------------------------------------------------------------------
-    let kwSearch = '';
-    function renderKeywords() {
-      const t = T();
-      const list = KEYWORD_CHEAT_SHEET.filter(k => !kwSearch || k.kw.toLowerCase().includes(kwSearch.toLowerCase()) || k.ar.includes(kwSearch) || k.ansAr.includes(kwSearch) || k.ansEn.toLowerCase().includes(kwSearch.toLowerCase()));
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.keywords}</h2>
-        <input type="text" value="${escapeHtml(kwSearch)}" oninput="kwSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search keywords...' : 'البحث عن كلمة مفتاحية...'}" style="margin-bottom: 16px;" />
-        <div class="grid-2">
-          ${list.map(k => {
-            const ansText = languageMode === 'en' ? k.ansEn : (languageMode === 'ar' ? k.ansAr : `${k.ansAr} | ${k.ansEn}`);
-            return `
-              <div class="card" style="margin:0;">
-                <span class="badge">${k.domain}</span>
-                <div class="clue-box" style="margin-top: 8px; margin-bottom: 8px;">🔑 ${escapeHtml(k.kw)}</div>
-                ${languageMode !== 'en' ? `<div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 6px;">${escapeHtml(k.ar)}</div>` : ''}
-                <div style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">➔ ${escapeHtml(ansText)}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderDeployment() {
-      const t = T();
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 14px;">${t.nav.deployment}</h2>
-        <div class="grid-2">
-          ${DEPLOYMENT_TOPICS.map(item => `
-            <div class="card" style="margin:0;">
-              <strong style="color: var(--primary); display: block; margin-bottom: 8px;">${escapeHtml(languageMode === 'en' ? item.titleEn : (languageMode === 'ar' ? item.titleAr : `${item.titleAr} (${item.titleEn})`))}</strong>
-              <p style="font-size: 0.88rem;">${escapeHtml(languageMode === 'en' ? item.descEn : item.descAr)}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderExams() {
-      const t = T();
-      if (examState.status === 'setup') {
-        return `
-          <div class="card" style="max-width: 740px; margin: 0 auto;">
-            <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 10px;">${t.nav.exams}</h2>
-            <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">
-              ${languageMode === 'en'
-                ? 'Choose between the 120-question (3-hour) proctored format or a 140-question (3.5-hour) extended drill.'
-                : 'اختر بين صيغة 120 سؤالاً (3 ساعات) أو تدريب مطوّل من 140 سؤالاً (3.5 ساعات).'}
-            </p>
-            <div class="grid-2" style="margin-bottom: 14px;">
-              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'standard120' ? 'border-color: var(--primary); background: var(--primary-soft);' : ''}" onclick="examState.type='standard120'; examState.count=120; examState.mins=180; renderView();">
-                <strong>${languageMode === 'en' ? '120 Questions • 3 Hours' : '120 سؤالاً • 3 ساعات'}</strong>
-                <div style="font-size: 0.8rem; color: var(--muted);">Proctored MCQ Format</div>
-              </button>
-              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'extended140' ? 'border-color: var(--accent); background: var(--accent-soft);' : ''}" onclick="examState.type='extended140'; examState.count=140; examState.mins=210; renderView();">
-                <strong>${languageMode === 'en' ? '140 Questions • 3.5 Hours' : '140 سؤالاً • 3.5 ساعات'}</strong>
-                <div style="font-size: 0.8rem; color: var(--muted);">Extended Drill</div>
-              </button>
-            </div>
-            <button type="button" class="btn-primary" style="width: 100%;" onclick="startExam()">${languageMode === 'en' ? 'Start Exam' : 'بدء الاختبار الآن'}</button>
-          </div>
-        `;
-      }
-
-      if (examState.status === 'running') {
-        const q = examState.questions[examState.idx];
-        const m = Math.floor(examState.secLeft / 60);
-        const s = examState.secLeft % 60;
-        const exKey = 'ex-' + examState.idx;
-        return `
-          <div style="max-width: 900px; margin: 0 auto;">
-            <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <strong>${examState.idx + 1} / ${examState.questions.length} • ${m}:${String(s).padStart(2, '0')}</strong>
-              <button type="button" class="btn-primary" onclick="finishExam()">${languageMode === 'en' ? 'Finish Exam' : 'تسليم الاختبار'}</button>
-            </div>
-
-            <div class="card">
-              ${renderQuestionBlock(q)}
-              ${q.options.map((opt, idx) => {
-                const elim = isOptionEliminated(exKey, idx);
-                return `
-                  <div class="option-row">
-                    <button type="button" class="option-btn ${examState.answers[examState.idx] === idx ? 'selected' : ''} ${elim ? 'eliminated' : ''}" onclick="examState.answers[examState.idx]=${idx}; renderView();">
-                      <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                      <div style="flex: 1;">${renderOptionLabel(opt)}</div>
-                    </button>
-                    <button type="button" class="elim-btn" onclick="toggleEliminateOption('${exKey}', ${idx})">${t.eliminateBtn}</button>
-                  </div>
-                `;
-              }).join('')}
-              <div style="display: flex; justify-content: space-between; margin-top: 12px;">
-                <button type="button" class="btn-secondary" ${examState.idx === 0 ? 'disabled' : ''} onclick="examState.idx--; renderView();">${languageMode === 'en' ? '← Prev' : '→ السابق'}</button>
-                <button type="button" class="btn-accent" ${examState.idx >= examState.questions.length - 1 ? 'disabled' : ''} onclick="examState.idx++; renderView();">${languageMode === 'en' ? 'Next →' : 'التالي ←'}</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="card" style="max-width: 720px; margin: 0 auto; text-align: center;">
-          <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);">${examState.report.score}%</div>
-          <p style="font-size: 0.88rem; color: var(--muted); margin: 8px 0 14px;">${examState.report.correct} / ${examState.report.total}</p>
-          <button type="button" class="btn-primary" onclick="examState.status='setup'; renderView();">${languageMode === 'en' ? 'New Exam' : 'بدء اختبار جديد'}</button>
-        </div>
-      `;
-    }
-
-    function startExam() {
-      const src = SCENARIO_BANK;
-      const qs = [];
-      for (let i = 0; i < examState.count; i++) qs.push(src[i % src.length]);
-      examState.questions = qs;
-      examState.answers = {};
-      examState.idx = 0;
-      examState.secLeft = examState.mins * 60;
-      examState.status = 'running';
-      if (examState.timer) clearInterval(examState.timer);
-      examState.timer = setInterval(() => {
-        if (examState.secLeft <= 1) finishExam();
-        else { examState.secLeft--; renderView(); }
-      }, 1000);
-      renderView();
-    }
-
-    function finishExam() {
-      if (examState.timer) clearInterval(examState.timer);
-      let correct = 0;
-      examState.questions.forEach((q, i) => {
-        const ok = examState.answers[i] === q.correct;
-        if (ok) correct++;
-        if (examState.answers[i] !== undefined) recordAnswer(q.id + '-' + i, q.domainId, ok);
-      });
-      const score = Math.round((correct / examState.questions.length) * 100);
-      examState.report = { score, correct, total: examState.questions.length };
-      userProgress.examHistory.unshift(examState.report);
-      saveProgress();
-      examState.status = 'report';
-      renderView();
-    }
-
-    let glossSearch = '';
-    function renderGlossary() {
-      const t = T();
-      const list = GLOSSARY_TERMS.filter(item => !glossSearch || item.en.toLowerCase().includes(glossSearch.toLowerCase()) || item.ar.includes(glossSearch) || item.descAr.includes(glossSearch) || item.descEn.toLowerCase().includes(glossSearch.toLowerCase()));
-      return `
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 12px;">${t.nav.glossary} (${userProgress.masteredTerms.length}/${GLOSSARY_TERMS.length})</h2>
-        <input type="text" value="${escapeHtml(glossSearch)}" oninput="glossSearch=this.value; renderView();" placeholder="${languageMode === 'en' ? 'Search terms...' : 'البحث عن مصطلح...'}" style="margin-bottom: 16px;" />
-        <div class="grid-2">
-          ${list.map(item => {
-            const done = userProgress.masteredTerms.includes(item.id);
-            const heading = languageMode === 'en' ? item.en : (languageMode === 'ar' ? item.ar : `${item.en} — ${item.ar}`);
-            const desc = languageMode === 'en' ? item.descEn : item.descAr;
-            return `
-              <div class="card" style="margin:0;">
-                <strong style="color: var(--primary); display: block; margin-bottom: 6px;">${escapeHtml(heading)}</strong>
-                <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">${escapeHtml(desc)}</p>
-                <button type="button" class="${done ? 'btn-primary' : 'btn-secondary'}" style="font-size: 0.78rem;" onclick="toggleTermMastered('${item.id}')">
-                  ${done ? (languageMode === 'en' ? 'Mastered ✓' : 'متقن ✓') : (languageMode === 'en' ? 'Mark Mastered' : 'تحديد كمتقن')}
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function toggleTermMastered(id) {
-      const idx = userProgress.masteredTerms.indexOf(id);
-      if (idx >= 0) userProgress.masteredTerms.splice(idx, 1);
-      else userProgress.masteredTerms.push(id);
-      saveProgress();
-      renderView();
-    }
-
-    function renderProgress() {
-      const t = T();
-      return `
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <div>
-              <h2 style="font-size: 1.35rem; font-weight: 900;">${t.nav.progress}</h2>
-              <div style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(currentUser.displayName)} • ${studyDurationDays} ${languageMode === 'en' ? 'days' : 'أيام'}</div>
-            </div>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" class="btn-primary" onclick="exportProgressJson()">${languageMode === 'en' ? 'Export JSON' : 'تصدير JSON'}</button>
-              <button type="button" class="btn-secondary" style="color: var(--danger);" onclick="resetUserProgress()">${languageMode === 'en' ? 'Reset' : 'تصفير'}</button>
-            </div>
-          </div>
-
-          ${DOMAINS.map(d => {
-            const done = d.lessons.filter(l => userProgress.completedLessons.includes(l.id)).length;
-            const pct = Math.round((done / d.lessons.length) * 100);
-            const title = languageMode === 'en' ? d.titleEn : d.titleAr;
-            return `
-              <div style="margin-bottom: 12px;">
-                <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800;">
-                  <span>${d.code}: ${escapeHtml(title)} (${d.weight})</span>
-                  <span>${pct}% (${done}/${d.lessons.length})</span>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function exportProgressJson() {
-      const blob = new Blob([JSON.stringify(userProgress, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'AI-Engineer-Academy-' + currentUser.username + '.json';
-      a.click();
-    }
-
-    function resetUserProgress() {
-      userProgress = defaultProgress();
-      saveProgress();
-      renderView();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      if (Storage.get('aiea_dark', false)) {
-        document.documentElement.classList.add('dark');
-      }
-      closeMobileSidebar();
-      applyPageDirectionAndChrome();
-      if (currentUser && currentUser.username) {
-        loginSuccess(currentUser);
-      }
-    });
-  </script>
-</body>
-</html>
+        const dom = i % 3 === 0 ? DOMAINS[3] : DOMAINS
