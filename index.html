@@ -7,61 +7,61 @@
   <title>منصة التحضير لشارة مهندس الذكاء الاصطناعي — نورة عايض الشهراني</title>
   <style>
     /* =====================================================================
-       WARM AMBER & MOSS PALETTE (#664139, #AFA985, #959EA5)
+       SOFT PISTACHIO PALETTE (#DCE6D5, #C6D4BC, #5F7A56)
        ===================================================================== */
     :root {
-      --bg: #f4f1ea;
-      --surface: #fbf9f5;
-      --surface-2: #eae5da;
-      --border: #d5cfc2;
-      --text: #2c211d;
-      --muted: #665850;
+      --bg: #f3f6f0;
+      --surface: #fcfdfb;
+      --surface-2: #e8efe2;
+      --border: #cdd8c5;
+      --text: #1e2920;
+      --muted: #546356;
 
-      /* Core Brand & Accent Colors: Amber & Moss */
-      --primary: #664139;
-      --primary-hover: #4e302a;
-      --primary-soft: rgba(102, 65, 57, 0.11);
+      /* Core Brand & Accent Colors: Soft Pistachio */
+      --primary: #4f6b47;
+      --primary-hover: #3d5437;
+      --primary-soft: rgba(79, 107, 71, 0.11);
 
-      --moss: #7e7858;
-      --moss-bright: #AFA985;
-      --moss-soft: rgba(175, 169, 133, 0.24);
+      --pistachio: #7f9c75;
+      --pistachio-bright: #dce6d5;
+      --pistachio-mid: #c6d4bc;
+      --pistachio-soft: rgba(198, 212, 188, 0.36);
 
-      --slate-blue: #68737b;
-      --slate-bright: #959EA5;
-      --slate-soft: rgba(149, 158, 165, 0.22);
+      --sage-slate: #677d72;
+      --sage-soft: rgba(103, 125, 114, 0.14);
 
-      --danger: #8b3333;
-      --danger-soft: rgba(139, 51, 51, 0.11);
-      --success: #4f5d3c;
-      --success-soft: rgba(175, 169, 133, 0.28);
-      --shadow: 0 10px 26px -10px rgba(102, 65, 57, 0.12);
+      --danger: #943b3b;
+      --danger-soft: rgba(148, 59, 59, 0.11);
+      --success: #3e6338;
+      --success-soft: rgba(127, 156, 117, 0.24);
+      --shadow: 0 10px 26px -10px rgba(46, 68, 42, 0.11);
     }
 
     html.dark {
-      --bg: #181412;
-      --surface: #221d1a;
-      --surface-2: #2c2622;
-      --border: #433a34;
-      --text: #ece7de;
-      --muted: #b5aba0;
+      --bg: #141914;
+      --surface: #1c231c;
+      --surface-2: #252e25;
+      --border: #374537;
+      --text: #e7eee5;
+      --muted: #a6b5a5;
 
-      --primary: #c79a8b;
-      --primary-hover: #b28272;
-      --primary-soft: rgba(199, 154, 139, 0.16);
+      --primary: #a9c79f;
+      --primary-hover: #93b588;
+      --primary-soft: rgba(169, 199, 159, 0.15);
 
-      --moss: #AFA985;
-      --moss-bright: #AFA985;
-      --moss-soft: rgba(175, 169, 133, 0.16);
+      --pistachio: #9eb995;
+      --pistachio-bright: #c6d4bc;
+      --pistachio-mid: #8da685;
+      --pistachio-soft: rgba(158, 185, 149, 0.16);
 
-      --slate-blue: #959EA5;
-      --slate-bright: #959EA5;
-      --slate-soft: rgba(149, 158, 165, 0.16);
+      --sage-slate: #8ca398;
+      --sage-soft: rgba(140, 163, 152, 0.15);
 
       --danger: #e28a8a;
       --danger-soft: rgba(226, 138, 138, 0.15);
-      --success: #c5c09e;
-      --success-soft: rgba(175, 169, 133, 0.18);
-      --shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+      --success: #b4d4a8;
+      --success-soft: rgba(158, 185, 149, 0.18);
+      --shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.52);
     }
 
     *, *::before, *::after {
@@ -78,11 +78,11 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, var(--moss-soft), transparent 36%),
-        radial-gradient(circle at 88% 12%, var(--slate-soft), transparent 38%),
+        radial-gradient(circle at 12% 8%, var(--pistachio-soft), transparent 36%),
+        radial-gradient(circle at 88% 12%, var(--sage-soft), transparent 38%),
         var(--bg);
       color: var(--text);
-      line-height: 1.78;
+      line-height: 1.8;
       min-height: 100vh;
       overflow-x: hidden;
       padding-bottom: 84px;
@@ -135,15 +135,15 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
-      background: var(--moss-soft);
+      background: var(--pistachio-soft);
       color: var(--primary);
       border: 1px solid var(--border);
       max-width: 100%;
     }
 
     .kw-mark {
-      background: var(--moss-bright);
-      color: #261d19;
+      background: var(--pistachio-bright);
+      color: #1e2920;
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 800;
@@ -162,14 +162,14 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.8rem;
-      box-shadow: 0 4px 12px rgba(102, 65, 57, 0.08);
+      box-shadow: 0 4px 12px rgba(46, 68, 42, 0.07);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .linkedin-btn:hover {
       transform: translateY(-1px);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(102, 65, 57, 0.15);
+      box-shadow: 0 8px 18px rgba(46, 68, 42, 0.14);
     }
 
     .linkedin-mark {
@@ -180,7 +180,7 @@
       height: 24px;
       border-radius: 7px;
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.85rem;
       font-weight: 900;
@@ -189,7 +189,7 @@
       flex-shrink: 0;
     }
     html.dark .linkedin-mark {
-      color: #181412;
+      color: #141914;
     }
 
     .site-footer {
@@ -228,11 +228,11 @@
     .switch-pill:hover { color: var(--text); }
     .switch-pill.active {
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
     }
     html.dark .switch-pill.active {
       background: var(--primary);
-      color: #181412;
+      color: #141914;
     }
 
     #auth-screen {
@@ -266,8 +266,8 @@
     }
 
     .note-banner {
-      background: var(--moss-soft);
-      border: 1px solid var(--moss);
+      background: var(--pistachio-soft);
+      border: 1px solid var(--pistachio);
       color: var(--text);
       border-radius: 16px;
       padding: 13px 15px;
@@ -282,16 +282,16 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
       font-weight: 900;
       padding: 10px 18px;
       font-size: 0.88rem;
     }
     html.dark .btn-primary {
       background: var(--primary);
-      color: #181412;
+      color: #141914;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fbf9f5; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fcfdfb; }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -303,15 +303,15 @@
     .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
 
     .btn-accent {
-      background: var(--slate-blue);
-      color: #fbf9f5;
+      background: var(--sage-slate);
+      color: #fcfdfb;
       font-weight: 800;
       padding: 8px 14px;
       font-size: 0.82rem;
     }
     html.dark .btn-accent {
-      background: var(--slate-bright);
-      color: #181412;
+      background: var(--pistachio);
+      color: #141914;
     }
 
     #app-screen {
@@ -346,7 +346,7 @@
       height: 42px;
       border-radius: 14px;
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -354,7 +354,7 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
-    html.dark .brand-logo { color: #181412; }
+    html.dark .brand-logo { color: #141914; }
 
     .topbar-actions {
       display: flex;
@@ -376,7 +376,7 @@
       position: fixed;
       inset: 0;
       z-index: 38;
-      background: rgba(44, 33, 29, 0.35);
+      background: rgba(20, 28, 20, 0.35);
     }
 
     .sidebar {
@@ -407,12 +407,12 @@
     .nav-btn:hover { background: var(--surface-2); color: var(--text); }
     .nav-btn.active {
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
       font-weight: 900;
     }
     html.dark .nav-btn.active {
       background: var(--primary);
-      color: #181412;
+      color: #141914;
     }
 
     .main-content {
@@ -473,7 +473,7 @@
       width: 28px;
       height: 28px;
       border-radius: 9px;
-      background: var(--moss-soft);
+      background: var(--pistachio-soft);
       color: var(--primary);
       font-weight: 900;
       font-size: 0.84rem;
@@ -498,8 +498,17 @@
       margin-bottom: 9px;
     }
 
+    .diff-callout {
+      background: var(--pistachio-soft);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
     .formula-box {
-      background: var(--slate-soft);
+      background: var(--sage-soft);
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
@@ -571,13 +580,13 @@
 
     .cal-cell.active {
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
       border-color: var(--primary);
     }
-    html.dark .cal-cell.active { color: #181412; }
+    html.dark .cal-cell.active { color: #141914; }
 
     .hero-banner {
-      background: linear-gradient(125deg, var(--moss-soft) 0%, var(--surface) 52%, var(--slate-soft) 100%);
+      background: linear-gradient(125deg, var(--pistachio-soft) 0%, var(--surface) 52%, var(--sage-soft) 100%);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 24px;
@@ -619,7 +628,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--slate-soft);
+      background: var(--sage-soft);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 4px 11px;
@@ -641,7 +650,7 @@
     }
 
     .ar-box {
-      background: var(--moss-soft);
+      background: var(--pistachio-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 13px 15px;
@@ -724,6 +733,37 @@
       border-top: 1px solid var(--border);
     }
 
+    .mistake-review-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--danger);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: start;
+    }
+
+    .ans-pill-wrong {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ans-pill-right {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
     #bottom-timer-dock {
       position: fixed;
       bottom: 0;
@@ -739,7 +779,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 -6px 20px rgba(102, 65, 57, 0.08);
+      box-shadow: 0 -6px 20px rgba(46, 68, 42, 0.08);
     }
 
     .timer-readout {
@@ -767,7 +807,7 @@
       inset-inline-start: 18px;
       z-index: 60;
       background: var(--primary);
-      color: #fbf9f5;
+      color: #fcfdfb;
       padding: 11px 18px;
       border-radius: 14px;
       font-weight: 800;
@@ -775,13 +815,13 @@
       box-shadow: var(--shadow);
       max-width: calc(100vw - 36px);
     }
-    html.dark .toast { color: #181412; }
+    html.dark .toast { color: #141914; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 55;
-      background: rgba(44, 33, 29, 0.45);
+      background: rgba(20, 28, 20, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -995,7 +1035,7 @@
       </div>
       <p id="share-modal-desc" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;"></p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fbf9f5; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
+        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fcfdfb; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
         <button type="button" id="btn-copy-invite" class="btn-accent" onclick="copyShareInvite()"></button>
       </div>
       <div id="share-preview-text" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.78rem; white-space: pre-line;"></div>
@@ -1075,7 +1115,7 @@
         },
         heroTag: 'اختبار حضوري مراقب • 120 سؤالاً (3 ساعات) / محاكي 140 سؤالاً • سيناريوهات عملية',
         heroTitle: 'الاستعداد العملي لشارة مهندس الذكاء الاصطناعي (SDAIA)',
-        heroDesc: 'ملخص شامل للمحاور والمصطلحات، وتجارب المختبرين السابقين، وخطوات الحل الست، وتشخيص نقاط الضعف بناءً على إجاباتك وتقدمك.',
+        heroDesc: 'افهم الفكرة والفرق بعمق بدل الحفظ المجرد، مع مراجعة شاملة للمحاور والمصطلحات وتجارب المختبرين السابقين وتشخيص نقاط ضعفك.',
         startCurriculum: 'بدء المناهج / الدروس الآن ←',
         startFundamentals: '🧠 أساسيات المبتدئين',
         startGlossary: '📖 المصطلحات التقنية',
@@ -1102,7 +1142,7 @@
         dockPause: '⏸ إيقاف المؤقت',
         dockReset: '↺ تصفير المؤقت',
         eliminateBtn: 'شطب',
-        scenarioTag: 'موقف عملي واقعي • قرار هندسي'
+        scenarioTag: 'سيناريو واقعي من تجارب المختبرين'
       },
       en: {
         brandTitle: 'AI Engineer Badge Prep Platform',
@@ -1143,7 +1183,7 @@
         },
         heroTag: 'Proctored Exam • 120 MCQs (3 hrs) / 140-Q Simulator • Scenario-Based',
         heroTitle: 'Prepare for the AI Engineer Badge (SDAIA)',
-        heroDesc: 'Domain + glossary summary, past test-takers’ takeaways, 6-step decision method, and personalized weakness diagnostics based on your answers and progress.',
+        heroDesc: 'Understand concepts and core differences deeply rather than memorizing—built for both beginners and experienced engineers.',
         startCurriculum: 'Start Curriculum / Lessons →',
         startFundamentals: '🧠 Beginner Basics',
         startGlossary: '📖 Glossary',
@@ -1211,7 +1251,7 @@
         },
         heroTag: 'اختبار حضوري مراقب • 120 سؤالاً (3 ساعات) / محاكي 140 سؤالاً • سيناريوهات عملية',
         heroTitle: 'الاستعداد العملي لشارة مهندس الذكاء الاصطناعي (SDAIA)',
-        heroDesc: 'ملخص شامل للمحاور والمصطلحات، وتجارب المختبرين السابقين، وطريقة الحل الست، وقائمة نقاط ضعفك بناءً على إجاباتك وتقدمك.',
+        heroDesc: 'افهم المفهوم والفرق بعمق بعيداً عن الحفظ المجرد، مع مراجعة الأخطاء في نهاية المحاكي وشرح سبب صحة الإجابة.',
         startCurriculum: 'بدء المناهج / الدروس الآن ←',
         startFundamentals: '🧠 أساسيات المبتدئين',
         startGlossary: '📖 المصطلحات التقنية',
@@ -1291,74 +1331,74 @@
     const BEGINNER_AI_BASICS = [
       {
         id: 'b1',
-        tagAr: 'تأسيس سريع • تعلم الآلة',
-        tagEn: 'Foundations • ML Paradigms',
-        titleAr: 'Supervised مقابل Unsupervised مقابل Reinforcement Learning',
-        titleEn: 'Supervised vs. Unsupervised vs. Reinforcement Learning',
-        simpleAr: 'Supervised: نتعلم من أمثلة محلولة مسبقاً (مُعلّمة). Unsupervised: نكتشف أنماطاً أو مجموعات بدون إجابات جاهزة. RL: يتعلم عبر التجربة والمكافأة أو العقوبة.',
-        simpleEn: 'Supervised learns from labeled examples; Unsupervised discovers hidden clusters/structure without labels; RL learns via trial, rewards, and penalties.',
-        analogyAr: 'Supervised = حل مسائل محلولة في كتاب. Unsupervised = فرز ألعاب متشابهة في صناديق بدون ملصقات. RL = تدريب بمكافأة عند الجلوس الصحيح.',
-        analogyEn: 'Supervised = solved workbook examples. Unsupervised = sorting mixed items without labels. RL = reward-based trial and error.',
+        tagAr: 'فهم الأساس • أنماط التعلم',
+        tagEn: 'Core Understanding • ML Paradigms',
+        titleAr: 'الفرق الحقيقي بين Supervised و Unsupervised و Reinforcement',
+        titleEn: 'True Difference: Supervised vs. Unsupervised vs. Reinforcement',
+        simpleAr: 'الفرق الجوهري هو وجود "إجابة صحيحة مسبقة" أو "اكتشاف ذاتي" أو "مكافأة من بيئة تفاعلية". في Supervised نملك أمثلة محلولة (Labels)؛ في Unsupervised نجمع المتشابهات بدون إجابات مسبقة؛ في RL يتعلم الوكيل عبر التجربة والمكافأة أو العقوبة.',
+        simpleEn: 'The core difference is having known labels, discovering structure without labels, or learning via rewards in an interactive environment.',
+        analogyAr: 'تخيل معلماً يعطيك مسائل محلولة لتتعلم الطريقة (Supervised)، مقابل تفريغ كرات بألوان وأحجام مختلفة وتقسيمها لمجموعات بنفسك (Unsupervised)، مقابل تدريب لعبة تتقدم كلما اتخذت قراراً صحيحاً وتتراجع عند الخطأ (RL).',
+        analogyEn: 'Solved examples = Supervised; grouping mixed items by similarity without labels = Unsupervised; reward/penalty trial in an environment = RL.',
         clueAr: 'labeled target = Supervised | unlabeled clusters/anomalies = Unsupervised | reward/environment = RL.'
       },
       {
         id: 'b2',
-        tagAr: 'تأسيس سريع • أنواع المخرجات',
-        tagEn: 'Foundations • Task Types',
-        titleAr: 'Classification (تصنيف) مقابل Regression (انحدار)',
-        titleEn: 'Classification vs. Regression',
-        simpleAr: 'Classification تتوقع فئة أو اختياراً محدداً (احتيال أو سليم). Regression تتوقع رقماً مستمراً (سعر منزل، طلب، تكلفة).',
-        simpleEn: 'Classification predicts discrete classes (fraud vs normal); Regression predicts continuous numbers (price, demand).',
-        analogyAr: 'Classification مثل اختيار فئة أو قرار، بينما Regression مثل قراءة مؤشر رقمي مستمر.',
-        analogyEn: 'Classification chooses a discrete category; Regression predicts a continuous numeric value.',
+        tagAr: 'فهم الأساس • نوع المخرج',
+        tagEn: 'Core Understanding • Task Types',
+        titleAr: 'متى يكون القرار Classification ومتى يكون Regression؟',
+        titleEn: 'When Is It Classification vs. Regression?',
+        simpleAr: 'اسأل نفسك: هل النتيجة "فئة أو اختيار محدد" أم "قيمة رقمية مستمرة"؟ اختيار فئة (احتيال/سليم) = Classification. توقع قيمة مستمرة (سعر، طلب، زمن) = Regression.',
+        simpleEn: 'Ask whether the output is a discrete category/class (Classification) or a continuous numeric quantity (Regression).',
+        analogyAr: 'تصنيف الرسائل إلى "مهمة" أو "غير مهمة" هو Classification، بينما تقدير قيمة الفاتورة المتوقعة بالريال هو Regression.',
+        analogyEn: 'Tagging messages into categories is Classification; estimating a continuous bill amount is Regression.',
         clueAr: 'class/category = Classification | continuous number = Regression.'
       },
       {
         id: 'b3',
-        tagAr: 'تأسيس سريع • تقسيم البيانات',
-        tagEn: 'Foundations • Data Splits',
-        titleAr: 'Train / Validation / Test ومنع تسرب البيانات (Leakage)',
-        titleEn: 'Train, Validation & Test Sets + Leakage Prevention',
-        simpleAr: 'Train لتدريب النموذج، Validation لضبط الإعدادات والمقارنة، و Test للتقييم النهائي على بيانات لم تُرَ مسبقاً. قسّم أولاً ثم طبّق scaler/imputer على التدريب فقط.',
-        simpleEn: 'Train fits weights, Validation tunes hyperparameters, and Test measures final unseen generalization. Split first, then fit scalers/imputers on train only.',
-        analogyAr: 'بروفة التدريب لا يجب أن تحتوي أسئلة الاختبار النهائي حتى لا يظهر النموذج بمستوى وهمي.',
-        analogyEn: 'Leaking test info into training inflates scores artificially and fails in production.',
+        tagAr: 'فهم الأساس • سلامة التقييم',
+        tagEn: 'Core Understanding • Data Splits & Leakage',
+        titleAr: 'لماذا نقسم البيانات أولاً قبل أي معالجة؟ (Data Leakage)',
+        titleEn: 'Why Split Before Any Preprocessing? (Data Leakage)',
+        simpleAr: 'إذا حسبت المتوسط أو الانحراف أو عوّضت القيم المفقودة باستخدام بيانات الاختبار، تكون قد سرّبت معلومات المستقبل إلى التدريب؛ فتبدو النتيجة ممتازة في التجربة وتنهار في الواقع.',
+        simpleEn: 'Computing scalers or imputers using test data leaks future information into training, creating fake confidence that fails in production.',
+        analogyAr: 'كأن تراجع ورقة الاختبار الفعلي قبل دخول القاعة ثم تقول إنك متفوق؛ التقسيم أولاً يضمن اختبار النموذج على بيانات لم يرها نهائياً.',
+        analogyEn: 'Like inspecting the test key before sitting the exam; splitting first ensures evaluation on truly unseen data.',
         clueAr: 'Split first + fit scaler/imputer on train only = Prevents Data Leakage.'
       },
       {
         id: 'b4',
-        tagAr: 'تأسيس سريع • مقاييس الأداء',
-        tagEn: 'Foundations • Precision & Recall',
-        titleAr: 'Precision مقابل Recall ومتى نختار كل منهما؟',
-        titleEn: 'Precision vs. Recall in Practice',
-        simpleAr: 'Precision = TP/(TP+FP) (دقة التنبؤ الإيجابي). Recall = TP/(TP+FN) (القدرة على التقاط الحالات الإيجابية الفعلية). مع احتيال نادر (1%) وتكلفة عالية لتفويت الحالات، نركز على Recall و PR-AUC.',
-        simpleEn: 'Precision = TP/(TP+FP); Recall = TP/(TP+FN). With rare fraud (~1%) and costly misses, prioritize Recall and PR-AUC.',
-        analogyAr: 'تفويت حالة احتيال حقيقية (FN) أغلى من مراجعة إضافية عند وجود خطر مرتفع.',
-        analogyEn: 'Missing a true positive case (FN) is costly when catching all cases matters most.',
+        tagAr: 'فهم الأساس • مقاييس الأداء',
+        tagEn: 'Core Understanding • Precision vs Recall',
+        titleAr: 'كيف تفهم الفرق بين Precision و Recall بدون حفظ أعمى؟',
+        titleEn: 'Understanding Precision vs. Recall Intuitively',
+        simpleAr: 'Precision يسأل: "من بين كل مرة قال فيها النموذج نعم، كم مرة كان محقاً؟" Recall يسأل: "من بين كل الحالات التي هي فعلاً نعم، كم واحدة التقطها النموذج؟" عند ندرة الحالات (مثل 1% احتيال) وتكلفة عالية للتفويت، نركز على Recall و PR-AUC.',
+        simpleEn: 'Precision asks how many predicted positives are actually true; Recall asks how many actual positives were caught. With rare events (e.g., 1% fraud) and costly misses, prioritize Recall and PR-AUC.',
+        analogyAr: 'إذا كان تفويت حالة احتيال حقيقية يسبب خسارة فادحة، فالتقاط معظم الحالات الفعلية (Recall مرتفع) أولوية قصوى.',
+        analogyEn: 'When missing a true case is expensive, catching as many real positives as possible (high Recall) is critical.',
         clueAr: '1% fraud + costly missed cases = High Recall & PR-AUC.'
       },
       {
         id: 'b5',
-        tagAr: 'تأسيس سريع • الذكاء التوليدي',
-        tagEn: 'Foundations • RAG vs Fine-Tuning',
-        titleAr: 'RAG مقابل Fine-Tuning (PEFT / LoRA)',
-        titleEn: 'RAG vs. Fine-Tuning (PEFT / LoRA)',
-        simpleAr: 'معرفة تتغير كثيرًا أو تحتاج مصدر موثق = RAG. تغيير أسلوب أو نبرة أو صياغة = Fine-tuning / PEFT / LoRA.',
-        simpleEn: 'Frequently changing knowledge or source citations = RAG. Changing tone, style, or formatting = Fine-tuning / PEFT / LoRA.',
-        analogyAr: 'الرجوع لملف سياسات محدث للإجابة مع ذكر المرجع = RAG؛ تدريب كاتب على أسلوب صياغة محدد = Fine-tuning.',
-        analogyEn: 'Looking up updated policy docs with citations = RAG; adapting writing style/tone = Fine-tuning.',
+        tagAr: 'فهم الأساس • النماذج التوليدية',
+        tagEn: 'Core Understanding • RAG vs Fine-Tuning',
+        titleAr: 'متى نختار RAG ومتى نختار Fine-Tuning / LoRA؟',
+        titleEn: 'When to Pick RAG vs. Fine-Tuning / LoRA',
+        simpleAr: 'الفرق بسيط جداً: إذا كانت المشكلة أن النموذج يحتاج "معلومة جديدة أو متحدثة مع مصدر موثق"، فالحل RAG. إذا كانت المشكلة أن النموذج يحتاج "أسلوباً أو نبرة أو صياغة محددة"، فالحل Fine-Tuning / PEFT / LoRA.',
+        simpleEn: 'Use RAG when the model needs fresh/changing facts or source citations; use Fine-Tuning / PEFT / LoRA to adapt tone, style, or output format.',
+        analogyAr: 'إعطاء موظف دليل لوائح محدث ليقرأ منه ويوثق المصدر = RAG؛ تدريبه على أسلوب صياغة خطابات رسمية = Fine-Tuning.',
+        analogyEn: 'Giving updated policy docs with citations = RAG; training consistent tone/formatting = Fine-Tuning.',
         clueAr: 'changing facts + citations = RAG | style/tone/format = Fine-tune / LoRA.'
       },
       {
         id: 'b6',
-        tagAr: 'تأسيس سريع • التشغيل والمراقبة',
-        tagEn: 'Foundations • Drift, Rollouts & Governance',
-        titleAr: 'Data/Concept Drift، النشر الآمن، ومبادئ سدايا',
-        titleEn: 'Drift, Safe Rollouts & SDAIA AI Principles',
-        simpleAr: 'Data Drift تغير المدخلات؛ Concept Drift تغير العلاقة/النتيجة. Shadow بلا أثر على المستخدم، Canary تدريجي، Blue-Green تبديل سريع. ومبادئ سدايا تشمل العدالة والخصوصية والأمن والشفافية والمساءلة والموثوقية والمنفعة.',
-        simpleEn: 'Data Drift shifts inputs; Concept Drift shifts input-target mapping. Shadow = zero impact, Canary = gradual ramp, Blue-Green = fast switch. SDAIA principles cover Fairness, Privacy & Security, Transparency & Explainability, Accountability, Reliability & Safety, Humanity, and Social & Environmental Benefits.',
-        analogyAr: 'مراقبة النموذج بعد النشر ضرورية لأن العالم يتغير باستمرار.',
-        analogyEn: 'Post-deployment monitoring is essential because real-world data and relationships evolve.',
+        tagAr: 'فهم الأساس • التشغيل والحوكمة',
+        tagEn: 'Core Understanding • Drift, Rollouts & Governance',
+        titleAr: 'الفرق بين Data Drift و Concept Drift واستراتيجيات النشر',
+        titleEn: 'Data Drift vs. Concept Drift & Rollout Patterns',
+        simpleAr: 'في Data Drift تتغير المدخلات نفسها. في Concept Drift تبقى المدخلات مشابهة لكن "العلاقة أو النتيجة" تتغير مما يستدعي إعادة تدريب أو تسميات جديدة. وفي النشر: Shadow بلا أثر على المستخدم، Canary توسع تدريجي، Blue-Green بيئتان وتحويل سريع.',
+        simpleEn: 'Data Drift shifts input distributions; Concept Drift shifts the target relationship despite similar inputs. For rollouts: Shadow = zero user impact, Canary = gradual ramp, Blue-Green = two environments with fast switch.',
+        analogyAr: 'تغير أعمار المستخدمين (Data Drift) يختلف عن تغير سلوكهم الشرائي تجاه نفس المنتج (Concept Drift).',
+        analogyEn: 'A shift in user demographics (Data Drift) differs from a shift in how users respond to an offer (Concept Drift).',
         clueAr: 'SHAP/LIME = single prediction explainability | No data sharing = Federated Learning.'
       }
     ];
@@ -1435,7 +1475,7 @@
     ];
 
     // =========================================================================
-    // 3. CURRICULUM ACROSS ALL 7 DOMAINS
+    // 3. CURRICULUM ACROSS ALL 7 DOMAINS (UNDERSTAND-FIRST + CLEAR DIFFERENCES)
     // =========================================================================
     const DOMAINS = [
       {
@@ -1454,6 +1494,8 @@
             analogyEn: 'Fitting a scaler or imputer across all data before splitting is like peeking at test answers during study—inflating scores while hiding real performance.',
             conceptAr: 'جودة البيانات أولاً (قيم مفقودة، شاذة، هندسة خصائص)، ويجب تقسيم البيانات أولاً ثم تدريب الـ scaler أو imputer على بيانات التدريب فقط لمنع Data Leakage، واستخدام PR-AUC / F1 / Recall / Precision عند عدم التوازن.',
             conceptEn: 'Prioritize data quality (missing values, outliers, feature engineering), split first before fitting scalers/imputers on training data to prevent leakage, and use PR-AUC / F1 / Recall / Precision on imbalanced datasets.',
+            diffBoxAr: 'الفرق الجوهري الذي يجب فهمه: لماذا لا تكفي Accuracy في بيانات غير متوازنة (مثل 99% سليم و1% احتيال)؟ لأن نموذجاً يقول "سليم دائماً" يحصل على 99% دقة لكنه يضيّع الحالات النادرة الحرجة؛ لذلك نستخدم Recall و Precision و F1 و PR-AUC ونفرّق بينهما حسب تكلفة الخطأ.',
+            diffBoxEn: 'Key difference: On 99% negative / 1% positive data, predicting the majority class gives high accuracy while missing critical cases—use Recall, Precision, F1, and PR-AUC instead.',
             formulaEn: 'Precision = TP / (TP + FP)   |   Recall = TP / (TP + FN)   |   F1 = 2 * (P * R) / (P + R)',
             stepsAr: [
               '1. فحص جودة البيانات ومعالجة القيم المفقودة والشاذة وهندسة الخصائص.',
@@ -1544,6 +1586,8 @@
             analogyEn: 'Overfitting memorizes training specifics and fails on new cases; Underfitting fails to capture the underlying pattern even on training data.',
             conceptAr: 'Overfitting يظهر بفجوة كبيرة بين أداء التدريب المرتفع وأداء التحقق المنخفض، بينما Underfitting يظهر بانخفاض الأداء في كليهما.',
             conceptEn: 'Overfitting shows a wide gap between high training performance and lower validation performance; Underfitting shows low performance on both.',
+            diffBoxAr: 'الفرق العملي: في Overfitting النموذج "حفظ" بيانات التدريب فنجح فيها وفشل خارجها (نقلل التعقيد أو نضيف تنظيم/بيانات)؛ في Underfitting النموذج "لم يستوعب" النمط بعد ففشل في التدريب والتحقق معاً (نرفع القدرة أو نحسّن الخصائص).',
+            diffBoxEn: 'Practical difference: Overfitting memorizes training data and fails on unseen data (regularize/simplify); Underfitting fails on both train and validation (increase capacity/features).',
             stepsAr: [
               '1. قارن أداء النموذج على التدريب مقابل التحقق/الاختبار.',
               '2. فجوة كبيرة مع تدريب مرتفع = Overfitting (قلل التعقيد أو زد البيانات/التنظيم).',
@@ -1610,7 +1654,7 @@
                 { en: 'Underfitting; the model needs a much simpler structure.', ar: 'Underfitting؛ النموذج يحتاج بنية أبسط بكثير.' },
                 { en: 'Overfitting; apply regularization or reduce model complexity to improve generalization.', ar: 'Overfitting؛ طبّق التنظيم أو قلل تعقيد النموذج لتحسين التعميم.' },
                 { en: 'Data drift in production.', ar: 'انحراف بيانات في الإنتاج.' },
-                { en: 'Authentication failure.', ar: 'فشل في المصادقة.' }
+                { en: 'Authentication failure.', ar: 'خطأ مصادقة.' }
               ],
               correct: 1,
               explanationAr: 'الفرق الكبير بين التدريب (98%) والتحقق (65%) يشير إلى Overfitting ويُعالج بتقليل فرط التخصيص والتنظيم.',
@@ -1635,6 +1679,8 @@
             analogyEn: 'RAG is like consulting an updated policy manual with citations; fine-tuning is like training a writer to adopt a specific tone or style.',
             conceptAr: 'اختر RAG عندما تكون المعرفة متغيرة أو تتطلب إسناداً لمصدر، واختر Fine-tuning / PEFT / LoRA لتعديل الأسلوب أو النبرة أو الصياغة، مع الإلمام بـ Positional encoding و Vanishing gradients و Residual connections.',
             conceptEn: 'Choose RAG when knowledge changes frequently or requires citations; choose Fine-tuning / PEFT / LoRA for tone, style, or formatting; understand positional encoding, vanishing gradients, and residual connections.',
+            diffBoxAr: 'الفرق الحاسم: RAG يربط النموذج بمصادر ومعلومات تتجدد دون إعادة تدريب أوزانه على كل معلومة؛ أما Fine-tuning / LoRA فيُستخدم لتشكيل طريقة الرد (الأسلوب، النبرة، القالب).',
+            diffBoxEn: 'Key distinction: RAG grounds responses in dynamic external knowledge with citations; Fine-Tuning / LoRA adapts how the model writes (tone, style, format).',
             stepsAr: [
               '1. هل المعرفة تتحدث باستمرار أو تحتاج مصدراً؟ ➔ اختر RAG.',
               '2. هل المطلوب تغيير أسلوب أو نبرة أو صياغة المخرجات؟ ➔ اختر Fine-tuning / PEFT / LoRA.',
@@ -1726,6 +1772,8 @@
             analogyEn: 'Authentication is showing ID at the door (who you are); Authorization is which rooms your badge opens (what you can access).',
             conceptAr: 'في التكامل الهندسي: SLA عقد مع عقوبة، SLO هدف داخلي، SLI الرقم المقاس؛ و Authentication تتحقق من الهوية بينما Authorization تحدد الصلاحيات.',
             conceptEn: 'In integration: SLA is a contract with penalty, SLO is an internal target, SLI is the measured metric; Authentication verifies identity while Authorization controls permissions.',
+            diffBoxAr: 'الفرق الدقيق: يمكن أن ينجح المستخدم في Authentication (أثبت هويته) ثم يُرفض في Authorization (لأنه لا يملك صلاحية الوصول لهذا المورد)؛ وفي الخدمة: SLI هو الرقم الفعلي، SLO هو الهدف الداخلي، و SLA هو الالتزام التعاقدي.',
+            diffBoxEn: 'Clear distinction: A user can pass Authentication (valid identity) yet fail Authorization (lacks permission for a resource); SLI is measured metric, SLO is internal target, and SLA is contractual commitment.',
             stepsAr: [
               '1. قِس الأداء الفعلي عبر SLI، واضبط الهدف الداخلي عبر SLO، والالتزام التعاقدي عبر SLA.',
               '2. تحقق من هوية المستخدم أولاً (Authentication)، ثم تحقق من صلاحياته على المورد (Authorization).'
@@ -1815,6 +1863,8 @@
             analogyEn: 'Shadow mirrors live traffic silently with zero user impact; Canary ramps gradually to a small user share; Blue-Green prepares two environments for fast switch and rollback.',
             conceptAr: 'هذا المحور الأعلى وزناً (18%): ميّز بين Shadow و Canary و Blue-Green، وبين Data Drift (تغير توزيع المدخلات) و Concept Drift (تغير العلاقة أو النتيجة)، واستخدم Feature Store لتطابق خصائص التدريب والتقديم.',
             conceptEn: 'Highest-weight domain (18%): distinguish Shadow, Canary, and Blue-Green rollouts; distinguish Data Drift (input distribution shift) from Concept Drift (target relationship shift); use a Feature Store for training-serving consistency.',
+            diffBoxAr: 'الفرق الجوهري بين Drift ونوعيه: Data Drift يعني أن المدخلات تغيرت (مثل وصول شريحة جديدة)، بينما Concept Drift يعني أن العلاقة بين المدخلات والنتيجة الحقيقية تغيرت حتى لو بقيت المدخلات متشابهة (ويستدعي إعادة تدريب أو تسميات جديدة).',
+            diffBoxEn: 'Core difference: Data Drift means input features shifted; Concept Drift means the relationship between inputs and the true outcome shifted, requiring retraining or fresh labels.',
             stepsAr: [
               '1. اختر استراتيجية النشر حسب القيد: صفر مخاطرة على المستخدم = Shadow، توسع تدريجي = Canary، تبديل سريع بين بيئتين = Blue-Green.',
               '2. راقب الانحراف: تغير المدخلات = Data Drift؛ تغير المعنى أو النتيجة لنفس المدخلات = Concept Drift.',
@@ -1909,6 +1959,8 @@
             analogyEn: 'End-of-day batch reports fit Batch inference; live chat needs Real-time inference; compression trims size while preserving core capability.',
             conceptAr: 'وازن بين Batch و Real-time حسب متطلبات الزمن، واستخدم Quantization / Pruning / Distillation لتقليل الحجم والكلفة مع الحفاظ على الكفاءة.',
             conceptEn: 'Choose between Batch and Real-time based on latency needs, and apply Quantization / Pruning / Distillation to reduce footprint and cost.',
+            diffBoxAr: 'الفرق العملي: Batch يعالج دفعات مجدولة دون انتظار فوري للمستخدم، بينما Real-time يخدم طلباً مباشراً يتطلب استجابة سريعة؛ وفي التصميم نختار دائماً الأبسط والأقل تكلفة ومخاطرة مادام يحقق كل المتطلبات.',
+            diffBoxEn: 'Practical difference: Batch processes scheduled sets without interactive wait, while Real-time serves immediate requests; always favor the simplest, lowest-cost, lowest-risk option meeting all constraints.',
             stepsAr: [
               '1. حدد هل الاستجابة فورية (Real-time) أم مجدولة على دفعات (Batch).',
               '2. عند الحاجة لتقليل الحجم أو الذاكرة أو التكلفة: قارن بين Quantization و Pruning و Distillation واختر الأنسب للقيد.'
@@ -1996,6 +2048,8 @@
             analogyEn: 'Federated learning is like sharing model updates rather than moving sensitive raw data out of its source environment.',
             conceptAr: 'احرص على مبادئ سدايا (Fairness، Privacy and Security، Transparency and Explainability، Accountability، Reliability and Safety، Humanity، Social and Environmental Benefits)، واستخدم SHAP / LIME لتفسير تنبؤ واحد، و Federated Learning عندما يتعذر مشاركة البيانات.',
             conceptEn: 'Apply SDAIA’s principles (Fairness, Privacy & Security, Transparency & Explainability, Accountability, Reliability & Safety, Humanity, Social & Environmental Benefits), use SHAP/LIME for single-prediction explanation, and use Federated Learning when data cannot be shared.',
+            diffBoxAr: 'متى نختار أيهما؟ إذا كان التساؤل "لماذا صدر هذا القرار لحالة واحدة محددة؟" فالجواب SHAP أو LIME؛ وإذا كان القيد "لا نستطيع نقل أو مشاركة البيانات الخام مركزياً" فالجواب Federated Learning.',
+            diffBoxEn: 'When to pick which? Explaining a single prediction = SHAP or LIME; training across isolated datasets that cannot be shared centrally = Federated Learning.',
             stepsAr: [
               '1. إذا كان المطلوب تفسير سبب تنبؤ واحد محدد ➔ SHAP أو LIME.',
               '2. إذا كانت البيانات لا يمكن مشاركتها مركزياً بسبب الخصوصية/الأنظمة ➔ Federated Learning.',
@@ -2085,6 +2139,8 @@
             analogyEn: 'Effective engineers choose the decision that serves the organization’s objective safely within real-world constraints rather than chasing novelty.',
             conceptAr: 'في أسئلة الأعمال والممارسة المهنية: اربط القرار بهدف جهة العمل والقيود المعطاة، واقرأ السطر الأخير بدقة قبل اختيار الإجابة.',
             conceptEn: 'For business and professional practice questions, align decisions with organizational goals and given constraints, and read the last line carefully before answering.',
+            diffBoxAr: 'لماذا يفشل البعض في هذا النوع من الأسئلة؟ لأنهم يختارون خياراً يبدو تقنياً متقدماً لكنه يتعارض مع قيد الوقت أو التكلفة أو الخصوصية أو يتجاهل كلمة EXCEPT / FIRST في السطر الأخير.',
+            diffBoxEn: 'Common mistake: picking an advanced-sounding option that violates time/cost/privacy constraints or misses EXCEPT / FIRST in the final sentence.',
             stepsAr: [
               '1. اقرأ السطر الأخير لتعرف هل المطلوب الأنسب أو الأول أو ما عدا (EXCEPT).',
               '2. اربط القرار بقيمة الأعمال وهدف جهة العمل والقيود المذكورة.'
@@ -2343,12 +2399,12 @@
     ];
 
     // =========================================================================
-    // 5. STATE, THEME (AUTO / LIGHT / DARK), WEAKNESS & NAVIGATION
+    // 5. STATE, THEME (AUTO / LIGHT / DARK), EXAM MISTAKE REVIEW & NAVIGATION
     // =========================================================================
     let currentUser = Storage.get('aiea_active_user', null);
     let userProgress = null;
     let activeTab = 'dashboard';
-    let curriculumDomainFilter = 'ALL'; // 'ALL' shows every domain block with its lessons; or a specific domainId
+    let curriculumDomainFilter = 'ALL';
     let selectedDomainId = 'd1';
     let selectedLessonId = null;
     let studyDurationDays = Storage.get('aiea_study_days', 7);
@@ -2357,7 +2413,7 @@
     let scenarioFilter = 'ALL';
     let keywordMode = true;
     let languageMode = Storage.get('aiea_lang_mode', 'mix');
-    let themeMode = Storage.get('aiea_theme_mode', 'auto'); // 'auto' | 'light' | 'dark'
+    let themeMode = Storage.get('aiea_theme_mode', 'auto');
     let timerInterval = null;
     let timerRunning = false;
     let eliminatedOptions = {};
@@ -2673,6 +2729,13 @@
           <div style="font-size: 0.83rem; color: var(--muted);">${escapeHtml(opt.ar)}</div>
         </div>
       `;
+    }
+
+    function formatSingleOptionText(opt) {
+      if (!opt) return languageMode === 'en' ? 'No answer selected' : 'لم يتم اختيار إجابة';
+      if (languageMode === 'en') return opt.en;
+      if (languageMode === 'ar') return opt.ar;
+      return `${opt.ar} (${opt.en})`;
     }
 
     function computeStats() {
@@ -3070,7 +3133,7 @@
               <p style="font-size: 0.85rem; color: var(--muted);">
                 ${languageMode === 'en'
                   ? 'Clear concepts with practical analogies and exam clues.'
-                  : 'شرح مبسّط يثبّت المعلومة عبر تشبيه واضح ومفتاح حل سريع.'}
+                  : 'شرح مبسّط يثبّت الفهم والفرق بوضوح بعيداً عن الحفظ المجرد.'}
               </p>
             </div>
             <button type="button" class="btn-primary" onclick="goToCurriculum();">
@@ -3094,7 +3157,7 @@
                     <h3 style="font-size: 1.02rem; font-weight: 900; color: var(--primary); margin-bottom: 8px;">${escapeHtml(title)}</h3>
                     <p style="font-size: 0.88rem; margin-bottom: 10px;">${escapeHtml(summary)}</p>
                     <div class="detail-list-item" style="margin-bottom: 10px; font-size: 0.84rem;">
-                      <strong>💡 ${languageMode === 'en' ? 'Analogy:' : 'تشبيه يثبّت الفكرة:'}</strong> ${escapeHtml(analogy)}
+                      <strong>💡 ${languageMode === 'en' ? 'Analogy:' : 'تشبيه يثبّت الفهم:'}</strong> ${escapeHtml(analogy)}
                     </div>
                   </div>
                   ${keywordMode ? `<div class="clue-box" style="margin-bottom: 0; font-size: 0.8rem;">🔑 ${escapeHtml(b.clueAr)}</div>` : ''}
@@ -3231,7 +3294,7 @@
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiExam}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--moss);">${s.avgExam}%</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: var(--pistachio);">${s.avgExam}%</div>
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiMistakes}</div>
@@ -3435,9 +3498,16 @@
 
             <div class="card">
               <h3 style="color: var(--primary); font-weight: 900; margin-bottom: 8px;">
-                <span class="lesson-section-num">2</span>${languageMode === 'en' ? 'Core Concept' : 'تعريف المفهوم'}
+                <span class="lesson-section-num">2</span>${languageMode === 'en' ? 'Core Concept & Key Difference' : 'تعريف المفهوم والفرق الجوهري (افهم ولا تحفظ)'}
               </h3>
               ${renderBilingualText(lesson.conceptAr, lesson.conceptEn)}
+              ${(lesson.diffBoxAr || lesson.diffBoxEn) ? `
+                <div class="diff-callout">
+                  <strong>🔍 ${languageMode === 'en' ? 'Key Difference to Grasp:' : 'الفرق الذي يرسّخ الفهم:'}</strong>
+                  <div style="margin-top: 4px;">${escapeHtml(languageMode === 'en' ? lesson.diffBoxEn : lesson.diffBoxAr)}</div>
+                  ${languageMode === 'mix' && lesson.diffBoxEn ? `<div class="bilingual-sub" style="margin-top: 6px; padding-top: 6px;">${escapeHtml(lesson.diffBoxEn)}</div>` : ''}
+                </div>
+              ` : ''}
               ${lesson.formulaEn ? `<div class="formula-box"><strong>📐 Key Formula:</strong><br/>${escapeHtml(lesson.formulaEn)}</div>` : ''}
             </div>
 
@@ -3720,7 +3790,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 4..12: KEYWORDS, DEPLOYMENT, EXAMS, GLOSSARY, PROGRESS
+    // VIEW 4..12: KEYWORDS, DEPLOYMENT, EXAMS (WITH MISTAKE REVIEW), GLOSSARY, PROGRESS
     // -------------------------------------------------------------------------
     let kwSearch = '';
     function renderKeywords() {
@@ -3776,7 +3846,7 @@
                 <strong>${languageMode === 'en' ? '120 Questions • 3 Hours' : '120 سؤالاً • 3 ساعات'}</strong>
                 <div style="font-size: 0.8rem; color: var(--muted);">Proctored MCQ Format</div>
               </button>
-              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'extended140' ? 'border-color: var(--primary); background: var(--moss-soft);' : ''}" onclick="examState.type='extended140'; examState.count=140; examState.mins=210; renderView();">
+              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'extended140' ? 'border-color: var(--primary); background: var(--pistachio-soft);' : ''}" onclick="examState.type='extended140'; examState.count=140; examState.mins=210; renderView();">
                 <strong>${languageMode === 'en' ? '140 Questions • 3.5 Hours' : '140 سؤالاً • 3.5 ساعات'}</strong>
                 <div style="font-size: 0.8rem; color: var(--muted);">Extended Drill</div>
               </button>
@@ -3821,11 +3891,67 @@
         `;
       }
 
+      const mistakes = (examState.report && examState.report.mistakes) || [];
       return `
-        <div class="card" style="max-width: 720px; margin: 0 auto; text-align: center;">
-          <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);">${examState.report.score}%</div>
-          <p style="font-size: 0.88rem; color: var(--muted); margin: 8px 0 14px;">${examState.report.correct} / ${examState.report.total}</p>
-          <button type="button" class="btn-primary" onclick="examState.status='setup'; renderView();">${languageMode === 'en' ? 'New Exam' : 'بدء اختبار جديد'}</button>
+        <div style="max-width: 920px; margin: 0 auto;">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2.4rem; font-weight: 900; color: var(--primary);">${examState.report.score}%</div>
+            <p style="font-size: 0.9rem; color: var(--muted); margin: 8px 0 14px;">
+              ${languageMode === 'en'
+                ? `Correct: ${examState.report.correct} / ${examState.report.total} • Incorrect: ${mistakes.length}`
+                : `الإجابات الصحيحة: ${examState.report.correct} من ${examState.report.total} • الأسئلة الخاطئة: ${mistakes.length}`}
+            </p>
+            <button type="button" class="btn-primary" onclick="examState.status='setup'; renderView();">${languageMode === 'en' ? 'New Exam' : 'بدء اختبار جديد'}</button>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.12rem; font-weight: 900; color: var(--danger); margin-bottom: 12px;">
+              ${languageMode === 'en'
+                ? `Review Incorrect Questions (${mistakes.length})`
+                : `مراجعة الأسئلة التي أخطأت فيها (${mistakes.length})`}
+            </h3>
+
+            ${mistakes.length === 0 ? `
+              <div class="ans-pill-right" style="margin-bottom: 0;">
+                ${languageMode === 'en'
+                  ? 'Great job! You had zero incorrect answers in this attempt.'
+                  : 'ممتاز! لم تخطئ في أي سؤال في هذه المحاولة.'}
+              </div>
+            ` : mistakes.map((mItem, idx) => {
+              const qText = languageMode === 'en' ? mItem.questionEn : (languageMode === 'ar' ? mItem.questionAr : `${mItem.questionAr}\n${mItem.questionEn}`);
+              const userAnsText = formatSingleOptionText(mItem.userOption);
+              const rightAnsText = formatSingleOptionText(mItem.correctOption);
+              const reasonText = languageMode === 'en'
+                ? mItem.explanationEn
+                : (languageMode === 'ar' ? mItem.explanationAr : `${mItem.explanationAr} — ${mItem.explanationEn}`);
+
+              return `
+                <div class="mistake-review-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                    <span class="badge">${languageMode === 'en' ? `Question #${mItem.questionNumber}` : `السؤال رقم ${mItem.questionNumber}`} (${mItem.domainId.toUpperCase()})</span>
+                    <span style="font-size: 0.76rem; font-weight: 800; color: var(--danger);">#${idx + 1}</span>
+                  </div>
+
+                  <div style="font-weight: 800; font-size: 0.94rem; white-space: pre-line; margin-bottom: 10px;">
+                    ${escapeHtml(qText)}
+                  </div>
+
+                  <div class="ans-pill-wrong">
+                    <strong>${languageMode === 'en' ? 'Your Answer:' : 'إجابتك:'}</strong> ${escapeHtml(userAnsText)}
+                  </div>
+
+                  <div class="ans-pill-right">
+                    <strong>${languageMode === 'en' ? 'Correct Answer:' : 'الجواب الصح:'}</strong> ${escapeHtml(rightAnsText)}
+                  </div>
+
+                  <div class="diff-callout" style="margin-top: 6px; background: var(--surface);">
+                    <strong>💡 ${languageMode === 'en' ? 'Why It Is Correct:' : 'ليه الجواب هو الصح؟'}</strong>
+                    <div style="margin-top: 4px; font-size: 0.86rem;">${escapeHtml(reasonText)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
         </div>
       `;
     }
@@ -3850,17 +3976,35 @@
     function finishExam() {
       if (examState.timer) clearInterval(examState.timer);
       let correct = 0;
+      const mistakes = [];
+
       examState.questions.forEach((q, i) => {
-        const ok = examState.answers[i] === q.correct;
-        if (ok) correct++;
-        if (examState.answers[i] !== undefined) recordAnswer(q.id + '-' + i, q.domainId, ok);
+        const chosenIdx = examState.answers[i];
+        const ok = chosenIdx === q.correct;
+        if (ok) {
+          correct++;
+        } else {
+          mistakes.push({
+            questionNumber: i + 1,
+            domainId: q.domainId,
+            questionAr: q.questionAr,
+            questionEn: q.questionEn,
+            userOption: chosenIdx !== undefined ? q.options[chosenIdx] : null,
+            correctOption: q.options[q.correct],
+            explanationAr: q.explanationAr,
+            explanationEn: q.explanationEn
+          });
+        }
+        if (chosenIdx !== undefined) recordAnswer(q.id + '-' + i, q.domainId, ok);
       });
+
       const score = Math.round((correct / examState.questions.length) * 100);
-      examState.report = { score, correct, total: examState.questions.length };
-      userProgress.examHistory.unshift(examState.report);
+      examState.report = { score, correct, total: examState.questions.length, mistakes };
+      userProgress.examHistory.unshift({ score, correct, total: examState.questions.length });
       saveProgress();
       examState.status = 'report';
       renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     let glossSearch = '';
