@@ -7,60 +7,60 @@
   <title>منصة التحضير لشارة مهندس الذكاء الاصطناعي — نورة عايض الشهراني</title>
   <style>
     /* =====================================================================
-       SOFT PISTACHIO PALETTE (#DCE6D5, #C6D4BC, #5F7A56)
+       SOFT OFF-WHITE & BABY BLUE / CALM SKY-BLUE PALETTE
        ===================================================================== */
     :root {
-      --bg: #f3f6f0;
-      --surface: #fcfdfb;
-      --surface-2: #e8efe2;
-      --border: #cdd8c5;
-      --text: #1e2920;
-      --muted: #546356;
+      --bg: #f8fafc;
+      --surface: #fcfdfe;
+      --surface-2: #edf4fa;
+      --border: #cfe0ee;
+      --text: #182736;
+      --muted: #51687d;
 
-      /* Core Brand & Accent Colors: Soft Pistachio */
-      --primary: #4f6b47;
-      --primary-hover: #3d5437;
-      --primary-soft: rgba(79, 107, 71, 0.11);
+      /* Core Brand & Accent Colors: Calm Baby Blue & Soft Sky Blue */
+      --primary: #2f6690;
+      --primary-hover: #234f71;
+      --primary-soft: rgba(47, 102, 144, 0.11);
 
-      --pistachio: #7f9c75;
-      --pistachio-bright: #dce6d5;
-      --pistachio-mid: #c6d4bc;
-      --pistachio-soft: rgba(198, 212, 188, 0.36);
+      --baby-blue: #8ecae6;
+      --baby-blue-bright: #dceef8;
+      --sky-mid: #b8d8eb;
+      --sky-soft: rgba(184, 216, 235, 0.36);
 
-      --sage-slate: #677d72;
-      --sage-soft: rgba(103, 125, 114, 0.14);
+      --calm-blue: #4a7c9b;
+      --calm-blue-soft: rgba(74, 124, 155, 0.14);
 
       --danger: #943b3b;
       --danger-soft: rgba(148, 59, 59, 0.11);
-      --success: #3e6338;
-      --success-soft: rgba(127, 156, 117, 0.24);
-      --shadow: 0 10px 26px -10px rgba(46, 68, 42, 0.11);
+      --success: #28666e;
+      --success-soft: rgba(142, 202, 230, 0.28);
+      --shadow: 0 10px 26px -10px rgba(35, 79, 113, 0.11);
     }
 
     html.dark {
-      --bg: #141914;
-      --surface: #1c231c;
-      --surface-2: #252e25;
-      --border: #374537;
-      --text: #e7eee5;
-      --muted: #a6b5a5;
+      --bg: #12181f;
+      --surface: #19222c;
+      --surface-2: #222e3b;
+      --border: #324457;
+      --text: #e6eef5;
+      --muted: #9eb3c7;
 
-      --primary: #a9c79f;
-      --primary-hover: #93b588;
-      --primary-soft: rgba(169, 199, 159, 0.15);
+      --primary: #9ad1ec;
+      --primary-hover: #7ec2e4;
+      --primary-soft: rgba(154, 209, 236, 0.15);
 
-      --pistachio: #9eb995;
-      --pistachio-bright: #c6d4bc;
-      --pistachio-mid: #8da685;
-      --pistachio-soft: rgba(158, 185, 149, 0.16);
+      --baby-blue: #8ecae6;
+      --baby-blue-bright: #b8d8eb;
+      --sky-mid: #6fa8c7;
+      --sky-soft: rgba(142, 202, 230, 0.15);
 
-      --sage-slate: #8ca398;
-      --sage-soft: rgba(140, 163, 152, 0.15);
+      --calm-blue: #78b1d1;
+      --calm-blue-soft: rgba(120, 177, 209, 0.15);
 
       --danger: #e28a8a;
       --danger-soft: rgba(226, 138, 138, 0.15);
-      --success: #b4d4a8;
-      --success-soft: rgba(158, 185, 149, 0.18);
+      --success: #9ad1ec;
+      --success-soft: rgba(142, 202, 230, 0.18);
       --shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.52);
     }
 
@@ -78,8 +78,8 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, var(--pistachio-soft), transparent 36%),
-        radial-gradient(circle at 88% 12%, var(--sage-soft), transparent 38%),
+        radial-gradient(circle at 12% 8%, var(--sky-soft), transparent 36%),
+        radial-gradient(circle at 88% 12%, var(--calm-blue-soft), transparent 38%),
         var(--bg);
       color: var(--text);
       line-height: 1.8;
@@ -135,15 +135,15 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
-      background: var(--pistachio-soft);
+      background: var(--sky-soft);
       color: var(--primary);
       border: 1px solid var(--border);
       max-width: 100%;
     }
 
     .kw-mark {
-      background: var(--pistachio-bright);
-      color: #1e2920;
+      background: var(--baby-blue-bright);
+      color: #182736;
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 800;
@@ -162,14 +162,14 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.8rem;
-      box-shadow: 0 4px 12px rgba(46, 68, 42, 0.07);
+      box-shadow: 0 4px 12px rgba(35, 79, 113, 0.07);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .linkedin-btn:hover {
       transform: translateY(-1px);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(46, 68, 42, 0.14);
+      box-shadow: 0 8px 18px rgba(35, 79, 113, 0.14);
     }
 
     .linkedin-mark {
@@ -180,7 +180,7 @@
       height: 24px;
       border-radius: 7px;
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 0.85rem;
       font-weight: 900;
@@ -189,7 +189,7 @@
       flex-shrink: 0;
     }
     html.dark .linkedin-mark {
-      color: #141914;
+      color: #12181f;
     }
 
     .site-footer {
@@ -228,11 +228,11 @@
     .switch-pill:hover { color: var(--text); }
     .switch-pill.active {
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
     }
     html.dark .switch-pill.active {
       background: var(--primary);
-      color: #141914;
+      color: #12181f;
     }
 
     #auth-screen {
@@ -266,8 +266,8 @@
     }
 
     .note-banner {
-      background: var(--pistachio-soft);
-      border: 1px solid var(--pistachio);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-mid);
       color: var(--text);
       border-radius: 16px;
       padding: 13px 15px;
@@ -282,16 +282,16 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
       font-weight: 900;
       padding: 10px 18px;
       font-size: 0.88rem;
     }
     html.dark .btn-primary {
       background: var(--primary);
-      color: #141914;
+      color: #12181f;
     }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fcfdfb; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fcfdfe; }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -303,15 +303,15 @@
     .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
 
     .btn-accent {
-      background: var(--sage-slate);
-      color: #fcfdfb;
+      background: var(--calm-blue);
+      color: #fcfdfe;
       font-weight: 800;
       padding: 8px 14px;
       font-size: 0.82rem;
     }
     html.dark .btn-accent {
-      background: var(--pistachio);
-      color: #141914;
+      background: var(--baby-blue);
+      color: #12181f;
     }
 
     #app-screen {
@@ -346,7 +346,7 @@
       height: 42px;
       border-radius: 14px;
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -354,7 +354,7 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
-    html.dark .brand-logo { color: #141914; }
+    html.dark .brand-logo { color: #12181f; }
 
     .topbar-actions {
       display: flex;
@@ -376,7 +376,7 @@
       position: fixed;
       inset: 0;
       z-index: 38;
-      background: rgba(20, 28, 20, 0.35);
+      background: rgba(18, 24, 31, 0.35);
     }
 
     .sidebar {
@@ -407,12 +407,12 @@
     .nav-btn:hover { background: var(--surface-2); color: var(--text); }
     .nav-btn.active {
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
       font-weight: 900;
     }
     html.dark .nav-btn.active {
       background: var(--primary);
-      color: #141914;
+      color: #12181f;
     }
 
     .main-content {
@@ -473,7 +473,7 @@
       width: 28px;
       height: 28px;
       border-radius: 9px;
-      background: var(--pistachio-soft);
+      background: var(--sky-soft);
       color: var(--primary);
       font-weight: 900;
       font-size: 0.84rem;
@@ -499,7 +499,7 @@
     }
 
     .diff-callout {
-      background: var(--pistachio-soft);
+      background: var(--sky-soft);
       border-inline-start: 4px solid var(--primary);
       border-radius: 14px;
       padding: 13px 16px;
@@ -508,7 +508,7 @@
     }
 
     .formula-box {
-      background: var(--sage-soft);
+      background: var(--calm-blue-soft);
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 14px 16px;
@@ -580,13 +580,13 @@
 
     .cal-cell.active {
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
       border-color: var(--primary);
     }
-    html.dark .cal-cell.active { color: #141914; }
+    html.dark .cal-cell.active { color: #12181f; }
 
     .hero-banner {
-      background: linear-gradient(125deg, var(--pistachio-soft) 0%, var(--surface) 52%, var(--sage-soft) 100%);
+      background: linear-gradient(125deg, var(--sky-soft) 0%, var(--surface) 52%, var(--calm-blue-soft) 100%);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 24px;
@@ -628,7 +628,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--sage-soft);
+      background: var(--calm-blue-soft);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 4px 11px;
@@ -650,7 +650,7 @@
     }
 
     .ar-box {
-      background: var(--pistachio-soft);
+      background: var(--sky-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 13px 15px;
@@ -779,7 +779,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 -6px 20px rgba(46, 68, 42, 0.08);
+      box-shadow: 0 -6px 20px rgba(35, 79, 113, 0.08);
     }
 
     .timer-readout {
@@ -807,7 +807,7 @@
       inset-inline-start: 18px;
       z-index: 60;
       background: var(--primary);
-      color: #fcfdfb;
+      color: #fcfdfe;
       padding: 11px 18px;
       border-radius: 14px;
       font-weight: 800;
@@ -815,13 +815,13 @@
       box-shadow: var(--shadow);
       max-width: calc(100vw - 36px);
     }
-    html.dark .toast { color: #141914; }
+    html.dark .toast { color: #12181f; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 55;
-      background: rgba(20, 28, 20, 0.45);
+      background: rgba(18, 24, 31, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1035,7 +1035,7 @@
       </div>
       <p id="share-modal-desc" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;"></p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fcfdfb; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
+        <a id="wa-share-link" target="_blank" rel="noopener noreferrer" style="background: var(--primary); color: #fcfdfe; text-align: center; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 0.82rem; text-decoration: none;"></a>
         <button type="button" id="btn-copy-invite" class="btn-accent" onclick="copyShareInvite()"></button>
       </div>
       <div id="share-preview-text" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.78rem; white-space: pre-line;"></div>
@@ -3294,7 +3294,7 @@
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiExam}</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: var(--pistachio);">${s.avgExam}%</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: var(--calm-blue);">${s.avgExam}%</div>
           </div>
           <div class="card" style="margin:0;">
             <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">${t.kpiMistakes}</div>
@@ -3846,7 +3846,7 @@
                 <strong>${languageMode === 'en' ? '120 Questions • 3 Hours' : '120 سؤالاً • 3 ساعات'}</strong>
                 <div style="font-size: 0.8rem; color: var(--muted);">Proctored MCQ Format</div>
               </button>
-              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'extended140' ? 'border-color: var(--primary); background: var(--pistachio-soft);' : ''}" onclick="examState.type='extended140'; examState.count=140; examState.mins=210; renderView();">
+              <button type="button" class="card" style="margin:0; text-align: start; ${examState.type === 'extended140' ? 'border-color: var(--primary); background: var(--sky-soft);' : ''}" onclick="examState.type='extended140'; examState.count=140; examState.mins=210; renderView();">
                 <strong>${languageMode === 'en' ? '140 Questions • 3.5 Hours' : '140 سؤالاً • 3.5 ساعات'}</strong>
                 <div style="font-size: 0.8rem; color: var(--muted);">Extended Drill</div>
               </button>
@@ -4018,7 +4018,7 @@
           ${list.map(item => {
             const done = userProgress.masteredTerms.includes(item.id);
             const heading = languageMode === 'en' ? item.en : (languageMode === 'ar' ? item.ar : `${item.en} — ${item.ar}`);
-            const desc = languageMode === 'en' ? item.descEn : item.descAr;
+            const desc = languageMode === 'en' ? item.descEn : term.descAr;
             return `
               <div class="card" style="margin:0;">
                 <strong style="color: var(--primary); display: block; margin-bottom: 6px;">${escapeHtml(heading)}</strong>
